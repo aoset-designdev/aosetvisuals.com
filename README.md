@@ -1,63 +1,62 @@
 # AOSET Site
 
-Astro 5 + Tailwind v4 + TypeScript + i18n + PWA + Cloudflare
+Portfolio site for AOSET Visuals. Built with Astro 5, Tailwind v4, TypeScript, i18n and a PWA, and deployed on Cloudflare Pages.
 
 ## Stack
-- **Astro 5** (static output → Cloudflare Pages)
-- **Tailwind v4** with CSS custom properties design tokens
-- **TypeScript** strict mode
-- **i18n** — `src/pages/[locale]/` with `en`, `es`, `fr` language files
-- **Dark mode** — `[data-theme]` attribute + localStorage persistence
-- **PWA** — `@vite-pwa/astro`, offline page, manifest
-- **Contact** — Cloudflare Worker → Google Forms + Resend email
+- **Astro 5**: static output on Cloudflare Pages through `@astrojs/cloudflare`. Two routes run on the server (`/api/connect` and `/connect/contact.vcf`).
+- **Tailwind v4**: uses design tokens from CSS custom properties, defined in `src/styles/global.css`.
+- **TypeScript**: strict mode. Import alias `@/*` → `src/*`.
+- **i18n**: English (`en`, the default) and Spanish (`es`). Pages live under `src/pages/[locale]/`.
+- **Dark mode**: a `[data-theme]` attribute on `<html>`, saved in `localStorage`.
+- **PWA**: `@vite-pwa/astro`, with an offline page and a manifest.
+- **Contact**: the form posts to `/api/connect`, which forwards the submission to a Google Sheets webhook.
 
 ## Setup
 
+This repo uses **pnpm** only. Do not use npm or yarn.
+
 ```bash
 pnpm install
-cp .env.example .env.local
+# Create .dev.vars (gitignored) with the variables below
 pnpm dev
 ```
 
-## Add your images
+### Environment variables
 
-Place images in `src/assets/`:
-- `hero-remodeling.jpg`
-- `about/about-banner.jpg`
-- `about/process-1.jpg` through `process-4.jpg`
-- `services/kitchen.jpg`, `bathrooms.jpg`, `interiors.jpg`, `additions.jpg`, `exteriors.jpg`, `sunrooms.jpg`
-- `work/project-1.jpg`, `project-2.jpg`, `project-3.jpg`
-- `public/icons/icon-192.png`, `icon-512.png`, `icon-512-maskable.png`
-- `public/favicon.svg`
+The server routes read these from the Cloudflare runtime. Locally they come from `.dev.vars`. In production, set them in the Cloudflare Pages dashboard.
+
+```ini
+GOOGLE_SHEET_WEBHOOK_URL=   # contact form submissions
+VCARD_FN=
+VCARD_N=
+VCARD_ORG=
+VCARD_TEL=
+VCARD_EMAIL=
+VCARD_URL=
+```
+
+## Scripts
+
+| Command        | Description                                           |
+| -------------- | ----------------------------------------------------- |
+| `pnpm dev`     | Run the dev server (bound to all interfaces)          |
+| `pnpm build`   | Build the static site into `dist/`                    |
+| `pnpm preview` | Serve `dist/` with `wrangler pages dev` (server routes, `_redirects` and env bindings work here) |
+| `pnpm check`   | Type-check with `astro check`                         |
+
+## Images
+
+The Cloudflare adapter uses the `compile` image service. Images imported from `src/assets/` and rendered with `<Image />`/`<Picture />` are optimized with sharp at build time into `dist/_astro/`. Nothing is resized at runtime, so there are no Cloudflare image charges. Project images go in `src/assets/projects/<slug>/`.
+
+## i18n
+
+UI strings live in `src/i18n/languages/en.ts`. This file is the source of truth, and its shape defines the type for the other locales. Mirror every key in `es.ts`. Long-form case studies live in `src/i18n/languages/projects/<key>/`.
+
+Requests to `/` redirect to `/en/`. Cloudflare does this through `public/_redirects`, and `src/pages/index.astro` does it in the browser as a fallback.
+
+## Dark mode
+The toggle sets `data-theme` on `document.documentElement` and saves the choice to `localStorage` under the key `aoset-theme`.
 
 ## Deploy
 
-### Site (Cloudflare Pages)
-```bash
-pnpm build
-# Push to GitHub → connect repo in Cloudflare Pages dashboard
-```
-
-### Worker (Contact form)
-```bash
-cd worker
-pnpm install
-# Edit wrangler.toml with your real values
-wrangler secret put RESEND_API_KEY
-wrangler deploy
-```
-
-## i18n
-Add/edit translations in `src/i18n/languages/en.ts` (and `es.ts`, `fr.ts`).
-All pages live under `src/pages/[locale]/`.
-
-## Dark mode
-Toggle sets `document.documentElement.setAttribute('data-theme', 'dark')` and persists to `localStorage` under key `aoset-theme`.
-
-## Google Forms setup
-1. Create a Google Form with fields: First Name, Last Name, Email, Phone, Address, Subject, Message
-2. Get the form action URL and entry IDs (inspect form source for `entry.XXXXXXX`)
-3. Set them in `worker/wrangler.toml`
-
-## Google Maps
-Replace `YOUR_EMBED_CODE_HERE` in `src/pages/[locale]/contact.astro` with your Google Maps embed URL.
+Push to GitHub. Cloudflare Pages builds the site with `pnpm build` and serves `dist/`.

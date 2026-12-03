@@ -8,8 +8,15 @@ export default defineConfig({
   // 'static' keeps marketing pages fast SSG files; server routes use `export const prerender = false`
   output: "static",
 
+  // The site doesn't use Astro sessions. Setting a driver stops the Cloudflare
+  // adapter from defaulting to KV, which would require a `SESSION` KV binding.
+  session: {
+    driver: "null",
+  },
+
   adapter: cloudflare({
-    imageService: "compile", // Optimized for Cloudflare Free Plan (avoids $5/mo Image Resizing requirement)
+    // Build-time sharp optimization into dist/_astro; no paid runtime Image Resizing
+    imageService: "compile",
   }),
 
   i18n: {
@@ -32,7 +39,12 @@ export default defineConfig({
   integrations: [
     AstroPWA({
       registerType: "autoUpdate",
-      includeAssets: ["favicon.svg", "robots.txt"],
+      // Paths are relative to public/
+      includeAssets: [
+        "icons/favicon.svg",
+        "icons/favicon.ico",
+        "icons/apple-touch-icon.png",
+      ],
       manifest: {
         name: "AOSET",
         short_name: "AOSET",
@@ -44,10 +56,10 @@ export default defineConfig({
         // Updated start_url to match prefixed locale default (/en/)
         start_url: "/en/",
         icons: [
-          { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-          { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+          { src: "/icons/pwa-192x192.png", sizes: "192x192", type: "image/png" },
+          { src: "/icons/pwa-512x512.png", sizes: "512x512", type: "image/png" },
           {
-            src: "/icons/icon-512-maskable.png",
+            src: "/icons/pwa-maskable-512x512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable",

@@ -1,2 +1,3 @@
-# Root fallback redirects based on Accept-Language header
-/ /es/ 302
+# Root → default locale (English). Mirrors src/pages/index.astro, which handles
+# the same redirect client-side for `astro dev`, where this file is not applied.
+/ /en/ 302

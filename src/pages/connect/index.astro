@@ -470,52 +470,18 @@ import connectBg from "@/assets/connect/connect-bg.webp";
       "https://aosetvisuals.com",
     ].join("\n");
 
-    /**
-     * Fallback for browsers without the modern Clipboard API.
-     */
-    function legacyCopyText(text: string): boolean {
-      const textarea = document.createElement("textarea");
-
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      textarea.style.pointerEvents = "none";
-
-      document.body.appendChild(textarea);
-
-      textarea.select();
-      textarea.setSelectionRange(0, textarea.value.length);
-
-      let copied = false;
-
-      try {
-        copied = document.execCommand("copy");
-      } catch {
-        copied = false;
-      }
-
-      textarea.remove();
-
-      return copied;
-    }
-
     copyContactButton?.addEventListener("click", async () => {
       if (!copyStatus) {
         return;
       }
 
       try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(contactDetails);
-        } else {
-          const copied = legacyCopyText(contactDetails);
-
-          if (!copied) {
-            throw new Error("Clipboard copy failed");
-          }
+        // The Clipboard API requires a secure context (HTTPS or localhost).
+        if (!navigator.clipboard || !window.isSecureContext) {
+          throw new Error("Clipboard API unavailable (insecure context)");
         }
+
+        await navigator.clipboard.writeText(contactDetails);
 
         copyContactButton.textContent = "Copied";
 
