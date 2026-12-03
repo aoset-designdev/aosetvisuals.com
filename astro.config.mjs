@@ -9,7 +9,7 @@ export default defineConfig({
   output: "static",
 
   adapter: cloudflare({
-    imageService: "passthrough", // Optimized for Cloudflare Free Plan (avoids $5/mo Image Resizing requirement)
+    imageService: "compile", // Optimized for Cloudflare Free Plan (avoids $5/mo Image Resizing requirement)
   }),
 
   i18n: {
