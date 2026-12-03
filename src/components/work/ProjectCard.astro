@@ -47,9 +47,6 @@ const {
     min-h-[28rem]
     overflow-hidden
     rounded-2xl
-    border
-    border-white/10
-    bg-white/[0.03]
     sm:min-h-[32rem]
     lg:min-h-[36rem]
   "
@@ -100,21 +97,21 @@ const {
     "
   >
     <p
-  class="
-    font-editorial-body
-    text-[0.72rem]
-    font-semibold
-    uppercase
-    tracking-[0.18em]
-    text-white/80
-    sm:text-[0.62rem]
-    sm:font-medium
-    sm:tracking-[0.22em]
-    sm:text-white/55
-  "
->
-  {label}
-</p>
+      class="
+        font-editorial-body
+        text-[0.72rem]
+        font-semibold
+        uppercase
+        tracking-[0.18em]
+        text-white/80
+        sm:text-[0.62rem]
+        sm:font-medium
+        sm:tracking-[0.22em]
+        sm:text-white/55
+      "
+    >
+      {label}
+    </p>
 
     <div>
       <h2
@@ -154,20 +151,19 @@ const {
         "
       >
         <p
-  class="
-    max-w-sm
-    font-editorial-body
-    text-sm
-    leading-relaxed
-    text-white/70
-  "
->
-  {meta}
-</p>
+          class="
+            max-w-sm
+            font-editorial-body
+            text-sm
+            leading-relaxed
+            text-white/70
+          "
+        >
+          {meta}
+        </p>
 
         <span
           class="
-            work-arrow
             grid
             size-10
             shrink-0
@@ -203,20 +199,16 @@ const {
 <style>
   /* =========================================================
      PROJECT CARD
-     ========================================================= */
+     ========================================================== */
 
   .work-card {
     backface-visibility: hidden;
     transform: translateZ(0);
-    transition:
-      transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 350ms ease,
-      box-shadow 350ms ease;
   }
 
   /* =========================================================
      PROJECT IMAGE
-     ========================================================= */
+     ========================================================== */
 
   .work-card-image {
     transition:
@@ -225,53 +217,25 @@ const {
   }
 
   /* =========================================================
-     ACTION ARROW
-     ========================================================= */
-
-  .work-arrow {
-    transition:
-      transform 300ms ease,
-      border-color 300ms ease,
-      background-color 300ms ease;
-  }
-
-  /* =========================================================
      HOVER
-     ========================================================= */
+     ========================================================== */
 
   @media (hover: hover) and (pointer: fine) {
-    .work-card:hover {
-      transform: translateY(-3px);
-      border-color: rgb(255 255 255 / 0.16);
-      box-shadow:
-        0 20px 55px rgb(0 0 0 / 0.2);
-    }
-
     .work-card:hover .work-card-image {
       transform: scale(1.025);
-    }
-
-    .work-card:hover .work-arrow {
-      transform: translateX(2px);
-      border-color: rgb(255 255 255 / 0.45);
-      background-color: rgb(255 255 255 / 0.06);
     }
   }
 
   /* =========================================================
      REDUCED MOTION
-     ========================================================= */
+     ========================================================== */
 
   @media (prefers-reduced-motion: reduce) {
-    .work-card,
-    .work-card-image,
-    .work-arrow {
+    .work-card-image {
       transition: none;
     }
 
-    .work-card:hover,
-    .work-card:hover .work-card-image,
-    .work-card:hover .work-arrow {
+    .work-card:hover .work-card-image {
       transform: none;
     }
   }

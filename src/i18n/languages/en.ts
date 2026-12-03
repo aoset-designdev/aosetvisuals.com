@@ -12,12 +12,11 @@ export const en = {
    * Main navigation.
    */
   nav: {
-    home: 'Home',
-    about: 'About',
-    work: 'Work',
-    contact: 'Contact',
+    home: "Home",
+    about: "About",
+    work: "Work",
+    contact: "Contact",
   },
-
 
   /**
    * Portfolio hero.
@@ -27,121 +26,93 @@ export const en = {
    * capabilities that are demonstrated by the project cards.
    */
   hero: {
-    eyebrow: 'Design + Code. In Both Directions.',
+    eyebrow: "Design + Code. In Both Directions.",
 
     statement: {
-      line1: 'Elevating',
-      line2: 'the Visible Layer',
+      line1: "Elevating",
+      line2: "the Visible Layer",
     },
 
     subtitle:
-      'Creative thinking, visual craft and technology speaking the same language.',
+      "Creative thinking, visual craft and technology speaking the same language.",
 
-    primaryCta:
-      'Explore Selected Work',
+    primaryCta: "Explore Selected Work",
 
     /**
      * Project information displayed inside the hero bento.
      */
     projects: {
       jco: {
-        label:
-          'Featured Project',
+        label: "Featured Project",
 
-        title:
-          'J&CO',
+        title: "J&CO",
 
-        subtitle:
-          'Estate Renovations',
+        subtitle: "Estate Renovations",
 
-        meta:
-          'Brand Identity · Print · Digital · Web',
+        meta: "Brand Identity · Print · Digital · Web",
 
-        cta:
-          'View Project',
+        cta: "View Project",
 
-        alt:
-          'J&CO Estate Renovations brand identity project',
+        alt: "J&CO Estate Renovations brand identity project",
       },
-
 
       campaign: {
-        label:
-          'Campaign Concept',
+        label: "Campaign Concept",
 
-        title:
-          'From Inbox to Action.',
+        title: "From Inbox to Action.",
 
         description:
-          'Email, social media, display advertising and campaign strategy.',
+          "Email, social media, display advertising and campaign strategy.",
 
-        cta:
-          'View Case Study',
+        cta: "View Case Study",
 
-        alt:
-          'Integrated email and digital advertising campaign concept',
+        alt: "Integrated email and digital advertising campaign concept",
       },
-
 
       seabiza: {
-        title:
-          'Seabiza',
+        title: "Seabiza",
 
-        subtitle:
-          'High-End Yacht Charter',
+        subtitle: "High-End Yacht Charter",
 
-        meta:
-          'Brand Concept · Digital · Web',
+        meta: "Brand Concept · Digital · Web",
 
-        cta:
-          'View Project',
+        cta: "View Project",
 
-        alt:
-          'Seabiza high-end yacht charter identity concept',
+        alt: "Seabiza high-end yacht charter identity concept",
       },
-
 
       /**
        * Technical card showing the implementation behind AOSET.
        */
       built: {
-        label:
-          'Behind the Interface',
+        label: "Behind the Interface",
 
         title:
-          'AOSET Visuals is an independent venture designed and developed by Abel T. Oset.',
+          "AOSET Visuals is an independent venture designed and developed by Abel T. Oset.",
 
         stack: [
-          'Astro · TypeScript',
-          'Tailwind CSS · Cloudflare',
-          'Git · CI/CD',
-          'AI-Augmented',
+          "Astro · TypeScript",
+          "Tailwind CSS · Cloudflare",
+          "Git · CI/CD",
+          "AI-Augmented",
         ],
 
-        cta:
-          'Technical Overview',
+        cta: "Technical Overview",
       },
 
-
       jd: {
-        title:
-          'J&D',
+        title: "J&D",
 
-        subtitle:
-          'Good Corp',
+        subtitle: "Good Corp",
 
-        meta:
-          'Brand Identity · Vehicle Graphics · Digital',
+        meta: "Brand Identity · Vehicle Graphics · Digital",
 
-        cta:
-          'View Project',
+        cta: "View Project",
 
-        alt:
-          'J&D Good Corp brand identity and vehicle graphics project',
+        alt: "J&D Good Corp brand identity and vehicle graphics project",
       },
     },
   },
-
 
   /**
    * Homepage About section.
@@ -151,40 +122,33 @@ export const en = {
    * without overstating business outcomes.
    */
   about: {
-    eyebrow:
-      'About AOSET Visuals',
+    eyebrow: "About AOSET Visuals",
 
-    heading:
-      'Clarity. Coherence. Implementation.',
+    heading: "Clarity. Coherence. Implementation.",
 
     intro:
-      'AOSET Visuals brings creative direction and implementation together, connecting ideas with how they take shape, communicate and function.',
+      "AOSET Visuals brings creative direction and implementation together, connecting ideas with how they take shape, communicate and function.",
 
     purpose:
-      'The purpose is simple: to help ideas, ventures and businesses communicate effectively, operate with greater consistency and present their value with confidence.',
+      "The purpose is simple: to help ideas, ventures and businesses communicate effectively, operate with greater consistency and present their value with confidence.",
 
     philosophy:
-      'Good design should go beyond appearance. Whenever possible, it should contribute to better experiences, stronger perception and tangible results.',
+      "Good design should go beyond appearance. Whenever possible, it should contribute to better experiences, stronger perception and tangible results.",
   },
-
 
   /**
    * Selected Projects page.
    */
   work: {
-    eyebrow:
-      'Selected Projects',
+    eyebrow: "Selected Projects",
 
-    heading:
-      'Different needs. One integrated perspective.',
+    heading: "Different needs. One integrated perspective.",
 
     intro:
-      'Identity systems, digital communication, physical applications and web experiences developed across different industries and contexts.',
+      "Identity systems, digital communication, physical applications and web experiences developed across different industries and contexts.",
 
-    viewProject:
-      'Explore Project',
+    viewProject: "Explore Project",
   },
-
 
   /**
    * Homepage closing section.
@@ -192,73 +156,63 @@ export const en = {
    * The copy invites ideas, projects and collaboration without
    * making the site feel like an employment request.
    */
- closing: {
-  eyebrow:
-    'Ideas · Projects · Collaboration',
+  closing: {
+    eyebrow: "Ideas · Projects · Collaboration",
 
-  title:
-    'A conversation can start here...',
+    title: "A conversation can start here...",
 
-  description:
-    'If an idea, project or challenge could benefit from a thoughtful mix of creative direction and implementation, there’s room to explore it.',
+    description:
+      "If an idea, project or challenge could benefit from a thoughtful mix of creative direction and implementation, there’s room to explore it.",
 
-  cta:
-    'Continue',
-},
-
+    cta: "Continue",
+  },
 
   /**
    * Dedicated Contact page.
    */
   contact: {
-  eyebrow: 'Get in Touch',
+    eyebrow: "Get in Touch",
 
-  heading: 'Something in mind?',
+    heading: "Something in mind?",
 
-  intro: 'A few details are enough to get started.',
+    intro: "A few details are enough to get started.",
 
-  form: {
-    firstName:
-      'First Name',
+    form: {
+      firstName: "First Name",
 
-    lastName:
-      'Last Name',
+      lastName: "Last Name",
 
-    email:
-      'Email',
+      email: "Email",
 
-    phone:
-      'Phone (optional)',
+      phone: "Phone (optional)",
 
-    subject:
-      'Subject',
+      subject: "Subject",
 
-    message:
-      'Message',
+      message: "Message",
 
-    submit:
-      'Send Message',
+      submit: "Send Message",
 
-    sending:
-      'Sending...',
+      sending: "Sending...",
 
-    success:
-      'Thanks. Your message has been sent.',
+      success: "Thanks. Your message has been sent.",
 
-    error:
-      'Something went wrong. Please try again.',
+      error: "Something went wrong. Please try again.",
 
-    invalidEmail:
-      'Please enter a valid email address.',
+      invalidEmail: "Please enter a valid email address.",
 
-    invalidEmailSubmit:
-      'Please provide a valid email address before submitting.',
+      invalidEmailSubmit:
+        "Please provide a valid email address before submitting.",
 
-    ariaLabel:
-      'Contact AOSET Visuals',
+      ariaLabel: "Contact AOSET Visuals",
+    },
   },
-},
 
+  // Case study interface labels
+  caseStudy: {
+    industry: "Industry",
+    location: "Location",
+    status: "Status",
+  },
 
   /**
    * AOSET Connect experience.
@@ -267,97 +221,70 @@ export const en = {
    * supports the QR / digital-card interaction flow.
    */
   connect: {
-    slogan:
-      'Elevating the Visible Layer',
+    slogan: "Elevating the Visible Layer",
 
     descriptor: {
-      line1:
-        'Design & Presentation',
+      line1: "Design & Presentation",
 
-      line2:
-        'for Premium Spaces',
+      line2: "for Premium Spaces",
     },
 
     actions: {
-      saveContact:
-        'Save Contact',
+      saveContact: "Save Contact",
 
-      whatsapp:
-        'WhatsApp',
+      whatsapp: "WhatsApp",
 
-      website:
-        'Website',
+      website: "Website",
 
-      call:
-        'Call',
+      call: "Call",
 
-      message:
-        'Message',
+      message: "Message",
     },
 
     form: {
-      heading:
-        'Send a Message',
+      heading: "Send a Message",
 
-      name:
-        'Name',
+      name: "Name",
 
-      email:
-        'Email',
+      email: "Email",
 
-      phone:
-        'Phone (optional)',
+      phone: "Phone (optional)",
 
-      message:
-        'Message',
+      message: "Message",
 
-      send:
-        'Send',
+      send: "Send",
 
-      sending:
-        'Sending...',
+      sending: "Sending...",
 
-      success:
-        'Message sent successfully.',
+      success: "Message sent successfully.",
 
-      error:
-        'Unable to send message. Please try again.',
+      error: "Unable to send message. Please try again.",
     },
 
     accessibility: {
-      languageSelector:
-        'Language selector',
+      languageSelector: "Language selector",
 
-      saveContact:
-        'Save contact for AOSET Visuals',
+      saveContact: "Save contact for AOSET Visuals",
 
-      whatsapp:
-        'Contact AOSET Visuals on WhatsApp',
+      whatsapp: "Contact AOSET Visuals on WhatsApp",
 
-      website:
-        'Visit the AOSET Visuals website',
+      website: "Visit the AOSET Visuals website",
 
-      call:
-        'Call AOSET Visuals',
+      call: "Call AOSET Visuals",
 
-      message:
-        'Send a message',
+      message: "Send a message",
 
-      closeMessage:
-        'Close message form',
+      closeMessage: "Close message form",
     },
   },
-
 
   /**
    * Global footer.
    */
   footer: {
-    rights:
-      'All rights reserved.',
+    rights: "All rights reserved.",
   },
 } as const;
-
 
 /**
  * Recursively converts literal string values into general
@@ -366,23 +293,19 @@ export const en = {
  * Arrays are handled explicitly because `as const` generates
  * readonly tuples and arrays.
  */
-type DeepStringify<T> =
-  T extends string
-    ? string
-    : T extends readonly (infer U)[]
-      ? readonly DeepStringify<U>[]
-      : T extends object
-        ? {
-            [K in keyof T]:
-              DeepStringify<T[K]>;
-          }
-        : T;
-
+type DeepStringify<T> = T extends string
+  ? string
+  : T extends readonly (infer U)[]
+    ? readonly DeepStringify<U>[]
+    : T extends object
+      ? {
+          [K in keyof T]: DeepStringify<T[K]>;
+        }
+      : T;
 
 /**
  * Canonical schema used by all localized dictionaries.
  */
-export type TranslationSchema =
-  DeepStringify<typeof en>;
+export type TranslationSchema = DeepStringify<typeof en>;
 
 export default en;

@@ -7,143 +7,111 @@
  * Its structure should remain synchronized with the English file.
  */
 
-import type { TranslationSchema } from './en';
+import type { TranslationSchema } from "./en";
 
 export const es: TranslationSchema = {
   /**
    * Main navigation.
    */
   nav: {
-    home: 'Inicio',
-    about: 'Acerca de',
-    work: 'Proyectos',
-    contact: 'Contacto',
+    home: "Inicio",
+    about: "Acerca de",
+    work: "Proyectos",
+    contact: "Contacto",
   },
-
 
   /**
    * Portfolio hero.
    */
   hero: {
-    eyebrow:
-      'Diseño + Código. En Ambos Sentidos.',
+    eyebrow: "Diseño + Código. En Ambos Sentidos.",
 
     statement: {
-      line1:
-        'Elevando',
+      line1: "Elevando",
 
-      line2:
-        'lo Visible.',
+      line2: "lo Visible.",
     },
 
     subtitle:
-      'Creatividad, ejecución visual y tecnología hablando un mismo lenguaje.',
+      "Creatividad, ejecución visual y tecnología hablando un mismo lenguaje.",
 
-    primaryCta:
-      'Explorar Proyectos',
+    primaryCta: "Explorar Proyectos",
 
     /**
      * Project information displayed inside the hero bento.
      */
     projects: {
       jco: {
-        label:
-          'Proyecto Destacado',
+        label: "Proyecto Destacado",
 
-        title:
-          'J&CO',
+        title: "J&CO",
 
-        subtitle:
-          'Estate Renovations',
+        subtitle: "Estate Renovations",
 
-        meta:
-          'Identidad · Impresos · Digital · Web',
+        meta: "Identidad · Impresos · Digital · Web",
 
-        cta:
-          'Ver Proyecto',
+        cta: "Ver Proyecto",
 
-        alt:
-          'Proyecto de identidad de J&CO Estate Renovations',
+        alt: "Proyecto de identidad de J&CO Estate Renovations",
       },
-
 
       campaign: {
-        label:
-          'Concepto de Campaña',
+        label: "Concepto de Campaña",
 
-        title:
-          'Del Inbox a la Acción.',
+        title: "Del Inbox a la Acción.",
 
         description:
-          'Email, redes sociales, publicidad digital y estrategia de campaña.',
+          "Email, redes sociales, publicidad digital y estrategia de campaña.",
 
-        cta:
-          'Ver Caso de Estudio',
+        cta: "Ver Caso de Estudio",
 
-        alt:
-          'Concepto integrado de campaña de email y publicidad digital',
+        alt: "Concepto integrado de campaña de email y publicidad digital",
       },
-
 
       seabiza: {
-        title:
-          'Seabiza',
+        title: "Seabiza",
 
-        subtitle:
-          'High-End Yacht Charter',
+        subtitle: "High-End Yacht Charter",
 
-        meta:
-          'Concepto de Marca · Digital · Web',
+        meta: "Concepto de Marca · Digital · Web",
 
-        cta:
-          'Ver Proyecto',
+        cta: "Ver Proyecto",
 
-        alt:
-          'Concepto de identidad para Seabiza, servicio premium de alquiler de yates',
+        alt: "Concepto de identidad para Seabiza, servicio premium de alquiler de yates",
       },
-
 
       /**
        * Technical card showing the implementation behind AOSET.
        */
       built: {
-        label:
-          'La Base Técnica',
+        label: "La Base Técnica",
 
         title:
-          'AOSET Visuals es una iniciativa independiente diseñada y desarrollada por Abel T. Oset.',
+          "AOSET Visuals es una iniciativa independiente diseñada y desarrollada por Abel T. Oset.",
 
         stack: [
-          'Astro · TypeScript',
-          'Tailwind CSS · Cloudflare',
-          'Git · CI/CD',
-          'AI Integrada',
+          "Astro · TypeScript",
+          "Tailwind CSS · Cloudflare",
+          "Git · CI/CD",
+          "AI Integrada",
         ],
 
-        cta:
-          'Detalles Técnicos',
+        cta: "Detalles Técnicos",
       },
 
-
       jd: {
-        title:
-          'J&D',
+        title: "J&D",
 
-        subtitle:
-          'Good Corp',
+        subtitle: "Good Corp",
 
-        meta:
-          'Identidad · Gráfica Vehicular · Digital',
+        meta: "Identidad · Gráfica Vehicular · Digital",
 
-        cta:
-          'Ver Proyecto',
+        cta: "Ver Proyecto",
 
-        alt:
-          'Proyecto de identidad y gráfica vehicular de J&D Good Corp',
+        alt: "Proyecto de identidad y gráfica vehicular de J&D Good Corp",
       },
     },
   },
-
 
   /**
    * Homepage About section.
@@ -153,40 +121,33 @@ export const es: TranslationSchema = {
    * without overstating business outcomes.
    */
   about: {
-    eyebrow:
-      'Acerca de AOSET Visuals',
+    eyebrow: "Acerca de AOSET Visuals",
 
-    heading:
-      'Claridad. Coherencia. Implementación.',
+    heading: "Claridad. Coherencia. Implementación.",
 
     intro:
-      'AOSET Visuals integra dirección creativa e implementación para dar forma a ideas que comuniquen y funcionen.',
+      "AOSET Visuals integra dirección creativa e implementación para dar forma a ideas que comuniquen y funcionen.",
 
     purpose:
-      'El propósito es simple: contribuir a que ideas, emprendimientos y negocios comuniquen de manera efectiva, operen con mayor consistencia y presenten su valor con confianza.',
+      "El propósito es simple: contribuir a que ideas, emprendimientos y negocios comuniquen de manera efectiva, operen con mayor consistencia y presenten su valor con confianza.",
 
     philosophy:
-      'Un buen diseño debería ir más allá de la apariencia. Siempre que sea posible, debería contribuir a mejores experiencias, una percepción más sólida y resultados tangibles.',
+      "Un buen diseño debería ir más allá de la apariencia. Siempre que sea posible, debería contribuir a mejores experiencias, una percepción más sólida y resultados tangibles.",
   },
-
 
   /**
    * Selected Projects page.
    */
   work: {
-    eyebrow:
-      'Proyectos Seleccionados',
+    eyebrow: "Proyectos Seleccionados",
 
-    heading:
-      'Necesidades diferentes. Una perspectiva integrada.',
+    heading: "Necesidades diferentes. Una perspectiva integrada.",
 
     intro:
-      'Sistemas de identidad, comunicación digital, aplicaciones físicas y experiencias web desarrolladas para diferentes industrias y contextos.',
+      "Sistemas de identidad, comunicación digital, aplicaciones físicas y experiencias web desarrolladas para diferentes industrias y contextos.",
 
-    viewProject:
-      'Explorar Proyecto',
+    viewProject: "Explorar Proyecto",
   },
-
 
   /**
    * Homepage closing section.
@@ -194,71 +155,61 @@ export const es: TranslationSchema = {
    * The copy invites ideas, projects and collaboration without
    * framing the site as a request for employment.
    */
- closing: {
-  eyebrow:
-    'Ideas · Proyectos · Colaboración',
+  closing: {
+    eyebrow: "Ideas · Proyectos · Colaboración",
 
-  title:
-    'Una conversación puede empezar aquí...',
+    title: "Una conversación puede empezar aquí...",
 
-  description:
-    'Si una idea, proyecto o desafío puede beneficiarse de una combinación cuidadosa de dirección creativa e implementación, vale la pena explorarlo.',
+    description:
+      "Si una idea, proyecto o desafío puede beneficiarse de una combinación cuidadosa de dirección creativa e implementación, vale la pena explorarlo.",
 
-  cta:
-    'Continuar',
-},
-
+    cta: "Continuar",
+  },
 
   /**
    * Dedicated Contact page.
    */
   contact: {
-  eyebrow: 'Contacto',
-  heading: '¿Algo en mente?',
-  intro: 'Unos pocos detalles bastan para empezar.',
+    eyebrow: "Contacto",
+    heading: "¿Algo en mente?",
+    intro: "Unos pocos detalles bastan para empezar.",
 
-  form: {
-    firstName:
-      'Nombre',
+    form: {
+      firstName: "Nombre",
 
-    lastName:
-      'Apellido',
+      lastName: "Apellido",
 
-    email:
-      'Email',
+      email: "Email",
 
-    phone:
-      'Teléfono (opcional)',
+      phone: "Teléfono (opcional)",
 
-    subject:
-      'Asunto',
+      subject: "Asunto",
 
-    message:
-      'Mensaje',
+      message: "Mensaje",
 
-    submit:
-      'Enviar Mensaje',
+      submit: "Enviar Mensaje",
 
-    sending:
-      'Enviando...',
+      sending: "Enviando...",
 
-    success:
-      'Gracias. Tu mensaje ha sido enviado.',
+      success: "Gracias. Tu mensaje ha sido enviado.",
 
-    error:
-      'Algo salió mal. Inténtalo nuevamente.',
+      error: "Algo salió mal. Inténtalo nuevamente.",
 
-    invalidEmail:
-      'Introduce una dirección de email válida.',
+      invalidEmail: "Introduce una dirección de email válida.",
 
-    invalidEmailSubmit:
-      'Introduce una dirección de email válida antes de enviar.',
+      invalidEmailSubmit:
+        "Introduce una dirección de email válida antes de enviar.",
 
-    ariaLabel:
-      'Contactar a AOSET Visuals',
+      ariaLabel: "Contactar a AOSET Visuals",
+    },
   },
-},
 
+  // Case study interface labels
+  caseStudy: {
+    industry: "Industria",
+    location: "Ubicación",
+    status: "Estado",
+  },
 
   /**
    * AOSET Connect experience.
@@ -267,94 +218,68 @@ export const es: TranslationSchema = {
    * it supports the QR / digital-card interaction flow.
    */
   connect: {
-    slogan:
-      'Elevando la Capa Visible',
+    slogan: "Elevando la Capa Visible",
 
     descriptor: {
-      line1:
-        'Diseño y Presentación',
+      line1: "Diseño y Presentación",
 
-      line2:
-        'para Espacios Premium',
+      line2: "para Espacios Premium",
     },
 
     actions: {
-      saveContact:
-        'Guardar Contacto',
+      saveContact: "Guardar Contacto",
 
-      whatsapp:
-        'WhatsApp',
+      whatsapp: "WhatsApp",
 
-      website:
-        'Sitio Web',
+      website: "Sitio Web",
 
-      call:
-        'Llamar',
+      call: "Llamar",
 
-      message:
-        'Mensaje',
+      message: "Mensaje",
     },
 
     form: {
-      heading:
-        'Enviar un Mensaje',
+      heading: "Enviar un Mensaje",
 
-      name:
-        'Nombre',
+      name: "Nombre",
 
-      email:
-        'Email',
+      email: "Email",
 
-      phone:
-        'Teléfono (opcional)',
+      phone: "Teléfono (opcional)",
 
-      message:
-        'Mensaje',
+      message: "Mensaje",
 
-      send:
-        'Enviar',
+      send: "Enviar",
 
-      sending:
-        'Enviando...',
+      sending: "Enviando...",
 
-      success:
-        'Mensaje enviado correctamente.',
+      success: "Mensaje enviado correctamente.",
 
-      error:
-        'No fue posible enviar el mensaje. Inténtalo de nuevo.',
+      error: "No fue posible enviar el mensaje. Inténtalo de nuevo.",
     },
 
     accessibility: {
-      languageSelector:
-        'Selector de idioma',
+      languageSelector: "Selector de idioma",
 
-      saveContact:
-        'Guardar contacto de AOSET Visuals',
+      saveContact: "Guardar contacto de AOSET Visuals",
 
-      whatsapp:
-        'Contactar a AOSET Visuals por WhatsApp',
+      whatsapp: "Contactar a AOSET Visuals por WhatsApp",
 
-      website:
-        'Visitar el sitio web de AOSET Visuals',
+      website: "Visitar el sitio web de AOSET Visuals",
 
-      call:
-        'Llamar a AOSET Visuals',
+      call: "Llamar a AOSET Visuals",
 
-      message:
-        'Enviar un mensaje',
+      message: "Enviar un mensaje",
 
-      closeMessage:
-        'Cerrar formulario de mensaje',
+      closeMessage: "Cerrar formulario de mensaje",
     },
   },
-
 
   /**
    * Global footer.
    */
   footer: {
-    rights:
-      'Todos los derechos reservados.',
+    rights: "Todos los derechos reservados.",
   },
 };
 

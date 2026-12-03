@@ -1,28 +1,33 @@
 ---
 // src/pages/[locale]/work/[slug].astro
 
-import { Image } from 'astro:assets';
+import { Image } from "astro:assets";
+import jcoLogoSystem from "@/assets/projects/jco-estate-renovations/jco_logo_system_portfolio.webp";
+import jcoColorSystem from "@/assets/projects/jco-estate-renovations/jco_color_system_portfolio.webp";
+import jcoTypography from "@/assets/projects/jco-estate-renovations/jco_typography_portfolio.webp";
+import jcoBusinessCards from "@/assets/projects/jco-estate-renovations/jco_business_cards_portfolio.webp";
+import jcoVehicleSign1 from "@/assets/projects/jco-estate-renovations/jco_vehicle_sign1_portfolio.webp";
+import jcoVehicleSign2 from "@/assets/projects/jco-estate-renovations/jco_vehicle_sign2_portfolio.webp";
+import jcoWorkwear from "@/assets/projects/jco-estate-renovations/jco_workwear_portfolio.webp";
+import jcoWebExperience1 from "@/assets/projects/jco-estate-renovations/jco_web_experience1_portfolio.webp";
+import jcoWebExperience2 from "@/assets/projects/jco-estate-renovations/jco_web_experience2_portfolio.webp";
 
-import Layout from '@/layouts/Layout.astro';
+import Layout from "@/layouts/Layout.astro";
 
-import { projects } from '@/data/projects';
-import { getProjectPresentation } from '@/data/projectPresentation';
+import { projects } from "@/data/projects";
+import { getProjectPresentation } from "@/data/projectPresentation";
+import { caseStudies } from "@/i18n/languages/projects";
 
-import {
-  locales,
-  type Locale,
-} from '@/i18n/config';
+import { locales, type Locale } from "@/i18n/config";
 
-import {
-  localizePath,
-} from '@/i18n/utils';
+import { localizePath, useTranslations } from "@/i18n/utils";
 
 export const prerender = true;
 
 export function getStaticPaths() {
   return locales.flatMap((locale) =>
     projects
-      .filter((project) => project.status === 'published')
+      .filter((project) => project.status === "published")
       .map((project) => ({
         params: {
           locale,
@@ -37,46 +42,60 @@ const slug = Astro.params.slug;
 
 const locale: Locale = locales.includes(rawLocale as Locale)
   ? (rawLocale as Locale)
-  : 'en';
+  : "en";
+
+const t = useTranslations(locale);
 
 const project = projects.find(
-  (item) =>
-    item.slug === slug &&
-    item.status === 'published',
+  (item) => item.slug === slug && item.status === "published",
 );
 
 if (!project) {
-  throw new Error(
-    `Published project not found for slug: ${slug}`,
-  );
+  throw new Error(`Published project not found for slug: ${slug}`);
 }
 
 const content = getProjectPresentation(locale, project);
 
+const caseStudy =
+  project.projectKey in caseStudies
+    ? caseStudies[project.projectKey as keyof typeof caseStudies][locale]
+    : null;
+
+const hero = caseStudy?.hero ?? {
+  eyebrow: content.label,
+  title: content.title,
+  subtitle: content.subtitle,
+};
+
+const challenge = caseStudy?.challenge;
+const direction = caseStudy?.direction;
+const identity = caseStudy?.identity;
+const physical = caseStudy?.physical;
+const context = caseStudy?.context;
+const digital = caseStudy?.digital;
+
 const metaDescription =
+  caseStudy?.meta.description ||
   content.description ||
   content.meta ||
   content.subtitle;
 ---
 
 <Layout
-  title={`${content.title} — AOSET Visuals`}
+  title={caseStudy?.meta.title ?? `${content.title} — AOSET Visuals`}
   locale={locale}
   description={metaDescription}
 >
   <main
-    class="
-      bg-surface
+    class="bg-surface
       text-text
       transition-colors
       duration-200
-      motion-reduce:transition-none
-    "
+      motion-reduce:transition-none"
   >
     <article>
       <header
-        class="
-          mx-auto
+        class="mx-auto
           max-w-7xl
           px-4
           pt-16
@@ -85,13 +104,11 @@ const metaDescription =
           sm:pt-20
           lg:px-8
           lg:pt-24
-          lg:pb-14
-        "
+          lg:pb-14"
       >
         <a
-          href={localizePath(locale, '/work')}
-          class="
-            inline-flex
+          href={localizePath(locale, "/work")}
+          class="inline-flex
             items-center
             gap-2
             font-editorial-body
@@ -103,8 +120,7 @@ const metaDescription =
             focus-visible:outline-2
             focus-visible:outline-offset-4
             focus-visible:outline-accent
-            motion-reduce:transition-none
-          "
+            motion-reduce:transition-none"
         >
           <span aria-hidden="true">←</span>
           <span>Work</span>
@@ -112,33 +128,29 @@ const metaDescription =
 
         <div class="mt-10 max-w-4xl">
           <p
-            class="
-              font-editorial-body
+            class="font-editorial-body
               text-[0.64rem]
               font-medium
               uppercase
               tracking-[0.20em]
-              text-text-muted
-            "
+              text-text-muted"
           >
-            {content.label}
+            {hero.eyebrow}
           </p>
 
           <h1
-            class="
-              mt-5
+            class="mt-5
               text-[clamp(3rem,8vw,6.5rem)]
               font-light
               leading-[0.94]
               tracking-[-0.045em]
-              text-text
-            "
+              text-text"
           >
-            {content.title}
+            {hero.title}
           </h1>
 
           {
-            content.subtitle && (
+            hero.subtitle && (
               <p
                 class="
                   mt-5
@@ -147,53 +159,111 @@ const metaDescription =
                   text-lg
                   leading-relaxed
                   text-text-muted
-                  sm:text-xl
-                "
+                  sm:text-xl"
               >
-                {content.subtitle}
+                {hero.subtitle}
               </p>
             )
           }
 
           {
-            content.meta && (
-              <p
+            caseStudy ? (
+              <dl
                 class="
-                  mt-8
-                  max-w-2xl
-                  font-editorial-body
-                  text-sm
-                  leading-relaxed
-                  text-text-muted
-                "
+        mt-10
+        grid
+        max-w-3xl
+        grid-cols-2
+        gap-x-8
+        gap-y-6
+        font-editorial-body
+        sm:grid-cols-3"
               >
-                {content.meta}
-              </p>
+                <div>
+                  <dt
+                    class="
+            text-[0.64rem]
+            font-medium
+            uppercase
+            tracking-[0.18em]
+            text-text-muted"
+                  >
+                    {t.caseStudy.industry}
+                  </dt>
+
+                  <dd class="mt-2 text-sm text-text">
+                    {caseStudy.projectInfo.industry}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt
+                    class="
+            text-[0.64rem]
+            font-medium
+            uppercase
+            tracking-[0.18em]
+            text-text-muted"
+                  >
+                    {t.caseStudy.location}
+                  </dt>
+
+                  <dd class="mt-2 text-sm text-text">
+                    {caseStudy.projectInfo.location}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt
+                    class="
+            text-[0.64rem]
+            font-medium
+            uppercase
+            tracking-[0.18em]
+            text-text-muted"
+                  >
+                    {t.caseStudy.status}
+                  </dt>
+
+                  <dd class="mt-2 text-sm text-text">
+                    {caseStudy.projectInfo.status}
+                  </dd>
+                </div>
+              </dl>
+            ) : (
+              content.meta && (
+                <p
+                  class="
+          mt-8
+          max-w-2xl
+          font-editorial-body
+          text-sm
+          leading-relaxed
+          text-text-muted"
+                >
+                  {content.meta}
+                </p>
+              )
             )
           }
         </div>
       </header>
 
       <section
-        class="
-          mx-auto
-          max-w-[1440px]
-          px-4
-          pb-16
-          sm:px-6
-          lg:px-8
-          lg:pb-24
-        "
+        class="mx-auto
+    max-w-[1440px]
+    px-4
+    pb-0
+    sm:px-6
+    lg:px-8"
         aria-label={content.title}
       >
         <div
-          class="
-            relative
+          class="relative
             aspect-[4/3]
             overflow-hidden
             rounded-2xl
-            bg-brand-dark
-          "
+            bg-brand-dark"
         >
           <Image
             src={project.image}
@@ -206,12 +276,1529 @@ const metaDescription =
           />
         </div>
       </section>
-
       <!--
         Case-study content will be composed here project by project.
         The dynamic route, localization, publication state and hero asset
         are already resolved from the shared project registry.
       -->
+
+      <!-- Project Overview -->
+      {
+        caseStudy && (
+          <section
+            class="
+        mx-auto
+        max-w-7xl
+        px-4
+        pt-12
+        pb-16
+        sm:px-6
+        sm:pt-16
+        sm:pb-20
+        lg:px-8
+        lg:pt-20
+        lg:pb-24
+      "
+            aria-labelledby="case-study-overview"
+          >
+            <div
+              class="
+          grid
+          gap-8
+          lg:grid-cols-12
+          lg:gap-12
+        "
+            >
+              <div class="lg:col-span-4">
+                <h2
+                  id="case-study-overview"
+                  class="
+              font-editorial-body
+              text-[0.64rem]
+              font-medium
+              uppercase
+              tracking-[0.20em]
+              text-text-muted
+            "
+                >
+                  {caseStudy.overview.title}
+                </h2>
+              </div>
+
+              <div
+                class="
+            max-w-3xl
+            lg:col-span-8
+          "
+              >
+                {caseStudy.overview.body.map((paragraph) => (
+                  <p
+                    class="
+                  mb-6
+                  font-editorial-body
+                  text-lg
+                  leading-relaxed
+                  text-text
+                  last:mb-0
+                  sm:text-xl
+                "
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      <!-- Project Challenge -->
+      {
+        challenge && (
+          <section
+            class="
+        border-t
+        border-border
+        bg-surface-elevated
+        transition-colors
+        duration-200
+        motion-reduce:transition-none
+      "
+            aria-labelledby="case-study-challenge"
+          >
+            <div
+              class="
+          mx-auto
+          grid
+          max-w-7xl
+          gap-10
+          px-4
+          py-16
+          sm:px-6
+          sm:py-20
+          lg:grid-cols-12
+          lg:gap-12
+          lg:px-8
+          lg:py-24
+        "
+            >
+              <div class="lg:col-span-4">
+                <h2
+                  id="case-study-challenge"
+                  class="
+              font-editorial-body
+              text-[0.64rem]
+              font-medium
+              uppercase
+              tracking-[0.20em]
+              text-text-muted
+            "
+                >
+                  {challenge.title}
+                </h2>
+              </div>
+
+              <div class="lg:col-span-8">
+                <div class="max-w-3xl">
+                  {challenge.body.map((paragraph, index) => (
+                    <p
+                      class:list={[
+                        "font-editorial-body leading-relaxed text-text",
+                        index === 0
+                          ? "text-2xl font-light sm:text-3xl"
+                          : "mt-8 text-lg text-text-muted sm:text-xl",
+                      ]}
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      <!-- Creative Direction -->
+      {
+        direction && (
+          <section
+            class="
+        bg-surface
+        transition-colors
+        duration-200
+        motion-reduce:transition-none
+      "
+            aria-labelledby="case-study-direction"
+          >
+            <div
+              class="
+          mx-auto
+          max-w-7xl
+          px-4
+          py-16
+          sm:px-6
+          sm:py-20
+          lg:px-8
+          lg:py-28
+        "
+            >
+              <div
+                class="
+            grid
+            gap-10
+            lg:grid-cols-12
+            lg:gap-12
+          "
+              >
+                <div class="lg:col-span-4">
+                  <h2
+                    id="case-study-direction"
+                    class="
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.20em]
+                text-text-muted
+              "
+                  >
+                    {direction.title}
+                  </h2>
+                </div>
+
+                <div class="lg:col-span-8">
+                  {direction.statement && (
+                    <p
+                      class="
+                    max-w-4xl
+                    text-[clamp(2.5rem,5vw,5rem)]
+                    font-light
+                    leading-[1.02]
+                    tracking-[-0.035em]
+                    text-text
+                  "
+                    >
+                      {direction.statement}
+                    </p>
+                  )}
+
+                  <div
+                    class="
+                mt-12
+                max-w-3xl
+                space-y-6
+                font-editorial-body
+                text-lg
+                leading-relaxed
+                text-text-muted
+                sm:text-xl
+              "
+                  >
+                    {direction.body.map((paragraph) => (
+                      <p>{paragraph}</p>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      <!-- Identity -->
+      {
+        identity && (
+          <section
+            class="
+        border-t
+        border-border
+        bg-surface
+      "
+            aria-labelledby="case-study-identity"
+          >
+            <div
+              class="
+    mx-auto
+    max-w-7xl
+    px-4
+    pt-16
+    pb-12
+    sm:px-6
+    sm:pt-20
+    sm:pb-16
+    lg:px-8
+    lg:pt-24
+    lg:pb-20
+  "
+            >
+              <div
+                class="
+            grid
+            gap-10
+            lg:grid-cols-12
+            lg:gap-12
+          "
+              >
+                <div class="lg:col-span-4">
+                  <h2
+                    id="case-study-identity"
+                    class="
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.20em]
+                text-text-muted
+              "
+                  >
+                    {identity.title}
+                  </h2>
+                </div>
+
+                <div class="lg:col-span-8">
+                  {identity.intro && (
+                    <p
+                      class="
+                    max-w-3xl
+                    font-editorial-body
+                    text-xl
+                    leading-relaxed
+                    text-text
+                    sm:text-2xl
+                  "
+                    >
+                      {identity.intro}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div
+                class="
+            mt-14
+            grid
+            border-t
+            border-border
+            md:grid-cols-3
+          "
+              >
+                {identity.items.map((item, index) => (
+                  <button
+                    type="button"
+                    class:list={[
+                      "group w-full cursor-pointer py-8 text-left md:py-10",
+                      "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent",
+
+                      index > 0 && "border-t border-border md:border-t-0",
+                      index > 0 && "md:border-l md:pl-8",
+                      index < identity.items.length - 1 && "md:pr-8",
+                    ]}
+                    aria-pressed={index === 0 ? "true" : "false"}
+                    data-identity-trigger={index}
+                  >
+                    <p
+                      class="
+        font-editorial-body
+        text-[0.64rem]
+        font-medium
+        uppercase
+        tracking-[0.18em]
+        text-text-muted
+        transition-colors
+        duration-200
+        group-hover:text-text
+        motion-reduce:transition-none        
+      "
+                      data-identity-number
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+
+                    <h3
+                      class="
+        mt-5
+        text-2xl
+        font-light
+        tracking-[-0.025em]
+        text-text
+        duration-200        
+      "
+                      data-identity-title
+                    >
+                      {item.title}
+                    </h3>
+
+                    <p
+                      class="
+        mt-4
+        font-editorial-body
+        text-base
+        leading-relaxed
+        text-text-muted
+      "
+                    >
+                      {item.description}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      <!-- Identity Visuals -->
+      {
+        project.projectKey === "jco" && (
+          <section
+            class="
+        bg-surface
+        transition-colors
+        duration-200
+        motion-reduce:transition-none
+      "
+            aria-live="polite"
+          >
+            <div
+              class="
+          mx-auto
+          max-w-7xl
+          px-4
+          pb-16
+          sm:px-6
+          sm:pb-20
+          lg:px-8
+          lg:pb-24
+        "
+            >
+              <div
+                class="
+    relative
+    grid
+    overflow-hidden
+  "
+                data-identity-visuals
+              >
+                <Image
+                  src={jcoLogoSystem}
+                  alt={
+                    locale === "es"
+                      ? "Sistema de logotipos de J&CO Estate Renovations con configuraciones principales, verticales y monocromáticas."
+                      : "J&CO Estate Renovations logo system showing primary, vertical and monochrome configurations."
+                  }
+                  loading="lazy"
+                  class="
+      col-start-1
+      row-start-1
+      block
+      h-auto
+      w-full
+      opacity-100
+      transition-opacity
+      duration-[400ms]
+      motion-reduce:transition-none
+    "
+                  data-identity-visual="0"
+                />
+
+                <Image
+                  src={jcoColorSystem}
+                  alt={
+                    locale === "es"
+                      ? "Sistema cromático de J&CO Estate Renovations con los colores principales y de apoyo de la identidad."
+                      : "J&CO Estate Renovations color system showing the primary and supporting brand colors."
+                  }
+                  loading="lazy"
+                  class="
+      pointer-events-none
+      col-start-1
+      row-start-1
+      block
+      h-auto
+      w-full
+      opacity-0
+      transition-opacity
+      duration-[400ms]
+      motion-reduce:transition-none
+    "
+                  data-identity-visual="1"
+                />
+
+                <Image
+                  src={jcoTypography}
+                  alt={
+                    locale === "es"
+                      ? "Sistema tipográfico de J&CO Estate Renovations basado en Plus Jakarta Sans."
+                      : "J&CO Estate Renovations typography system based on Plus Jakarta Sans."
+                  }
+                  loading="lazy"
+                  class="
+      pointer-events-none
+      col-start-1
+      row-start-1
+      block
+      h-auto
+      w-full
+      opacity-0
+      transition-opacity
+      duration-[400ms]
+      motion-reduce:transition-none
+    "
+                  data-identity-visual="2"
+                />
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+       <!-- Identity Section Functionality -->
+      <script>
+        const triggers = Array.from(
+          document.querySelectorAll<HTMLButtonElement>(
+            "[data-identity-trigger]",
+          ),
+        );
+
+        const visuals = Array.from(
+          document.querySelectorAll<HTMLElement>("[data-identity-visual]"),
+        );
+
+        const showIdentityVisual = (index: string) => {
+          triggers.forEach((trigger) => {
+            const isActive = trigger.dataset.identityTrigger === index;
+
+            trigger.setAttribute("aria-pressed", isActive ? "true" : "false");
+
+            const number = trigger.querySelector<HTMLElement>(
+              "[data-identity-number]",
+            );
+
+            const title = trigger.querySelector<HTMLElement>(
+              "[data-identity-title]",
+            );
+
+            number?.classList.toggle("text-accent", isActive);
+            number?.classList.toggle("text-text-muted", !isActive);
+
+            title?.classList.toggle("opacity-100", isActive);
+            title?.classList.toggle("opacity-75", !isActive);
+          });
+
+          visuals.forEach((visual) => {
+            const isActive = visual.dataset.identityVisual === index;
+
+            visual.classList.toggle("opacity-100", isActive);
+            visual.classList.toggle("opacity-0", !isActive);
+            visual.classList.toggle("pointer-events-none", !isActive);
+          });
+        };
+
+        triggers.forEach((trigger) => {
+          trigger.addEventListener("click", () => {
+            const index = trigger.dataset.identityTrigger;
+
+            if (index !== undefined) {
+              showIdentityVisual(index);
+            }
+          });
+        });
+
+        showIdentityVisual("0");
+      </script>
+
+      <!-- Physical Applications -->
+      {
+        physical && (
+          <section
+            class="
+        border-t
+        border-border
+        bg-surface-elevated
+        transition-colors
+        duration-200
+        motion-reduce:transition-none
+      "
+            aria-labelledby="case-study-physical"
+          >
+            <div
+              class="
+          mx-auto
+          max-w-7xl
+          px-4
+          pt-16
+          pb-12
+          sm:px-6
+          sm:pt-20
+          sm:pb-16
+          lg:px-8
+          lg:pt-24
+          lg:pb-20
+        "
+            >
+              <div
+                class="
+            grid
+            gap-10
+            lg:grid-cols-12
+            lg:gap-12
+          "
+              >
+                <div class="lg:col-span-4">
+                  <h2
+                    id="case-study-physical"
+                    class="
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.20em]
+                text-text-muted
+              "
+                  >
+                    {physical.title}
+                  </h2>
+                </div>
+
+                <div class="lg:col-span-8">
+                  <p
+                    class="
+                max-w-3xl
+                font-editorial-body
+                text-xl
+                leading-relaxed
+                text-text
+                sm:text-2xl
+              "
+                  >
+                    {physical.intro}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )
+      }
+
+      <!-- Business Cards -->
+{
+  physical && project.projectKey === "jco" && (
+    <section
+      class="
+        bg-surface-elevated
+        transition-colors
+        duration-200
+        motion-reduce:transition-none
+      "
+      aria-labelledby="case-study-business-cards"
+    >
+      <div
+        class="
+          mx-auto
+          max-w-7xl
+          px-4
+          pb-16
+          sm:px-6
+          sm:pb-20
+          lg:px-8
+          lg:pb-24
+        "
+      >
+        <div
+          class="
+            grid
+            gap-8
+            lg:grid-cols-12
+            lg:gap-12
+          "
+        >
+          <div class="lg:col-span-4 lg:pt-3">
+            <p
+              class="
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.18em]
+                text-text-muted
+              "
+            >
+              01
+            </p>
+
+            <h3
+              id="case-study-business-cards"
+              class="
+                mt-5
+                text-2xl
+                font-light
+                tracking-[-0.025em]
+                text-text
+              "
+            >
+              {physical.items[0].title}
+            </h3>
+
+            <p
+              class="
+                mt-4
+                max-w-sm
+                font-editorial-body
+                text-base
+                leading-relaxed
+                text-text-muted
+              "
+            >
+              {physical.items[0].description}
+            </p>
+          </div>
+
+          <div class="lg:col-span-8">
+            <Image
+              src={jcoBusinessCards}
+              alt={
+                locale === "es"
+                  ? "Aplicación de la identidad de J&CO Estate Renovations en tarjetas de presentación."
+                  : "J&CO Estate Renovations identity applied to business cards."
+              }
+              loading="lazy"
+              class="
+                block
+                h-auto
+                w-full
+              "
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+
+<!-- Vehicle Graphics -->
+
+{
+  physical && project.projectKey === "jco" && (
+    <section
+      class="
+        bg-surface-elevated
+        transition-colors
+        duration-200
+        motion-reduce:transition-none
+      "
+      aria-labelledby="case-study-vehicle-graphics"
+    >
+      <div
+        class="
+          mx-auto
+          max-w-7xl
+          px-4
+          pb-16
+          sm:px-6
+          sm:pb-20
+          lg:px-8
+          lg:pb-24
+        "
+      >
+        <!-- Section introduction -->
+
+        <div
+          class="
+            grid
+            gap-6
+            lg:grid-cols-12
+            lg:gap-12
+          "
+        >
+          <div class="lg:col-span-4">
+            <p
+              class="
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.18em]
+                text-text-muted
+              "
+            >
+              02
+            </p>
+
+            <h3
+              id="case-study-vehicle-graphics"
+              class="
+                mt-5
+                text-2xl
+                font-light
+                tracking-[-0.025em]
+                text-text
+              "
+            >
+              {physical.items[1].title}
+            </h3>
+          </div>
+
+          <div class="lg:col-span-8 lg:pt-8">
+            <p
+              class="
+                max-w-2xl
+                font-editorial-body
+                text-base
+                leading-relaxed
+                text-text-muted
+              "
+            >
+              {physical.items[1].description}
+            </p>
+          </div>
+        </div>
+
+        <!-- Vehicle applications -->
+
+        <div
+          class="
+            mt-10
+            grid
+            gap-8
+            lg:mt-14
+            lg:grid-cols-12
+            lg:gap-6
+          "
+        >
+          <!-- Vehicle wrap -->
+
+          <figure class="lg:col-span-7">
+            <Image
+              src={jcoVehicleSign1}
+              alt={
+                locale === "es"
+                  ? "Aplicación de la identidad de J&CO Estate Renovations mediante gráficos de gran formato sobre una van."
+                  : "J&CO Estate Renovations identity applied as large-format vehicle graphics on a van."
+              }
+              loading="lazy"
+              class="
+                block
+                h-auto
+                w-full
+              "
+            />
+
+            <figcaption
+              class="
+                mt-4
+                flex
+                items-baseline
+                gap-3
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.16em]
+                text-text-muted
+              "
+            >
+              <span>01</span>
+              <span>
+                {locale === "es"
+                  ? "Gráficos Vehiculares"
+                  : "Vehicle Graphics"}
+              </span>
+            </figcaption>
+          </figure>
+
+          <!-- Magnetic signage -->
+
+          <figure class="lg:col-span-5">
+            <Image
+              src={jcoVehicleSign2}
+              alt={
+                locale === "es"
+                  ? "Rotulación magnética de J&CO Estate Renovations aplicada a un vehículo."
+                  : "J&CO Estate Renovations magnetic signage applied to a vehicle."
+              }
+              loading="lazy"
+              class="
+                block
+                h-auto
+                w-full
+              "
+            />
+
+            <figcaption
+              class="
+                mt-4
+                flex
+                items-baseline
+                gap-3
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.16em]
+                text-text-muted
+              "
+            >
+              <span>02</span>
+              <span>
+                {locale === "es" ? "Rotulación Magnética" : "Magnetic Signage"}
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<!-- Business in Context -->
+
+{
+  context && project.projectKey === "jco" && (
+    <section
+      class="
+        border-t
+        border-border
+        bg-surface
+        transition-colors
+        duration-200
+        motion-reduce:transition-none
+      "
+      aria-labelledby="case-study-business-context"
+    >
+      <div
+        class="
+          mx-auto
+          max-w-7xl
+          px-4
+          py-16
+          sm:px-6
+          sm:py-20
+          lg:px-8
+          lg:py-24
+        "
+      >
+        <!-- Editorial introduction -->
+
+        <div
+          class="
+            grid
+            gap-6
+            lg:grid-cols-12
+            lg:gap-12
+          "
+        >
+          <div class="lg:col-span-4">
+            <p
+              class="
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.18em]
+                text-text-muted
+              "
+            >
+              {locale === "es" ? "Contexto" : "Context"}
+            </p>
+
+            <h2
+              id="case-study-business-context"
+              class="
+                mt-5
+                max-w-sm
+                text-3xl
+                font-light
+                tracking-[-0.03em]
+                text-text
+                sm:text-4xl
+              "
+            >
+              {context.title}
+            </h2>
+          </div>
+
+          <div class="lg:col-span-8 lg:pt-8">
+            <p
+              class="
+                max-w-2xl
+                font-editorial-body
+                text-base
+                leading-relaxed
+                text-text-muted
+              "
+            >
+              {context.body[0]}
+            </p>
+          </div>
+        </div>
+
+        <!-- Business context visual -->
+
+        <div class="mt-10 lg:mt-14">
+          <Image
+            src={jcoWorkwear}
+            alt={
+              locale === "es"
+                ? "Representante de J&CO Estate Renovations conversando con una clienta mientras el equipo trabaja en una propiedad residencial."
+                : "J&CO Estate Renovations representative speaking with a client while the team works at a residential property."
+            }
+            loading="lazy"
+            class="
+              block
+              h-auto
+              w-full
+            "
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<!-- Digital Experience -->
+
+{
+  digital && project.projectKey === "jco" && (
+    <section
+      class="
+        border-t
+        border-border
+        bg-surface-elevated
+        transition-colors
+        duration-200
+        motion-reduce:transition-none
+      "
+      aria-labelledby="case-study-digital"
+    >
+      <div
+        class="
+          mx-auto
+          max-w-7xl
+          px-page
+          pt-16
+          pb-12
+          sm:px-6
+          sm:pt-20
+          sm:pb-16
+          lg:px-8
+          lg:pt-24
+          lg:pb-20
+        "
+      >
+        <div
+          class="
+            grid
+            gap-10
+            lg:grid-cols-12
+            lg:gap-12
+          "
+        >
+          <div class="lg:col-span-4">
+            <h2
+              id="case-study-digital"
+              class="
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.20em]
+                text-text-muted
+              "
+            >
+              {digital.title}
+            </h2>
+          </div>
+
+          <div class="lg:col-span-8">
+            <p
+              class="
+                max-w-3xl
+                font-editorial-body
+                text-xl
+                leading-relaxed
+                text-text
+                sm:text-2xl
+              "
+            >
+              {digital.intro}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<!-- Web Experience -->
+
+{
+  digital && project.projectKey === "jco" && (
+    <section
+      class="
+        bg-surface-elevated
+        transition-colors
+        duration-200
+        motion-reduce:transition-none
+      "
+      aria-labelledby="case-study-web-experience"
+    >
+      <div
+        class="
+          mx-auto
+          max-w-7xl
+          px-page
+          pb-16
+          sm:px-6
+          sm:pb-20
+          lg:px-8
+          lg:pb-24
+        "
+      >
+        <!-- Section introduction -->
+
+        <div
+          class="
+            grid
+            gap-6
+            lg:grid-cols-12
+            lg:gap-12
+          "
+        >
+          <div class="lg:col-span-4">
+            <p
+              class="
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.18em]
+                text-text-muted
+              "
+            >
+              01
+            </p>
+
+            <h3
+              id="case-study-web-experience"
+              class="
+                mt-5
+                text-2xl
+                font-light
+                tracking-[-0.025em]
+                text-text
+              "
+            >
+              {digital.items[0].title}
+            </h3>
+          </div>
+
+          <div class="lg:col-span-8 lg:pt-8">
+            <p
+              class="
+                max-w-2xl
+                font-editorial-body
+                text-base
+                leading-relaxed
+                text-text-muted
+              "
+            >
+              {digital.items[0].description}
+            </p>
+          </div>
+        </div>
+
+        <!-- Desktop and mobile web experience -->
+
+        <div
+          class="
+            mt-10
+            grid
+            items-start
+            gap-8
+            lg:mt-14
+            lg:grid-cols-12
+            lg:gap-6
+          "
+        >
+          <figure class="lg:col-span-9">
+            <Image
+              src={jcoWebExperience1}
+              alt={
+                locale === "es"
+                  ? "Experiencia web de J&CO Estate Renovations presentada en una interfaz de escritorio."
+                  : "J&CO Estate Renovations web experience presented in a desktop interface."
+              }
+              loading="lazy"
+              class="
+                block
+                h-auto
+                w-full
+              "
+            />
+
+            <figcaption
+              class="
+                mt-4
+                flex
+                items-baseline
+                gap-3
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.16em]
+                text-text-muted
+              "
+            >
+              <span>01</span>
+              <span>{locale === "es" ? "Escritorio" : "Desktop"}</span>
+            </figcaption>
+          </figure>
+
+          <figure class="lg:col-span-3">
+            <Image
+              src={jcoWebExperience2}
+              alt={
+                locale === "es"
+                  ? "Experiencia web de J&CO Estate Renovations presentada en una interfaz móvil."
+                  : "J&CO Estate Renovations web experience presented in a mobile interface."
+              }
+              loading="lazy"
+              class="
+                block
+                h-auto
+                w-full
+              "
+            />
+
+            <figcaption
+              class="
+                mt-4
+                flex
+                items-baseline
+                gap-3
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.16em]
+                text-text-muted
+              "
+            >
+              <span>02</span>
+              <span>{locale === "es" ? "Móvil" : "Mobile"}</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+
+
+<!-- Technical Implementation -->
+
+{
+  digital && project.projectKey === "jco" && (
+    <section
+      class="
+        border-t
+        border-border
+        bg-surface
+        transition-colors
+        duration-200
+        motion-reduce:transition-none
+      "
+      aria-labelledby="case-study-technical-implementation"
+    >
+      <div
+        class="
+          mx-auto
+          max-w-7xl
+          px-page
+          py-16
+          sm:px-6
+          sm:py-20
+          lg:px-8
+          lg:py-24
+        "
+      >
+        <!-- Section introduction -->
+
+        <div
+          class="
+            grid
+            gap-6
+            lg:grid-cols-12
+            lg:gap-12
+          "
+        >
+          <div class="lg:col-span-4">
+            <p
+              class="
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.18em]
+                text-text-muted
+              "
+            >
+              02
+            </p>
+
+            <h3
+              id="case-study-technical-implementation"
+              class="
+                mt-5
+                max-w-sm
+                text-3xl
+                font-light
+                tracking-[-0.03em]
+                text-text
+                sm:text-4xl
+              "
+            >
+              {digital.items[1].title}
+            </h3>
+          </div>
+
+          <div class="lg:col-span-8 lg:pt-8">
+            <p
+              class="
+                max-w-2xl
+                font-editorial-body
+                text-base
+                leading-relaxed
+                text-text-muted
+              "
+            >
+              {digital.items[1].description}
+            </p>
+          </div>
+        </div>
+
+        <!-- Implementation framework -->
+
+        <div
+          class="
+            mt-14
+            grid
+            border-t
+            border-border
+            md:grid-cols-2
+            lg:mt-20
+            lg:grid-cols-4
+          "
+        >
+          <!-- Architecture -->
+
+          <div
+            class="
+              py-8
+              md:pr-8
+              lg:py-10
+            "
+          >
+            <p
+              class="
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.18em]
+                text-text-muted
+              "
+            >
+              01
+            </p>
+
+            <h4
+  class="
+    mt-5
+    text-xl
+    font-light
+    tracking-[-0.02em]
+    text-text
+  "
+>
+  Architecture
+</h4>
+
+<p
+  class="
+    mt-4
+    font-editorial-body
+    text-sm
+    leading-relaxed
+    text-text-muted
+  "
+>
+  Astro · SSG · Jamstack · Reduced Attack Surface
+</p>
+          </div>
+
+          <!-- Performance -->
+
+          <div
+            class="
+              border-t
+              border-border
+              py-8
+              md:border-t-0
+              md:border-l
+              md:pl-8
+              lg:py-10
+              lg:pr-8
+            "
+          >
+            <p
+              class="
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.18em]
+                text-text-muted
+              "
+            >
+              02
+            </p>
+
+            <h4
+              class="
+                mt-5
+                text-xl
+                font-light
+                tracking-[-0.02em]
+                text-text
+              "
+            >
+              Performance
+            </h4>
+
+            <p
+              class="
+                mt-4
+                font-editorial-body
+                text-sm
+                leading-relaxed
+                text-text-muted
+              "
+            >
+              Asset Optimization · Core Web Vitals · Lightweight Delivery
+            </p>
+          </div>
+
+          <!-- Delivery -->
+
+          <div
+            class="
+              border-t
+              border-border
+              py-8
+              md:pr-8
+              lg:border-l
+              lg:pl-8
+              lg:py-10
+            "
+          >
+            <p
+              class="
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.18em]
+                text-text-muted
+              "
+            >
+              03
+            </p>
+
+            <h4
+              class="
+                mt-5
+                text-xl
+                font-light
+                tracking-[-0.02em]
+                text-text
+              "
+            >
+              Delivery
+            </h4>
+
+            <p
+              class="
+                mt-4
+                font-editorial-body
+                text-sm
+                leading-relaxed
+                text-text-muted
+              "
+            >
+              Git · CI/CD · Cloudflare · DNS
+            </p>
+          </div>
+
+          <!-- Quality -->
+
+          <div
+            class="
+              border-t
+              border-border
+              py-8
+              md:border-l
+              md:pl-8
+              lg:py-10
+            "
+          >
+            <p
+              class="
+                font-editorial-body
+                text-[0.64rem]
+                font-medium
+                uppercase
+                tracking-[0.18em]
+                text-text-muted
+              "
+            >
+              04
+            </p>
+
+            <h4
+              class="
+                mt-5
+                text-xl
+                font-light
+                tracking-[-0.02em]
+                text-text
+              "
+            >
+              Quality
+            </h4>
+
+            <p
+              class="
+                mt-4
+                font-editorial-body
+                text-sm
+                leading-relaxed
+                text-text-muted
+              "
+            >
+              Lighthouse · GTmetrix · Accessibility · Production Validation
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
     </article>
   </main>
 </Layout>

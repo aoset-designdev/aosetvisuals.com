@@ -9,7 +9,7 @@ import campaignHero from '@/assets/projects/campaign/hero.webp';
 
 export type ProjectStatus = 'published' | 'draft';
 
-export type ProjectTranslationKey =
+export type ProjectKey =
   | 'jco'
   | 'campaign'
   | 'seabiza'
@@ -23,7 +23,7 @@ export type HomeSlot =
 
 export interface ProjectDefinition {
   slug: string;
-  translationKey: ProjectTranslationKey;
+  projectKey: ProjectKey;
   image: ImageMetadata;
   status: ProjectStatus;
   order: number;
@@ -36,7 +36,7 @@ export interface ProjectDefinition {
 export const projects: ProjectDefinition[] = [
   {
     slug: 'jco-estate-renovations',
-    translationKey: 'jco',
+    projectKey: 'jco',
     image: jcoHero,
     status: 'published',
     order: 1,
@@ -45,7 +45,7 @@ export const projects: ProjectDefinition[] = [
   },
   {
     slug: 'email-campaign',
-    translationKey: 'campaign',
+    projectKey: 'campaign',
     image: campaignHero,
     status: 'published',
     order: 2,
@@ -55,7 +55,7 @@ export const projects: ProjectDefinition[] = [
   },
   {
     slug: 'seabiza',
-    translationKey: 'seabiza',
+    projectKey: 'seabiza',
     image: seabizaHero,
     status: 'published',
     order: 3,
@@ -65,7 +65,7 @@ export const projects: ProjectDefinition[] = [
   },
   {
     slug: 'jd-good-corp',
-    translationKey: 'jd',
+    projectKey: 'jd',
     image: jdHero,
     status: 'published',
     order: 4,

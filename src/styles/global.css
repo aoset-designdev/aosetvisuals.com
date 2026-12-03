@@ -91,6 +91,7 @@
    * ───────────────────────────────────────────────────────────────────────── */
 
   --config-max-width:       80rem;      /* 1280px — site-wide content cap      */
+  --config-page-gutter:     1.25rem;    /* 20px — mobile horizontal gutter */
   --config-radius-focus:    3px;        /* focus ring border-radius            */
   --config-theme-duration:  0.2s;       /* light/dark crossfade speed          */
   --config-transition-ease: ease;
@@ -195,6 +196,8 @@
   --color-signature:        var(--theme-signature);
 
   /* Layout */
+  /* Site-wide horizontal page gutter — exposed as the Tailwind px-page utility */
+   --spacing-page: var(--config-page-gutter);
   /*
    * Tailwind v4 breakpoints must resolve to a static length at build time.
    * Keep this value synchronized with --config-max-width in §1.

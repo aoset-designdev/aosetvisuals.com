@@ -1,6 +1,7 @@
 ---
 // src/pages/connect/index.astro
 import Layout from "@/layouts/Layout.astro";
+import { Image } from "astro:assets";
 import connectBg from "@/assets/connect/connect-bg.webp";
 ---
 
@@ -10,9 +11,8 @@ import connectBg from "@/assets/connect/connect-bg.webp";
   ogImage="/images/ogg/aoset-ogg-connect.png"
   hideNav={true}
   hideFooter={true}
+  noIndex={true}
 >
-
-  <!-- noIndex={true} -->
   <!-- Main viewport container -->
 
   <div
@@ -35,11 +35,9 @@ import connectBg from "@/assets/connect/connect-bg.webp";
         class="pointer-events-none absolute inset-0 overflow-hidden"
         aria-hidden="true"
       >
-        <img
-          src={connectBg.src}
+        <Image
+          src={connectBg}
           alt=""
-          width={connectBg.width}
-          height={connectBg.height}
           loading="eager"
           decoding="async"
           class="connect-background absolute inset-0 h-full w-full object-cover"
@@ -125,7 +123,7 @@ import connectBg from "@/assets/connect/connect-bg.webp";
                 focus-visible:outline-2
                 focus-visible:outline-offset-2
                 focus-visible:outline-white"
-                          aria-label="Contact AOSET Visuals on WhatsApp"
+              aria-label="Contact AOSET Visuals on WhatsApp"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -669,17 +667,6 @@ import connectBg from "@/assets/connect/connect-bg.webp";
   /*
    * Slightly visible background movement.
    */
-  /* .connect-background {
-    transform: scale(1.07) translateY(-8px);
-
-    animation: connect-background-settle 1750ms cubic-bezier(0.22, 1, 0.36, 1)
-      450ms forwards;
-
-    will-change: transform;
-    backface-visibility: hidden;
-    transform-origin: center center;
-  } */
-
   .connect-background {
     object-position: 52% center;
 

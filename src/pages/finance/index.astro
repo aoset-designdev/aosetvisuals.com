@@ -1,0 +1,356 @@
+---
+import Layout from "../../layouts/Layout.astro";
+
+export const prerender = true;
+---
+
+<Layout title="Finance Dashboard · AOSET Visuals">
+<main class="mx-auto w-full max-w-[80rem] px-page pt-5 pb-16">
+  <h1 class="mb-5 text-[clamp(1.25rem,4vw,1.6rem)] font-semibold tracking-tight">Finance Dashboard</h1>
+
+  <div class="noprint mb-6 flex items-center gap-3">
+    <nav class="flex min-w-0 flex-1 gap-1 overflow-x-auto border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="tablist" aria-label="Sections">
+    <button class="-mb-px flex-none cursor-pointer border-b-2 border-transparent px-3.5 py-2.75 whitespace-nowrap text-text-muted aria-selected:border-accent aria-selected:font-semibold aria-selected:text-text" role="tab" id="t-pricing" data-tab="pricing" aria-selected="true" aria-controls="tab-pricing">Pricing</button>
+    <button class="-mb-px flex-none cursor-pointer border-b-2 border-transparent px-3.5 py-2.75 whitespace-nowrap text-text-muted aria-selected:border-accent aria-selected:font-semibold aria-selected:text-text" role="tab" id="t-invoices" data-tab="invoices" aria-selected="false" aria-controls="tab-invoices">Invoices</button>
+    <button class="-mb-px flex-none cursor-pointer border-b-2 border-transparent px-3.5 py-2.75 whitespace-nowrap text-text-muted aria-selected:border-accent aria-selected:font-semibold aria-selected:text-text" role="tab" id="t-tax" data-tab="tax" aria-selected="false" aria-controls="tab-tax">Tax Summary</button>
+    <button class="-mb-px flex-none cursor-pointer border-b-2 border-transparent px-3.5 py-2.75 whitespace-nowrap text-text-muted aria-selected:border-accent aria-selected:font-semibold aria-selected:text-text" role="tab" id="t-data" data-tab="data" aria-selected="false" aria-controls="tab-data">Data Export</button>
+  </nav>
+    <div class="flex shrink-0 items-center gap-3 border-b border-border pb-px">
+      <p class="m-0 text-[.72rem] font-bold tracking-[.14em] whitespace-nowrap text-accent uppercase">Owner Managed Section</p>
+      <button class="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl border border-border bg-surface text-text transition-colors hover:border-accent hover:text-accent" type="button" id="openSettings" aria-controls="settings" aria-expanded="false" aria-label="Settings">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    </div>
+  </div>
+
+  <p id="formStatus" role="alert" class="mb-4 min-h-[1.25em] text-[.85rem] text-[#b3412e]"></p>
+
+  <!-- PRICING -->
+  <section id="tab-pricing" role="tabpanel" aria-labelledby="t-pricing">
+    <div class="grid gap-5 md:grid-cols-2">
+      <div class="mb-5 min-w-0 rounded-2xl border border-border bg-surface-elevated p-5">
+        <h2 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Monthly targets</h2>
+        <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Target take-home income / month
+          <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="number" inputmode="decimal" min="0" step="any" data-root="db" data-path="pricing.income"></label>
+        <h2 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase mt-5">Fixed monthly expenses</h2>
+        <div id="fixed"></div>
+        <button class="inline-flex cursor-pointer items-center justify-center gap-1 rounded-[10px] border font-semibold transition-colors border-dashed bg-transparent text-accent hover:bg-accent/10 min-h-[34px] px-2.5 py-1 text-[.82rem]" type="button" data-act="addFixed">+ Add expense</button>
+        <p class="mt-3 text-text-muted">Fixed total: <strong class="text-text" id="fixedTotal">$0</strong></p>
+      </div>
+      <div class="mb-5 min-w-0 rounded-2xl border border-border bg-surface-elevated p-5">
+        <h2 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Monthly projection</h2>
+        <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div class="min-w-0 rounded-xl border border-border bg-surface p-3"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Projected income</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="pIncome">$0</div><div class="text-[.78rem] text-text-muted" id="pCount"></div></div>
+          <div class="min-w-0 rounded-xl border border-border bg-surface p-3"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Total costs</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="pCosts">$0</div><div class="text-[.78rem] text-text-muted">project + fixed</div></div>
+          <div class="min-w-0 rounded-xl border border-border bg-surface p-3"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Net profit</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="pNet">$0</div><div class="text-[.78rem] text-text-muted" id="pGap"></div></div>
+          <div class="min-w-0 rounded-xl border border-border bg-surface p-3"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Net margin</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="pMargin">—</div><div class="text-[.78rem] text-text-muted">after all costs</div></div>
+          <div class="min-w-0 rounded-xl border border-border bg-surface p-3 col-span-2 lg:col-span-2"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Blended $/hr</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="pHourly">—</div><div class="text-[.78rem] text-text-muted" id="pHours"></div></div>
+          <div class="min-w-0 rounded-xl border border-border bg-surface p-3 col-span-2 lg:col-span-2"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Fees needed to hit target</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="pNeeded">$0</div><div class="text-[.78rem] text-text-muted">at current project costs</div></div>
+        </div>
+      </div>
+    </div>
+    <h2 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase mt-2">Projects &amp; packages</h2>
+    <div id="projects" class="grid gap-3.5 md:grid-cols-2"></div>
+    <button class="inline-flex cursor-pointer items-center justify-center gap-1 rounded-[10px] border font-semibold transition-colors border-dashed bg-transparent text-accent hover:bg-accent/10 min-h-[34px] px-2.5 py-1 text-[.82rem] mt-3" type="button" data-act="addProject">+ Add project</button>
+  </section>
+
+  <!-- INVOICES -->
+  <section id="tab-invoices" role="tabpanel" aria-labelledby="t-invoices" hidden>
+    <div class="noprint mb-5 min-w-0 rounded-2xl border border-border bg-surface-elevated p-5">
+      <h2 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Receivables</h2>
+      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div class="min-w-0 rounded-xl border border-border bg-surface p-3"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Received (all time)</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="recvReceived">$0</div><div class="text-[.78rem] text-text-muted" id="recvReceivedLabel">sum of payments</div></div>
+        <div class="min-w-0 rounded-xl border border-border bg-surface p-3"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Received this month</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="recvMonth">$0</div><div class="text-[.78rem] text-text-muted" id="recvMonthLabel">payments dated this month</div></div>
+        <div class="min-w-0 rounded-xl border border-border bg-surface p-3"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Outstanding</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="recvOutstanding">$0</div><div class="text-[.78rem] text-text-muted" id="recvOutstandingLabel">not void</div></div>
+        <div class="min-w-0 rounded-xl border border-border bg-surface p-3"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Overdue</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="recvOverdue">$0</div><div class="text-[.78rem] text-text-muted" id="recvOverdueCount"></div></div>
+      </div>
+    </div>
+
+    <div class="noprint mb-5 min-w-0 rounded-2xl border border-border bg-surface-elevated p-5">
+      <h2 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">New invoice</h2>
+      <div class="grid gap-5 md:grid-cols-2">
+        <div>
+          <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Client name<input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" data-root="draft" data-path="client.name"></label>
+          <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Client email<input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="email" data-root="draft" data-path="client.email"></label>
+          <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Client address<textarea class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text min-h-16" rows="2" data-root="draft" data-path="client.address"></textarea></label>
+        </div>
+        <div>
+          <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Invoice date<input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="date" data-root="draft" data-path="issued"></label>
+          <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Due date<input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="date" data-root="draft" data-path="due"></label>
+          <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Tax rate (%)<input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="number" inputmode="decimal" min="0" step="any" data-root="draft" data-path="taxRate"></label>
+          <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Upfront deposit (%)<input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="number" inputmode="decimal" min="0" step="any" data-root="draft" data-path="depositRate"></label>
+        </div>
+      </div>
+      <h2 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase mt-5">Line items</h2>
+      <div id="items"></div>
+      <div class="mt-2.5 flex flex-wrap items-center gap-2">
+        <button class="inline-flex cursor-pointer items-center justify-center gap-1 rounded-[10px] border font-semibold transition-colors border-dashed bg-transparent text-accent hover:bg-accent/10 min-h-[34px] px-2.5 py-1 text-[.82rem]" type="button" data-act="addItem">+ Add line</button>
+        <select class="min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text w-auto max-w-full" id="fromProject" aria-label="Project to add"></select>
+        <button class="inline-flex cursor-pointer items-center justify-center gap-1 rounded-[10px] border font-semibold transition-colors border-dashed bg-transparent text-accent hover:bg-accent/10 min-h-[34px] px-2.5 py-1 text-[.82rem]" type="button" data-act="fromProject">Add project fee</button>
+      </div>
+      <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted mt-3.5">Stripe payment link<input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" data-root="draft" data-path="stripeLink" placeholder="https://buy.stripe.com/..." aria-label="Stripe payment link"></label>
+      <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted mt-3.5">Notes<textarea class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text min-h-16" rows="2" data-root="draft" data-path="notes"></textarea></label>
+      <p class="text-text-muted">Draft total: <strong class="text-text" id="draftTotal">$0</strong></p>
+      <p class="text-text-muted">Deposit due now: <strong class="text-text" id="draftDeposit">$0</strong></p>
+      <div class="mt-2.5 flex flex-wrap gap-2">
+        <button class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1 rounded-[10px] border border-accent bg-accent px-4 py-2 font-semibold text-white transition-colors hover:bg-accent-hover" type="button" data-act="createInvoice">Create invoice <span id="nextNo"></span></button>
+        <button class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1 rounded-[10px] border px-4 py-2 font-semibold transition-colors border-dashed bg-transparent text-accent hover:bg-accent/10" type="button" data-act="resetDraft">Clear</button>
+      </div>
+    </div>
+
+    <div class="noprint mb-5 min-w-0 rounded-2xl border border-border bg-surface-elevated p-5">
+      <h2 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Invoice history</h2>
+      <div id="invList"></div>
+    </div>
+
+    <div id="paymentPanel" class="noprint mb-5 min-w-0 rounded-2xl border border-border bg-surface-elevated p-5" hidden>
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="m-0 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Payments · <span id="payInvLabel"></span></h2>
+        <button class="inline-flex min-h-[34px] cursor-pointer items-center justify-center rounded-[10px] border border-dashed bg-transparent px-2.5 py-1 text-[.82rem] font-semibold text-accent hover:bg-accent/10" type="button" data-act="closePayments">Close</button>
+      </div>
+      <div id="payList" class="mb-4"></div>
+      <h3 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Record a payment</h3>
+      <div class="grid gap-3 md:grid-cols-4">
+        <label class="flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Date
+          <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="date" data-root="pay" data-path="date" aria-label="Payment date"></label>
+        <label class="flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Amount
+          <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="number" inputmode="decimal" min="0" step="any" data-root="pay" data-path="amount" aria-label="Payment amount"></label>
+        <label class="flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Method
+          <select class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" data-root="pay" data-path="method" aria-label="Payment method">
+            <option value="card">Card</option><option value="paypal">PayPal</option><option value="zelle">Zelle</option><option value="cash">Cash</option><option value="check">Check</option><option value="transfer">Bank transfer</option><option value="other">Other</option>
+          </select></label>
+        <label class="flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Note
+          <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" data-root="pay" data-path="note" aria-label="Payment note"></label>
+      </div>
+      <div class="mt-3 flex flex-wrap items-center gap-3">
+        <button class="inline-flex min-h-[42px] cursor-pointer items-center justify-center rounded-[10px] border border-accent bg-accent px-4 py-2 font-semibold text-white transition-colors hover:bg-accent-hover" type="button" data-act="addPayment">Record payment</button>
+        <span class="text-text-muted" id="payBalance"></span>
+      </div>
+    </div>
+
+    <div id="previewWrap" hidden>
+      <div class="noprint mb-3 flex flex-wrap items-center justify-between gap-2.5">
+        <span class="text-text-muted" id="previewLabel"></span>
+        <span class="flex gap-2">
+          <button class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1 rounded-[10px] border border-accent bg-accent px-4 py-2 font-semibold text-white transition-colors hover:bg-accent-hover" type="button" data-act="print">Print · Letter 8.5×11</button>
+          <button class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1 rounded-[10px] border px-4 py-2 font-semibold transition-colors border-dashed bg-transparent text-accent hover:bg-accent/10" type="button" data-act="closePreview">Close</button>
+        </span>
+      </div>
+      <div class="overflow-x-auto pt-1 pb-3"><div id="doc" class="relative mx-auto min-h-[11in] w-full min-w-[300px] max-w-[8.5in] bg-white p-[clamp(20px,6vw,0.6in)] shadow-[0_1px_8px_rgba(0,0,0,.14)]"></div></div>
+    </div>
+  </section>
+
+  <!-- TAX SUMMARY -->
+  <section id="tab-tax" role="tabpanel" aria-labelledby="t-tax" hidden>
+    <div class="mb-5 min-w-0 rounded-2xl border border-border bg-surface-elevated p-5">
+      <h2 class="mb-1 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Tax summary · <span id="taxStateLabel">Florida</span></h2>
+      <p class="mb-3 text-[.8rem] text-text-muted">Informational only, not tax advice. Only lines marked "Taxable" count toward taxable sales. Void invoices are excluded.</p>
+      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div class="min-w-0 rounded-xl border border-border bg-surface p-3"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Taxable sales</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="taxTaxable">$0</div><div class="text-[.78rem] text-text-muted" id="taxTaxableLabel">marked Taxable</div></div>
+        <div class="min-w-0 rounded-xl border border-border bg-surface p-3"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Non-taxable sales</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="taxNonTaxable">$0</div><div class="text-[.78rem] text-text-muted" id="taxNonTaxableLabel">not marked</div></div>
+        <div class="min-w-0 rounded-xl border border-border bg-surface p-3"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Estimated sales tax</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="taxEstimate">$0</div><div class="text-[.78rem] text-text-muted" id="taxEstimateLabel"></div></div>
+        <div class="min-w-0 rounded-xl border border-border bg-surface p-3"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Sales tax added to invoices</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="taxAddedToInvoices">$0</div><div class="text-[.78rem] text-text-muted" id="taxAddedLabel">from the invoice tax rate</div></div>
+      </div>
+      <div class="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-4">
+        <div class="min-w-0 rounded-xl border border-border bg-surface p-3"><div class="text-[.72rem] tracking-[.05em] text-text-muted uppercase">Tax reserve</div><div class="text-[clamp(1.05rem,3.2vw,1.25rem)] font-semibold break-words tabular-nums" id="taxReserve">$0</div><div class="text-[.78rem] text-text-muted" id="taxReserveLabel"></div></div>
+      </div>
+    </div>
+
+    <div class="mb-5 min-w-0 rounded-2xl border border-border bg-surface-elevated p-5">
+      <h2 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">By service</h2>
+      <div class="overflow-x-auto [-webkit-overflow-scrolling:touch]">
+        <table class="w-full border-collapse text-[.9rem]">
+          <thead><tr>
+            <th class="border-b border-border px-2 py-2.5 text-left text-[.72rem] font-semibold text-text-muted uppercase">Service</th>
+            <th class="border-b border-border px-2 py-2.5 text-right text-[.72rem] font-semibold text-text-muted uppercase">Lines</th>
+            <th class="border-b border-border px-2 py-2.5 text-right text-[.72rem] font-semibold text-text-muted uppercase">Taxable</th>
+            <th class="border-b border-border px-2 py-2.5 text-right text-[.72rem] font-semibold text-text-muted uppercase">Non-taxable</th>
+          </tr></thead>
+          <tbody id="taxRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- DATA EXPORT -->
+  <section id="tab-data" role="tabpanel" aria-labelledby="t-data" hidden>
+    <div class="grid gap-5 md:grid-cols-2">
+      <div class="mb-5 min-w-0 rounded-2xl border border-border bg-surface-elevated p-5">
+        <h2 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Export</h2>
+        <p class="text-text-muted">Saves a complete JSON snapshot of pricing, invoices, numbering, and brand settings. Keep dated copies to build your financial history.</p>
+        <div class="mt-2.5 flex flex-wrap gap-2">
+          <button class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1 rounded-[10px] border border-accent bg-accent px-4 py-2 font-semibold text-white transition-colors hover:bg-accent-hover" type="button" data-act="export">Download JSON</button>
+          <button class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1 rounded-[10px] border px-4 py-2 font-semibold transition-colors border-dashed bg-transparent text-accent hover:bg-accent/10" type="button" data-act="copyExport">Copy JSON</button>
+        </div>
+        <textarea class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-text mt-3 font-mono text-[.82rem]" id="exportBox" rows="8" readonly placeholder="If download is unavailable, the JSON appears here to copy."></textarea>
+      </div>
+      <div class="mb-5 min-w-0 rounded-2xl border border-border bg-surface-elevated p-5">
+        <h2 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Import</h2>
+        <p class="text-text-muted">Replaces current data with a previously exported file. Export first if you want a backup.</p>
+        <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="file" accept="application/json,.json" id="importFile" aria-label="Choose JSON file">
+        <h2 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase mt-5">Or paste JSON</h2>
+        <textarea class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-text font-mono text-[.82rem]" id="importBox" rows="6" placeholder="Paste exported JSON here"></textarea>
+        <div class="mt-2.5"><button class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1 rounded-[10px] border border-accent bg-accent px-4 py-2 font-semibold text-white transition-colors hover:bg-accent-hover" type="button" data-act="importPaste">Import pasted JSON</button></div>
+        <p class="mt-2 text-[#b3412e]" id="importErr" role="alert"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SETTINGS DRAWER -->
+<div class="noprint fixed inset-0 z-40 bg-black/40 opacity-0 transition-opacity duration-300" id="overlay" hidden></div>
+<aside id="settings" class="noprint fixed inset-y-0 right-0 z-50 flex w-[min(460px,100vw)] translate-x-full flex-col border-l border-border bg-surface-elevated text-text shadow-2xl transition-[transform,visibility] duration-300 invisible pt-[env(safe-area-inset-top)]" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
+  <header class="flex items-center justify-between border-b border-border px-4.5 py-3.5">
+    <h2 class="m-0 text-base font-semibold" id="settingsTitle">Settings</h2>
+    <button class="grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-xl border border-border bg-surface text-text transition-colors hover:border-accent hover:text-accent" type="button" data-act="closeSettings" aria-label="Close settings">×</button>
+  </header>
+  <div class="grid gap-6 overflow-y-auto p-4.5">
+    <section class="min-w-0">
+      <h3 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Logo</h3>
+      <div class="flex flex-wrap items-center gap-3.5">
+        <div class="grid h-21 w-21 shrink-0 place-items-center overflow-hidden rounded-xl border border-dashed border-border bg-surface" id="logoPreview" aria-hidden="true"></div>
+        <div>
+          <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" id="logoFile" aria-label="Upload logo">
+          <p class="text-[.8rem] text-text-muted">Under 300 KB. Stored with your data so it travels in exports.</p>
+          <button class="inline-flex cursor-pointer items-center justify-center gap-1 rounded-[10px] border font-semibold transition-colors border-dashed bg-transparent text-accent hover:bg-accent/10 min-h-[34px] px-2.5 py-1 text-[.82rem]" type="button" data-act="removeLogo">Remove logo</button>
+        </div>
+      </div>
+    </section>
+    <section class="min-w-0">
+      <h3 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Tax</h3>
+      <p class="mb-3 text-[.8rem] text-text-muted">Estimates only. Florida has no state income tax, so the reserve below is for your own planning.</p>
+      <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Tax state
+        <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="text" maxlength="60" data-root="db" data-path="tax.state" aria-label="Tax state"></label>
+      <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Local sales tax rate (%)
+        <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="number" inputmode="decimal" min="0" max="100" step="any" data-root="db" data-path="tax.salesTaxRate" aria-label="Local sales tax rate"></label>
+      <p class="mb-4 text-[.8rem] text-text-muted">Enter the combined state and county rate. Miami-Dade is 7%. Sales tax applies only to lines marked Taxable.</p>
+      <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Tax reserve (% of billed)
+        <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="number" inputmode="decimal" min="0" max="100" step="any" data-root="db" data-path="tax.taxReservePercent" aria-label="Tax reserve percent"></label>
+    </section>
+
+    <section class="min-w-0">
+      <h3 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Sync &amp; offline</h3>
+      <label class="mb-3 flex items-center gap-2 text-[.9rem] text-text"><input type="checkbox" data-root="db" data-path="sync.reserveNumberBlocks"> Reserve invoice number blocks for offline use</label>
+      <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Block size (numbers per device)
+        <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="number" inputmode="numeric" min="1" max="50" step="1" data-root="db" data-path="sync.blockSize" aria-label="Block size"></label>
+      <p class="text-[.8rem] text-text-muted">Unused numbers in a block leave gaps in the sequence. Keep the block small. Sync is not active yet, so these values are saved for later.</p>
+    </section>
+
+    <section class="min-w-0">
+      <h3 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Overhead</h3>
+      <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Billable hours per month
+        <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="number" inputmode="decimal" min="0" step="any" data-root="db" data-path="pricing.billableHours" aria-label="Billable hours per month"></label>
+      <p class="text-[.8rem] text-text-muted">Fixed costs are divided by these hours to get an overhead rate per hour. Each project is charged that rate for its estimated hours.</p>
+    </section>
+
+    <section class="min-w-0">
+      <h3 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Services</h3>
+      <p class="mb-3 text-[.8rem] text-text-muted">The services list, as JSON. Each service needs an id, a name, and a taxable flag. Projects and invoice lines pick from this list, or choose Custom for exceptions.</p>
+      <textarea class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text font-mono text-[.82rem]" id="servicesJson" rows="14" spellcheck="false" aria-label="Services JSON"></textarea>
+      <p class="mt-2 text-[#b3412e]" id="servicesErr" role="alert"></p>
+      <div class="mt-2.5 flex flex-wrap gap-2">
+        <button class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1 rounded-[10px] border px-4 py-2 font-semibold transition-colors border-accent bg-accent text-white hover:bg-accent-hover" type="button" data-act="applyServices">Apply</button>
+        <button class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1 rounded-[10px] border px-4 py-2 font-semibold transition-colors border-dashed bg-transparent text-accent hover:bg-accent/10" type="button" data-act="resetServices">Reset to starter list</button>
+        <button class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1 rounded-[10px] border px-4 py-2 font-semibold transition-colors border-dashed bg-transparent text-accent hover:bg-accent/10" type="button" data-act="exportServices">Export file</button>
+      </div>
+      <label class="mt-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Import a services file
+        <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="file" accept="application/json,.json" id="servicesFile" aria-label="Import services file"></label>
+    </section>
+
+    <section class="min-w-0">
+      <h3 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Payment</h3>
+      <p class="mb-3 text-[.8rem] text-text-muted">Choose how clients can pay. Each method appears on an invoice only when it is turned on and filled in.</p>
+
+      <label class="mb-3 flex items-center gap-2 text-[.9rem] text-text"><input type="checkbox" data-root="db" data-path="payment.stripeEnabled"> Stripe card payments</label>
+      <p class="mb-4 text-[.8rem] text-text-muted">Paste a Stripe payment link on each invoice. Create the link with the same amount as the invoice's "Deposit due now" or total.</p>
+
+      <label class="mb-3 flex items-center gap-2 text-[.9rem] text-text"><input type="checkbox" data-root="db" data-path="payment.paypalEnabled"> PayPal</label>
+      <label class="mb-4 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">PayPal.me username
+        <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" data-root="db" data-path="payment.paypalUser" placeholder="yourname" aria-label="PayPal.me username"></label>
+
+      <label class="mb-3 flex items-center gap-2 text-[.9rem] text-text"><input type="checkbox" data-root="db" data-path="payment.zelleEnabled"> Zelle</label>
+      <label class="mb-4 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Zelle email or phone
+        <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" data-root="db" data-path="payment.zelleContact" placeholder="billing@example.com" aria-label="Zelle contact"></label>
+    </section>
+
+    <section class="min-w-0">
+      <h3 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Invoice defaults</h3>
+      <label class="mb-3 flex min-w-0 flex-col gap-1.5 text-[.82rem] text-text-muted">Default upfront deposit (%)
+        <input class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-base text-text" type="number" inputmode="decimal" min="0" max="100" step="any" data-root="db" data-path="brand.defaultDepositRate" aria-label="Default upfront deposit"></label>
+      <p class="text-[.8rem] text-text-muted">New invoices start with this deposit. You can still change it on any invoice.</p>
+    </section>
+
+    <section class="min-w-0">
+      <h3 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Brand JSON</h3>
+      <p class="text-[.8rem] text-text-muted">Controls invoice branding and business details.</p>
+      <textarea class="w-full min-w-0 rounded-[10px] border border-border bg-surface px-3 py-2.5 text-text font-mono text-[.82rem]" id="brandJson" rows="16" spellcheck="false" aria-label="Brand JSON"></textarea>
+      <div class="mt-2.5 flex flex-wrap gap-2">
+        <button class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1 rounded-[10px] border border-accent bg-accent px-4 py-2 font-semibold text-white transition-colors hover:bg-accent-hover" type="button" data-act="applyBrand">Apply</button>
+        <button class="inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-1 rounded-[10px] border px-4 py-2 font-semibold transition-colors border-dashed bg-transparent text-accent hover:bg-accent/10" type="button" data-act="resetBrand">Reset to default</button>
+      </div>
+      <p class="mt-2 text-[#b3412e]" id="brandErr" role="alert"></p>
+    </section>
+    <section class="min-w-0">
+      <h3 class="mb-3 text-xs font-semibold tracking-[.06em] text-text-muted uppercase">Reference</h3>
+      <pre class="m-0 font-mono text-[.8rem] whitespace-pre-wrap text-text-muted">businessName, tagline, address (array), email, phone, website, taxId
+accent (hex), currency (ISO code), locale
+numberPrefix (e.g. "INV-"), numberPadding (digits)
+defaultDepositRate (0-100), paymentInstructions, terms, footer
+payment settings are edited in the Payment section above</pre>
+    </section>
+  </div>
+</aside>
+
+<div id="toast" role="status" aria-live="polite" class="noprint pointer-events-none fixed bottom-[calc(env(safe-area-inset-bottom)+20px)] left-1/2 z-60 max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-[10px] bg-text px-4 py-2.5 text-center text-[.9rem] text-surface opacity-0 transition-opacity duration-200"></div>
+</Layout>
+
+<script>
+  import "../../scripts/finance.ts";
+</script>
+
+<style is:global>
+/* Print-only rules. Printing must be CSS: a page size and isolation can't be done with utilities. */
+@page {
+  size: 8.5in 11in;
+  margin: 0;
+}
+
+@media print {
+  .noprint {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  body * {
+    visibility: hidden;
+  }
+  #doc,
+  #doc * {
+    visibility: visible;
+  }
+  #doc {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 8.5in !important;
+    height: 11in !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0.6in !important;
+    box-shadow: none !important;
+    overflow: hidden;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  #doc .doc-foot {
+    position: absolute !important;
+    left: 0.6in;
+    right: 0.6in;
+    bottom: 0.5in;
+    margin: 0 !important;
+  }
+}
+</style>

@@ -23,18 +23,9 @@
  * and transition smoothly between light and dark modes.
  */
 
-import {
-  useTranslations,
-  localizePath,
-  switchLocalePath,
-} from '../i18n/utils';
+import { useTranslations, localizePath, switchLocalePath } from "../i18n/utils";
 
-import {
-  locales,
-  localeNames,
-  type Locale,
-} from '../i18n/config';
-
+import { locales, localeNames, type Locale } from "../i18n/config";
 
 /* ============================================================
    COMPONENT PROPS
@@ -48,7 +39,6 @@ const { locale } = Astro.props;
 
 const t = useTranslations(locale);
 
-
 /* ============================================================
    NAVIGATION
    ------------------------------------------------------------
@@ -60,27 +50,26 @@ const t = useTranslations(locale);
 
 const navItems = [
   {
-    key: 'home' as const,
-    path: '',
+    key: "home" as const,
+    path: "",
   },
 
   {
-    key: 'about' as const,
-    path: '',
-    hash: 'about',
+    key: "work" as const,
+    path: "/work",
   },
 
   {
-    key: 'work' as const,
-    path: '/work',
+    key: "about" as const,
+    path: "",
+    hash: "about",
   },
 
   {
-    key: 'contact' as const,
-    path: '/contact',
+    key: "contact" as const,
+    path: "/contact",
   },
 ];
-
 
 /* ============================================================
    CURRENT ROUTE
@@ -88,22 +77,18 @@ const navItems = [
 
 const currentPath = Astro.url.pathname;
 
-
 /**
  * Determine whether a regular route is currently active.
  *
  * Hash-based items such as About are intentionally excluded.
  */
 function isActive(path: string): boolean {
-  const target =
-    localizePath(locale, path).replace(/\/$/, '') || '/';
+  const target = localizePath(locale, path).replace(/\/$/, "") || "/";
 
-  const current =
-    currentPath.replace(/\/$/, '') || '/';
+  const current = currentPath.replace(/\/$/, "") || "/";
 
   return current === target;
 }
-
 
 /**
  * Build the final localized navigation URL.
@@ -122,81 +107,58 @@ function isActive(path: string): boolean {
  * Contact:
  * /en/contact
  */
-function navHref(
-  item: (typeof navItems)[number],
-): string {
-  const base =
-    localizePath(locale, item.path);
+function navHref(item: (typeof navItems)[number]): string {
+  const base = localizePath(locale, item.path);
 
-  return item.hash
-    ? `${base}#${item.hash}`
-    : base;
+  return item.hash ? `${base}#${item.hash}` : base;
 }
 ---
 
 <header
   id="site-header"
-  class="
-    sticky
+  class="sticky
     top-0
     z-50
     w-full
-
     border-b
     border-border
-
     bg-surface/90
     backdrop-blur-sm
-
     transition-colors
     duration-200
-
-    motion-reduce:transition-none
-  "
+    motion-reduce:transition-none"
 >
   <div
-    class="
-      mx-auto
+    class="mx-auto
       flex
       max-w-7xl
       items-center
       justify-between
       gap-6
-
       px-4
       py-3
-
       sm:px-6
-      lg:px-8
-    "
+      lg:px-8"
   >
     <!-- ===================================================== -->
     <!-- BRAND                                                 -->
     <!-- ===================================================== -->
 
     <a
-      href={localizePath(locale, '/')}
-      class="
-        brand-link
+      href={localizePath(locale, "/")}
+      class="brand-link
         group
-
         flex
         shrink-0
         items-center
-
         rounded-xs
-
         text-text
-
         transition-colors
         duration-200
-
         focus-visible:outline-none
         focus-visible:ring-2
         focus-visible:ring-accent
-
-        motion-reduce:transition-none
-      "
+        motion-reduce:transition-none"
       aria-label="AOSET Visuals — Home"
     >
       <!--
@@ -239,7 +201,6 @@ function navHref(
         ></path>
       </svg>
 
-
       <!-- Mobile brand lockup -->
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -262,46 +223,30 @@ function navHref(
       </svg>
     </a>
 
-
     <!-- ===================================================== -->
     <!-- DESKTOP NAVIGATION                                    -->
     <!-- ===================================================== -->
 
-    <nav
-      aria-label="Main navigation"
-      class="hidden md:block"
-    >
+    <nav aria-label="Main navigation" class="hidden md:block">
       <ul
-        class="
-          flex
+        class="flex
           items-center
           gap-5
-
           text-sm
           font-medium
-
-          lg:gap-8
-        "
+          lg:gap-8"
       >
         {
           navItems.map((item) => {
-            const active =
-              !item.hash &&
-              isActive(item.path);
+            const active = !item.hash && isActive(item.path);
 
             return (
               <li>
                 <a
                   href={navHref(item)}
-                  aria-current={
-                    active
-                      ? 'page'
-                      : undefined
-                  }
+                  aria-current={active ? "page" : undefined}
                   class={`rounded-xs transition-colors duration-200 hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent motion-reduce:transition-none ${
-                    active
-                      ? 'text-accent'
-                      : 'text-text-muted'
+                    active ? "text-accent" : "text-text-muted"
                   }`}
                 >
                   {t.nav[item.key]}
@@ -313,54 +258,36 @@ function navHref(
       </ul>
     </nav>
 
-
     <!-- ===================================================== -->
     <!-- DESKTOP CONTROLS                                      -->
     <!-- ===================================================== -->
 
-    <div
-      class="
-        hidden
+    <div class="hidden
         items-center
         gap-3
-
-        md:flex
-      "
-    >
+        md:flex">
       <!-- Language switcher -->
-      <details
-        class="js-dropdown relative"
-      >
+      <details class="js-dropdown relative">
         <summary
-          class="
-            flex
+          class="flex
             cursor-pointer
             list-none
             items-center
             gap-1
-
             rounded-md
-
             px-2
             py-1
-
             text-sm
             font-medium
             text-text-muted
-
             transition-colors
             duration-200
-
             hover:text-accent
-
             focus-visible:outline-none
             focus-visible:ring-2
             focus-visible:ring-accent
-
             motion-reduce:transition-none
-
-            [&::-webkit-details-marker]:hidden
-          "
+            [&::-webkit-details-marker]:hidden"
           aria-label="Select language"
         >
           {locale.toUpperCase()}
@@ -378,42 +305,27 @@ function navHref(
         </summary>
 
         <ul
-          class="
-            absolute
+          class="absolute
             right-0
-
             mt-2
             min-w-32
-
             rounded-md
-
             border
             border-border
-
             bg-surface
-
             py-1
-
             shadow-lg
-
             transition-colors
             duration-200
-
-            motion-reduce:transition-none
-          "
+            motion-reduce:transition-none"
         >
           {
             locales.map((l) => (
               <li>
                 <a
-                  href={switchLocalePath(
-                    Astro.url,
-                    l,
-                  )}
+                  href={switchLocalePath(Astro.url, l)}
                   class={`block px-3 py-1.5 text-sm transition-colors duration-200 hover:text-accent motion-reduce:transition-none ${
-                    l === locale
-                      ? 'font-medium text-accent'
-                      : 'text-text-muted'
+                    l === locale ? "font-medium text-accent" : "text-text-muted"
                   }`}
                 >
                   {localeNames[l]}
@@ -424,34 +336,25 @@ function navHref(
         </ul>
       </details>
 
-
       <!-- Desktop theme toggle -->
       <button
         id="theme-toggle"
         type="button"
         aria-label="Toggle dark mode"
-        class="
-          flex
+        class="flex
           h-9
           w-9
           items-center
           justify-center
-
           rounded-md
-
           text-text-muted
-
           transition-colors
           duration-200
-
           hover:text-accent
-
           focus-visible:outline-none
           focus-visible:ring-2
           focus-visible:ring-accent
-
-          motion-reduce:transition-none
-        "
+          motion-reduce:transition-none"
       >
         <svg
           id="icon-sun"
@@ -462,11 +365,7 @@ function navHref(
           stroke-width="2"
           aria-hidden="true"
         >
-          <circle
-            cx="12"
-            cy="12"
-            r="4"
-          ></circle>
+          <circle cx="12" cy="12" r="4"></circle>
 
           <path
             d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
@@ -482,13 +381,10 @@ function navHref(
           stroke-width="2"
           aria-hidden="true"
         >
-          <path
-            d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
-          ></path>
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
         </svg>
       </button>
     </div>
-
 
     <!-- ===================================================== -->
     <!-- MOBILE MENU TOGGLE                                    -->
@@ -500,45 +396,30 @@ function navHref(
       aria-label="Open navigation menu"
       aria-expanded="false"
       aria-controls="mobile-menu-panel"
-      class="
-        mobile-menu-toggle
-
+      class="mobile-menu-toggle
         relative
-
         flex
         size-10
         items-center
         justify-center
-
         rounded-md
-
         text-text
-
         transition-colors
         duration-200
-
         hover:text-accent
-
         focus-visible:outline-none
         focus-visible:ring-2
         focus-visible:ring-accent
-
         md:hidden
-
-        motion-reduce:transition-none
-      "
+        motion-reduce:transition-none"
     >
       <!-- Hamburger / close icon -->
-      <span
-        class="mobile-menu-icon"
-        aria-hidden="true"
-      >
+      <span class="mobile-menu-icon" aria-hidden="true">
         <span class="mobile-menu-line"></span>
         <span class="mobile-menu-line"></span>
       </span>
     </button>
   </div>
-
 
   <!-- ======================================================= -->
   <!-- MOBILE NAVIGATION PANEL                                 -->
@@ -550,71 +431,48 @@ function navHref(
 
   <div
     id="mobile-menu-panel"
-    class="
-      mobile-menu-panel
-
+    class="mobile-menu-panel
       absolute
       inset-x-0
       top-full
-
       h-[calc(100svh-4rem)]
-
       border-t
       border-border
-
       bg-surface
-
-      md:hidden
-    "
+      md:hidden"
     aria-hidden="true"
   >
     <div
-      class="
-        mx-auto
+      class="mx-auto
         flex
         h-full
         max-w-7xl
         flex-col
-
         px-6
-        py-8
-      "
+        py-8"
     >
       <!-- ================================================= -->
       <!-- MOBILE PRIMARY NAVIGATION                         -->
       <!-- ================================================= -->
 
-      <nav
-        aria-label="Mobile navigation"
-      >
+      <nav aria-label="Mobile navigation">
         <ul
-          class="
-            mobile-nav-list
-
+          class="mobile-nav-list
             flex
             flex-col
-            gap-3
-          "
+            gap-3"
         >
           {
             navItems.map((item) => {
-              const active =
-                !item.hash &&
-                isActive(item.path);
+              const active = !item.hash && isActive(item.path);
 
               return (
                 <li class="mobile-nav-item">
                   <a
                     href={navHref(item)}
-                    aria-current={
-                      active
-                        ? 'page'
-                        : undefined
-                    }
+                    aria-current={active ? "page" : undefined}
                     class={`mobile-nav-link block py-2 font-editorial-body text-[1.55rem] font-light leading-tight tracking-[-0.02em] transition-colors duration-200 hover:text-accent focus-visible:outline-none focus-visible:text-accent motion-reduce:transition-none ${
-                      active
-                        ? 'text-accent'
-                        : 'text-text'
+                      active ? "text-accent" : "text-text"
                     }`}
                   >
                     {t.nav[item.key]}
@@ -626,52 +484,37 @@ function navHref(
         </ul>
       </nav>
 
-
       <!-- ================================================= -->
       <!-- MOBILE SECONDARY CONTROLS                         -->
       <!-- ================================================= -->
 
       <div
-        class="
-          mobile-menu-secondary
-
+        class="mobile-menu-secondary
           mt-auto
-
           border-t
           border-border
-
           pt-6
-          pb-2
-        "
+          pb-2"
       >
         <div
-          class="
-            flex
+          class="flex
             items-center
             justify-between
-            gap-6
-          "
+            gap-6"
         >
           <!-- Language choices -->
           <div
-            class="
-              flex
+            class="flex
               items-center
-              gap-4
-            "
+              gap-4"
             aria-label="Language selector"
           >
             {
               locales.map((l) => (
                 <a
-                  href={switchLocalePath(
-                    Astro.url,
-                    l,
-                  )}
+                  href={switchLocalePath(Astro.url, l)}
                   class={`font-editorial-body text-sm uppercase tracking-[0.12em] transition-colors duration-200 hover:text-accent focus-visible:outline-none focus-visible:text-accent motion-reduce:transition-none ${
-                    l === locale
-                      ? 'font-medium text-accent'
-                      : 'text-text-muted'
+                    l === locale ? "font-medium text-accent" : "text-text-muted"
                   }`}
                 >
                   {l.toUpperCase()}
@@ -680,33 +523,24 @@ function navHref(
             }
           </div>
 
-
           <!-- Mobile theme toggle -->
           <button
             id="theme-toggle-mobile"
             type="button"
             aria-label="Toggle dark mode"
-            class="
-              flex
+            class="flex
               size-10
               items-center
               justify-center
-
               rounded-full
-
               text-text-muted
-
               transition-colors
               duration-200
-
               hover:text-accent
-
               focus-visible:outline-none
               focus-visible:ring-2
               focus-visible:ring-accent
-
-              motion-reduce:transition-none
-            "
+              motion-reduce:transition-none"
           >
             <svg
               id="icon-sun-mobile"
@@ -717,11 +551,7 @@ function navHref(
               stroke-width="2"
               aria-hidden="true"
             >
-              <circle
-                cx="12"
-                cy="12"
-                r="4"
-              ></circle>
+              <circle cx="12" cy="12" r="4"></circle>
 
               <path
                 d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
@@ -737,9 +567,7 @@ function navHref(
               stroke-width="2"
               aria-hidden="true"
             >
-              <path
-                d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
-              ></path>
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
             </svg>
           </button>
         </div>
@@ -747,7 +575,6 @@ function navHref(
     </div>
   </div>
 </header>
-
 
 <script>
   /**
@@ -762,59 +589,35 @@ function navHref(
        ELEMENT REFERENCES
        ======================================================== */
 
-    const html =
-      document.documentElement;
+    const html = document.documentElement;
 
-    const mobileMenuButton =
-      document.getElementById(
-        'mobile-menu-toggle',
-      ) as HTMLButtonElement | null;
+    const mobileMenuButton = document.getElementById(
+      "mobile-menu-toggle",
+    ) as HTMLButtonElement | null;
 
-    const mobileMenuPanel =
-      document.getElementById(
-        'mobile-menu-panel',
-      ) as HTMLDivElement | null;
-
+    const mobileMenuPanel = document.getElementById(
+      "mobile-menu-panel",
+    ) as HTMLDivElement | null;
 
     /* ========================================================
        THEME ICON SYNCHRONIZATION
        ======================================================== */
 
     function syncIcons() {
-      const isDark =
-        html.getAttribute(
-          'data-theme',
-        ) === 'dark';
+      const isDark = html.getAttribute("data-theme") === "dark";
+
+      document.getElementById("icon-sun")?.classList.toggle("hidden", isDark);
+
+      document.getElementById("icon-moon")?.classList.toggle("hidden", !isDark);
 
       document
-        .getElementById('icon-sun')
-        ?.classList.toggle(
-          'hidden',
-          isDark,
-        );
+        .getElementById("icon-sun-mobile")
+        ?.classList.toggle("hidden", isDark);
 
       document
-        .getElementById('icon-moon')
-        ?.classList.toggle(
-          'hidden',
-          !isDark,
-        );
-
-      document
-        .getElementById('icon-sun-mobile')
-        ?.classList.toggle(
-          'hidden',
-          isDark,
-        );
-
-      document
-        .getElementById('icon-moon-mobile')
-        ?.classList.toggle(
-          'hidden',
-          !isDark,
-        );
+        .getElementById("icon-moon-mobile")
+        ?.classList.toggle("hidden", !isDark);
     }
-
 
     /* ========================================================
        THEME TOGGLE
@@ -822,22 +625,12 @@ function navHref(
 
     function toggleTheme() {
       const next =
-        html.getAttribute(
-          'data-theme',
-        ) === 'dark'
-          ? 'light'
-          : 'dark';
+        html.getAttribute("data-theme") === "dark" ? "light" : "dark";
 
-      html.setAttribute(
-        'data-theme',
-        next,
-      );
+      html.setAttribute("data-theme", next);
 
       try {
-        localStorage.setItem(
-          'aoset-theme',
-          next,
-        );
+        localStorage.setItem("aoset-theme", next);
       } catch (_) {
         // Ignore environments where localStorage is unavailable.
       }
@@ -845,97 +638,54 @@ function navHref(
       syncIcons();
     }
 
+    const desktopToggle = document.getElementById("theme-toggle");
 
-    const desktopToggle =
-      document.getElementById(
-        'theme-toggle',
-      );
-
-    const mobileToggle =
-      document.getElementById(
-        'theme-toggle-mobile',
-      );
-
+    const mobileToggle = document.getElementById("theme-toggle-mobile");
 
     if (desktopToggle) {
-      desktopToggle.onclick =
-        toggleTheme;
+      desktopToggle.onclick = toggleTheme;
     }
 
     if (mobileToggle) {
-      mobileToggle.onclick =
-        toggleTheme;
+      mobileToggle.onclick = toggleTheme;
     }
 
     syncIcons();
-
 
     /* ========================================================
        MOBILE MENU
        ======================================================== */
 
     function isMobileMenuOpen(): boolean {
-      return (
-        mobileMenuButton
-          ?.getAttribute(
-            'aria-expanded',
-          ) === 'true'
-      );
+      return mobileMenuButton?.getAttribute("aria-expanded") === "true";
     }
 
-
-    function setMobileMenu(
-      open: boolean,
-    ) {
-      if (
-        !mobileMenuButton ||
-        !mobileMenuPanel
-      ) {
+    function setMobileMenu(open: boolean) {
+      if (!mobileMenuButton || !mobileMenuPanel) {
         return;
       }
 
-      mobileMenuButton.setAttribute(
-        'aria-expanded',
-        String(open),
-      );
+      mobileMenuButton.setAttribute("aria-expanded", String(open));
 
       mobileMenuButton.setAttribute(
-        'aria-label',
-        open
-          ? 'Close navigation menu'
-          : 'Open navigation menu',
+        "aria-label",
+        open ? "Close navigation menu" : "Open navigation menu",
       );
 
-      mobileMenuPanel.setAttribute(
-        'aria-hidden',
-        String(!open),
-      );
+      mobileMenuPanel.setAttribute("aria-hidden", String(!open));
 
-      mobileMenuPanel.classList.toggle(
-        'is-open',
-        open,
-      );
+      mobileMenuPanel.classList.toggle("is-open", open);
 
-      mobileMenuButton.classList.toggle(
-        'is-open',
-        open,
-      );
+      mobileMenuButton.classList.toggle("is-open", open);
 
-      document.body.classList.toggle(
-        'mobile-menu-lock',
-        open,
-      );
+      document.body.classList.toggle("mobile-menu-lock", open);
     }
-
 
     if (mobileMenuButton) {
       mobileMenuButton.onclick = () => {
-        setMobileMenu(
-          !isMobileMenuOpen(),
-        );
+        setMobileMenu(!isMobileMenuOpen());
       };
     }
-
 
     /*
      * Close the mobile panel after selecting any navigation
@@ -943,9 +693,7 @@ function navHref(
      */
     if (mobileMenuPanel) {
       mobileMenuPanel
-        .querySelectorAll<HTMLAnchorElement>(
-          'a',
-        )
+        .querySelectorAll<HTMLAnchorElement>("a")
         .forEach((link) => {
           link.onclick = () => {
             setMobileMenu(false);
@@ -953,39 +701,27 @@ function navHref(
         });
     }
 
-
     /*
      * Always begin in the closed state after navigation.
      */
     setMobileMenu(false);
 
-
     /* ========================================================
        DESKTOP LANGUAGE DROPDOWN
        ======================================================== */
 
-    const dropdowns =
-      document.querySelectorAll<HTMLDetailsElement>(
-        'details.js-dropdown',
-      );
-
-    dropdowns.forEach(
-      (details) => {
-        details
-          .querySelectorAll<HTMLAnchorElement>(
-            'a',
-          )
-          .forEach((link) => {
-            link.onclick = () => {
-              details.removeAttribute(
-                'open',
-              );
-            };
-          });
-      },
+    const dropdowns = document.querySelectorAll<HTMLDetailsElement>(
+      "details.js-dropdown",
     );
-  }
 
+    dropdowns.forEach((details) => {
+      details.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+        link.onclick = () => {
+          details.removeAttribute("open");
+        };
+      });
+    });
+  }
 
   /* ==========================================================
      GLOBAL DOCUMENT EVENTS
@@ -994,182 +730,108 @@ function navHref(
      Astro navigation because they query the current DOM.
      ========================================================== */
 
-  const html =
-    document.documentElement;
-
+  const html = document.documentElement;
 
   /* ----------------------------------------------------------
      Escape closes the mobile menu.
      ---------------------------------------------------------- */
 
-  if (
-    !html.dataset
-      .aosetHeaderEscapeBound
-  ) {
-    document.addEventListener(
-      'keydown',
-      (event) => {
-        if (event.key !== 'Escape') {
-          return;
-        }
+  if (!html.dataset.aosetHeaderEscapeBound) {
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") {
+        return;
+      }
 
-        const button =
-          document.getElementById(
-            'mobile-menu-toggle',
-          ) as HTMLButtonElement | null;
+      const button = document.getElementById(
+        "mobile-menu-toggle",
+      ) as HTMLButtonElement | null;
 
-        const panel =
-          document.getElementById(
-            'mobile-menu-panel',
-          );
+      const panel = document.getElementById("mobile-menu-panel");
 
-        if (
-          !button ||
-          !panel ||
-          button.getAttribute(
-            'aria-expanded',
-          ) !== 'true'
-        ) {
-          return;
-        }
+      if (
+        !button ||
+        !panel ||
+        button.getAttribute("aria-expanded") !== "true"
+      ) {
+        return;
+      }
 
-        button.setAttribute(
-          'aria-expanded',
-          'false',
-        );
+      button.setAttribute("aria-expanded", "false");
 
-        button.setAttribute(
-          'aria-label',
-          'Open navigation menu',
-        );
+      button.setAttribute("aria-label", "Open navigation menu");
 
-        panel.setAttribute(
-          'aria-hidden',
-          'true',
-        );
+      panel.setAttribute("aria-hidden", "true");
 
-        panel.classList.remove(
-          'is-open',
-        );
+      panel.classList.remove("is-open");
 
-        button.classList.remove(
-          'is-open',
-        );
+      button.classList.remove("is-open");
 
-        document.body.classList.remove(
-          'mobile-menu-lock',
-        );
+      document.body.classList.remove("mobile-menu-lock");
 
-        button.focus();
-      },
-    );
+      button.focus();
+    });
 
-    html.dataset
-      .aosetHeaderEscapeBound =
-      'true';
+    html.dataset.aosetHeaderEscapeBound = "true";
   }
-
 
   /* ----------------------------------------------------------
      Desktop language dropdown outside click.
      ---------------------------------------------------------- */
 
-  if (
-    !html.dataset
-      .aosetHeaderOutsideClickBound
-  ) {
-    document.addEventListener(
-      'click',
-      (event) => {
-        const target =
-          event.target;
+  if (!html.dataset.aosetHeaderOutsideClickBound) {
+    document.addEventListener("click", (event) => {
+      const target = event.target;
 
-        if (!(target instanceof Node)) {
-          return;
-        }
+      if (!(target instanceof Node)) {
+        return;
+      }
 
-        document
-          .querySelectorAll<HTMLDetailsElement>(
-            'details.js-dropdown',
-          )
-          .forEach((details) => {
-            if (
-              !details.contains(target)
-            ) {
-              details.removeAttribute(
-                'open',
-              );
-            }
-          });
-      },
-    );
+      document
+        .querySelectorAll<HTMLDetailsElement>("details.js-dropdown")
+        .forEach((details) => {
+          if (!details.contains(target)) {
+            details.removeAttribute("open");
+          }
+        });
+    });
 
-    html.dataset
-      .aosetHeaderOutsideClickBound =
-      'true';
+    html.dataset.aosetHeaderOutsideClickBound = "true";
   }
-
 
   /* ----------------------------------------------------------
      If viewport crosses into desktop, force the mobile panel
      closed and restore normal document scrolling.
      ---------------------------------------------------------- */
 
-  if (
-    !html.dataset
-      .aosetHeaderResizeBound
-  ) {
+  if (!html.dataset.aosetHeaderResizeBound) {
     window.addEventListener(
-      'resize',
+      "resize",
       () => {
-        if (
-          window.innerWidth < 768
-        ) {
+        if (window.innerWidth < 768) {
           return;
         }
 
-        const button =
-          document.getElementById(
-            'mobile-menu-toggle',
-          );
+        const button = document.getElementById("mobile-menu-toggle");
 
-        const panel =
-          document.getElementById(
-            'mobile-menu-panel',
-          );
+        const panel = document.getElementById("mobile-menu-panel");
 
-        button?.setAttribute(
-          'aria-expanded',
-          'false',
-        );
+        button?.setAttribute("aria-expanded", "false");
 
-        button?.classList.remove(
-          'is-open',
-        );
+        button?.classList.remove("is-open");
 
-        panel?.setAttribute(
-          'aria-hidden',
-          'true',
-        );
+        panel?.setAttribute("aria-hidden", "true");
 
-        panel?.classList.remove(
-          'is-open',
-        );
+        panel?.classList.remove("is-open");
 
-        document.body.classList.remove(
-          'mobile-menu-lock',
-        );
+        document.body.classList.remove("mobile-menu-lock");
       },
       {
         passive: true,
       },
     );
 
-    html.dataset
-      .aosetHeaderResizeBound =
-      'true';
+    html.dataset.aosetHeaderResizeBound = "true";
   }
-
 
   /* ==========================================================
      INITIALIZATION
@@ -1177,12 +839,8 @@ function navHref(
 
   initHeader();
 
-  document.addEventListener(
-    'astro:page-load',
-    initHeader,
-  );
+  document.addEventListener("astro:page-load", initHeader);
 </script>
-
 
 <style>
   /* =========================================================
@@ -1192,40 +850,24 @@ function navHref(
   .brand-visuals {
     opacity: 0;
 
-    transform:
-      translateX(-14px)
-      scale(0.975);
+    transform: translateX(-14px) scale(0.975);
 
     transform-box: fill-box;
     transform-origin: left center;
 
     transition:
       opacity 520ms ease-out,
-      transform 620ms
-        cubic-bezier(
-          0.16,
-          1,
-          0.3,
-          1
-        );
+      transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
 
-    will-change:
-      opacity,
-      transform;
+    will-change: opacity, transform;
   }
 
-
-  .brand-link:hover
-    .brand-visuals,
-  .brand-link:focus-visible
-    .brand-visuals {
+  .brand-link:hover .brand-visuals,
+  .brand-link:focus-visible .brand-visuals {
     opacity: 1;
 
-    transform:
-      translateX(0)
-      scale(1);
+    transform: translateX(0) scale(1);
   }
-
 
   /* =========================================================
      MOBILE MENU ICON
@@ -1242,7 +884,6 @@ function navHref(
     height: 1rem;
   }
 
-
   .mobile-menu-line {
     position: absolute;
     left: 0;
@@ -1252,54 +893,32 @@ function navHref(
     width: 100%;
     height: 1px;
 
-    background:
-      currentColor;
+    background: currentColor;
 
     transition:
-      top 320ms
-        cubic-bezier(
-          0.22,
-          1,
-          0.36,
-          1
-        ),
-      transform 360ms
-        cubic-bezier(
-          0.22,
-          1,
-          0.36,
-          1
-        );
+      top 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
   }
-
 
   .mobile-menu-line:first-child {
     top: 0.28rem;
   }
 
-
   .mobile-menu-line:last-child {
     top: 0.72rem;
   }
 
-
-  .mobile-menu-toggle.is-open
-    .mobile-menu-line:first-child {
+  .mobile-menu-toggle.is-open .mobile-menu-line:first-child {
     top: 0.5rem;
 
-    transform:
-      rotate(45deg);
+    transform: rotate(45deg);
   }
 
-
-  .mobile-menu-toggle.is-open
-    .mobile-menu-line:last-child {
+  .mobile-menu-toggle.is-open .mobile-menu-line:last-child {
     top: 0.5rem;
 
-    transform:
-      rotate(-45deg);
+    transform: rotate(-45deg);
   }
-
 
   /* =========================================================
      MOBILE MENU PANEL
@@ -1323,27 +942,17 @@ function navHref(
 
     pointer-events: none;
 
-    transform:
-      translateY(-12px);
+    transform: translateY(-12px);
 
     transition:
       opacity 280ms ease,
-      transform 420ms
-        cubic-bezier(
-          0.22,
-          1,
-          0.36,
-          1
-        ),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
       visibility 0s linear 420ms,
       background-color 200ms ease,
       border-color 200ms ease;
 
-    will-change:
-      opacity,
-      transform;
+    will-change: opacity, transform;
   }
-
 
   .mobile-menu-panel.is-open {
     visibility: visible;
@@ -1352,23 +961,15 @@ function navHref(
 
     pointer-events: auto;
 
-    transform:
-      translateY(0);
+    transform: translateY(0);
 
     transition:
       opacity 280ms ease,
-      transform 420ms
-        cubic-bezier(
-          0.22,
-          1,
-          0.36,
-          1
-        ),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
       visibility 0s linear 0s,
       background-color 200ms ease,
       border-color 200ms ease;
   }
-
 
   /* =========================================================
      MOBILE NAVIGATION STAGGER
@@ -1380,84 +981,54 @@ function navHref(
   .mobile-nav-item {
     opacity: 0;
 
-    transform:
-      translateY(-6px);
+    transform: translateY(-6px);
 
     transition:
       opacity 260ms ease,
-      transform 360ms
-        cubic-bezier(
-          0.22,
-          1,
-          0.36,
-          1
-        );
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-
-  .mobile-menu-panel.is-open
-    .mobile-nav-item {
+  .mobile-menu-panel.is-open .mobile-nav-item {
     opacity: 1;
 
-    transform:
-      translateY(0);
+    transform: translateY(0);
   }
 
-
-  .mobile-menu-panel.is-open
-    .mobile-nav-item:nth-child(1) {
+  .mobile-menu-panel.is-open .mobile-nav-item:nth-child(1) {
     transition-delay: 60ms;
   }
 
-
-  .mobile-menu-panel.is-open
-    .mobile-nav-item:nth-child(2) {
+  .mobile-menu-panel.is-open .mobile-nav-item:nth-child(2) {
     transition-delay: 90ms;
   }
 
-
-  .mobile-menu-panel.is-open
-    .mobile-nav-item:nth-child(3) {
+  .mobile-menu-panel.is-open .mobile-nav-item:nth-child(3) {
     transition-delay: 120ms;
   }
 
-
-  .mobile-menu-panel.is-open
-    .mobile-nav-item:nth-child(4) {
+  .mobile-menu-panel.is-open .mobile-nav-item:nth-child(4) {
     transition-delay: 150ms;
   }
-
 
   /* Secondary controls arrive slightly after primary nav. */
   .mobile-menu-secondary {
     opacity: 0;
 
-    transform:
-      translateY(6px);
+    transform: translateY(6px);
 
     transition:
       opacity 280ms ease,
-      transform 360ms
-        cubic-bezier(
-          0.22,
-          1,
-          0.36,
-          1
-        ),
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
       border-color 200ms ease;
   }
 
-
-  .mobile-menu-panel.is-open
-    .mobile-menu-secondary {
+  .mobile-menu-panel.is-open .mobile-menu-secondary {
     opacity: 1;
 
-    transform:
-      translateY(0);
+    transform: translateY(0);
 
     transition-delay: 170ms;
   }
-
 
   /* =========================================================
      MOBILE SCROLL LOCK
@@ -1470,7 +1041,6 @@ function navHref(
     overflow: hidden;
   }
 
-
   /* =========================================================
      REDUCED MOTION
      ========================================================= */
@@ -1481,14 +1051,10 @@ function navHref(
       transform: none;
     }
 
-
-    .brand-link:hover
-      .brand-visuals,
-    .brand-link:focus-visible
-      .brand-visuals {
+    .brand-link:hover .brand-visuals,
+    .brand-link:focus-visible .brand-visuals {
       opacity: 1;
     }
-
 
     .mobile-menu-line,
     .mobile-menu-panel,
@@ -1497,11 +1063,9 @@ function navHref(
       transition: none;
     }
 
-
     .mobile-menu-panel {
       transform: none;
     }
-
 
     .mobile-nav-item,
     .mobile-menu-secondary {

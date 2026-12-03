@@ -20,7 +20,7 @@ export function getProjectPresentation(
 ): ProjectPresentation {
   const t = useTranslations(locale);
 
-  switch (project.translationKey) {
+  switch (project.projectKey) {
     case 'jco':
       return {
         alt: t.hero.projects.jco.alt,
@@ -81,7 +81,7 @@ export function getProjectPresentation(
 
     default:
       throw new Error(
-        `Unsupported project translation key: ${project.translationKey}`,
+        `Unsupported project translation key: ${project.projectKey}`,
       );
   }
 }

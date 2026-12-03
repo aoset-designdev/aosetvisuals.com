@@ -116,7 +116,7 @@ const publishedProjects = projects
         {
           publishedProjects.map((project, index) => {
             const content = (() => {
-              switch (project.translationKey) {
+              switch (project.projectKey) {
                 case 'jco':
                   return {
                     alt: t.hero.projects.jco.alt,
