@@ -1,14 +1,14 @@
 # AOSET Site
 
-Portfolio site for AOSET Visuals. Built with Astro 5, Tailwind v4, TypeScript, i18n and a PWA, and deployed on Cloudflare Pages.
+Portfolio site for AOSET Visuals. Built with Astro 7, Tailwind v4, TypeScript, i18n and a PWA, and deployed on Cloudflare Pages.
 
 ## Stack
-- **Astro 5**: static output on Cloudflare Pages through `@astrojs/cloudflare`. Two routes run on the server (`/api/connect` and `/connect/contact.vcf`).
+- **Astro 7**: static output on Cloudflare Pages through `@astrojs/cloudflare`. Two routes run on the server (`/api/connect` and `/connect/contact.vcf`).
 - **Tailwind v4**: uses design tokens from CSS custom properties, defined in `src/styles/global.css`.
 - **TypeScript**: strict mode. Import alias `@/*` → `src/*`.
 - **i18n**: English (`en`, the default) and Spanish (`es`). Pages live under `src/pages/[locale]/`.
 - **Dark mode**: a `[data-theme]` attribute on `<html>`, saved in `localStorage`.
-- **PWA**: `@vite-pwa/astro`, with an offline page and a manifest.
+- **PWA**: `@vite-pwa/astro` v2, with a service worker (production builds only), an offline page and a manifest.
 - **Contact**: the form posts to `/api/connect`, which forwards the submission to a Google Sheets webhook.
 
 ## Setup
@@ -40,23 +40,23 @@ VCARD_URL=
 | Command        | Description                                           |
 | -------------- | ----------------------------------------------------- |
 | `pnpm dev`     | Run the dev server (bound to all interfaces)          |
-| `pnpm build`   | Build the static site into `dist/`                    |
-| `pnpm preview` | Serve `dist/` with `wrangler pages dev` (server routes, `_redirects` and env bindings work here) |
+| `pnpm build`   | Build into `dist/client` (static files) and `dist/server` |
+| `pnpm preview` | Preview the build on the Cloudflare runtime (server routes, `_redirects` and the service worker work here) |
 | `pnpm check`   | Type-check with `astro check`                         |
 
 ## Images
 
-The Cloudflare adapter uses the `compile` image service. Images imported from `src/assets/` and rendered with `<Image />`/`<Picture />` are optimized with sharp at build time into `dist/_astro/`. Nothing is resized at runtime, so there are no Cloudflare image charges. Project images go in `src/assets/projects/<slug>/`.
+The Cloudflare adapter uses the `compile` image service. Images imported from `src/assets/` and rendered with `<Image />`/`<Picture />` are optimized with sharp at build time into `dist/client/_astro/`. Nothing is resized at runtime, so there are no Cloudflare image charges. Project images go in `src/assets/projects/<slug>/`.
 
 ## i18n
 
 UI strings live in `src/i18n/languages/en.ts`. This file is the source of truth, and its shape defines the type for the other locales. Mirror every key in `es.ts`. Long-form case studies live in `src/i18n/languages/projects/<key>/`.
 
-Requests to `/` redirect to `/en/`. Cloudflare does this through `public/_redirects`, and `src/pages/index.astro` does it in the browser as a fallback.
+Requests to `/` redirect to `/en/`. Cloudflare does this with a 302 from `public/_redirects`.
 
 ## Dark mode
 The toggle sets `data-theme` on `document.documentElement` and saves the choice to `localStorage` under the key `aoset-theme`.
 
 ## Deploy
 
-Push to GitHub. Cloudflare Pages builds the site with `pnpm build` and serves `dist/`.
+Push to GitHub. Cloudflare builds the site with `pnpm build` and serves `dist/client`.

@@ -10,19 +10,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 - `pnpm dev` — Astro dev server (bound to all interfaces via `--host`)
-- `pnpm build` — static build into `dist/`
-- `pnpm preview` — serve `dist/` with `wrangler pages dev` (use this to exercise the server routes and Cloudflare env bindings)
+- `pnpm build` — build into `dist/client` (static files, the served root) and `dist/server` (worker entry), then run `scripts/check-pwa-build.mjs`. The script fails the build if the PWA output is broken: missing or misplaced `sw.js`/manifest, a precache entry without a file, missing offline fallbacks, or a precache over 300 KB. If it fails, fix the cause; don't loosen the check.
+- `pnpm preview` — `astro preview` of the built site on the Cloudflare runtime (server routes, `_redirects`, `_headers` and the service worker work here; `astro dev` has no service worker)
 - `pnpm check` — `astro check` (type checking of `.astro` and `.ts`); this is the only verification step, there is no test suite or linter
 
 ## Stack and deployment
 
-Astro 5 + Tailwind v4 (via `@tailwindcss/vite`, no `tailwind.config`) + strict TypeScript, deployed to **Cloudflare Pages** through `@astrojs/cloudflare`. Import alias: `@/*` → `src/*`.
+Astro 7 + Tailwind v4 (via `@tailwindcss/vite`, no `tailwind.config`) + strict TypeScript, deployed to **Cloudflare Pages** through `@astrojs/cloudflare`. Import alias: `@/*` → `src/*`.
 
 - `output: "static"`: every page is prerendered unless it opts out with `export const prerender = false`. Only `src/pages/api/connect.ts` and `src/pages/connect/contact.vcf.ts` are server-rendered.
-- Image service is `compile`: `<Image />`/`<Picture />` from imported `src/assets/` files are optimized with sharp at build time into `dist/_astro/`, and nothing is resized at runtime. Never use `imageService: "cloudflare"`, because it bills for `/cdn-cgi/image` resizing. Import images as modules. Don't reference `src/assets` paths in strings or CSS `url()`. Identical source files are deduplicated by content hash, so two projects that share one hero file get the same URL.
-- PWA via `@vite-pwa/astro` (configured in `astro.config.mjs`). Offline fallback is `/en/offline`; `/api/*` and `/connect/*.vcf` are excluded from SW navigation fallback. Update `navigateFallbackDenylist` when adding new server routes.
+- Image service is `compile`: `<Image />`/`<Picture />` from imported `src/assets/` files are optimized with sharp at build time into `dist/client/_astro/`, and nothing is resized at runtime. Never use `imageService: "cloudflare"`, because it bills for `/cdn-cgi/image` resizing. Import images as modules. Don't reference `src/assets` paths in strings or CSS `url()`. Identical source files are deduplicated by content hash, so two projects that share one hero file get the same URL.
+- PWA via `@vite-pwa/astro` v2 (`generateSW`, configured in `astro.config.mjs`). `src/layouts/Layout.astro` loads `/registerSW.js` in production builds only. The local `AstroPWA()` wrapper in the config makes the plugin write to `dist/client`. Without it, v2.0.5 emits `sw.js` into the unserved `dist/` for `output: "static"` + adapter builds. Keep the wrapper until upstream fixes that. `@vite-pwa/astro` is pinned to exactly `2.0.5` because the wrapper depends on its internals. Upgrade it deliberately, then confirm `pnpm build` (including the PWA check) still passes. Keep `output: "static"` so new pages default to prerendered, which means no Worker cost.
+  - The precache is kept lightweight on purpose (~200 KB): main CSS, latin fonts, favicons, the manifest and the `/en/offline` + `/es/offline` pages. Don't add images, page HTML or `_astro/*.js` to `globPatterns`.
+  - Navigations use NetworkFirst with no app-shell fallback (`navigateFallback: null`). Fresh HTML shows up right after a deploy, real 404s pass through, and the localized offline page appears only on a network error. The `precacheFallback` URLs must match the precache keys exactly (no trailing slash).
+  - `_astro/*` images and JS/CSS are cached CacheFirst on first use (they're hashed and immutable). Other fonts and images are cached at runtime.
+  - The navigation `urlPattern` functions are serialized into `sw.js`, so keep them self-contained. Exclude new server routes there, as `/`, `/api/*` and `.vcf` are.
 - `public/_redirects` and `public/_headers` are Cloudflare Pages config files.
-- Astro sessions are disabled with `session: { driver: "null" }`. Without it, the Cloudflare adapter defaults to KV sessions and needs a `SESSION` KV binding. Replace the driver if sessions are ever needed.
+- Astro sessions are unused, but the config sets `session.driver` to `sessionDrivers.lruCache()` (in-memory). Without it, the Cloudflare adapter defaults to KV sessions and needs a `SESSION` KV binding. Astro 7 has no null driver and deprecates string drivers.
 
 ### Environment variables
 
@@ -34,11 +38,10 @@ Server routes read env from the Cloudflare runtime (`locals.runtime.env`), falli
 
 ### i18n routing
 
-Locales are `en` and `es` (`src/i18n/config.ts`), with `prefixDefaultLocale: true`. All public pages live under `src/pages/[locale]/` and must export `getStaticPaths` (use `getLocalePaths()` from `src/i18n/utils.ts`, or `flatMap` over `locales` for nested dynamic routes). `src/pages/index.astro` is only a client-side redirect to `/en/`.
+Locales are `en` and `es` (`src/i18n/config.ts`), with `prefixDefaultLocale: true`. All public pages live under `src/pages/[locale]/` and must export `getStaticPaths` (use `getLocalePaths()` from `src/i18n/utils.ts`, or `flatMap` over `locales` for nested dynamic routes). `/` → `/en/` is a 302 from `public/_redirects`. On Astro 7 the i18n `redirectToDefaultLocale` route takes priority at `/`, so `src/pages/index.astro` is not rendered. The build warns "conflicts with higher priority route `/`", which is expected.
 
 - UI strings: `src/i18n/languages/en.ts` is the **source of truth**. `TranslationSchema` is derived from it (`DeepStringify<typeof en>`), and `es.ts` must satisfy that shape. Add a key to `en.ts` first, then mirror it in `es.ts`.
 - Use `useTranslations(locale)`, `localizePath(locale, path)` and `switchLocalePath(url, locale)` from `src/i18n/utils.ts`. Don't hand-build locale URLs.
-- Root `/` → `/en/` is handled in two places that must agree: `public/_redirects` (Cloudflare and `pnpm preview`) and `src/pages/index.astro` (client-side fallback for `astro dev`).
 
 ### Projects / work portfolio
 
