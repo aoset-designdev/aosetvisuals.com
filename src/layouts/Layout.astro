@@ -16,6 +16,9 @@ interface Props {
   hideNav?: boolean; // Controls header visibility
   hideFooter?: boolean; // Controls footer visibility
   noIndex?: boolean; // Exclude certain pages from Google spiders
+  // Error page served at arbitrary URLs (404): noindex, and no canonical,
+  // og:url or hreflang alternates, since its URL is not its own
+  errorPage?: boolean;
 }
 
 // Destructure props with sensible defaults
@@ -27,6 +30,7 @@ const {
   hideNav = false,
   hideFooter = false,
   noIndex = false,
+  errorPage = false,
 } = Astro.props;
 
 // Determine fallback base URL for canonical and OG meta tags
@@ -47,9 +51,10 @@ const absoluteOgImage = new URL(ogImage, siteBase).toString();
     <meta name="description" content={description} />
     <!-- Primary Metadata -->
     {noIndex && <meta name="robots" content="noindex, nofollow" />}
+    {errorPage && !noIndex && <meta name="robots" content="noindex" />}
 
     <title>{title}</title>
-    <link rel="canonical" href={canonicalURL} />
+    {!errorPage && <link rel="canonical" href={canonicalURL} />}
 
     <!-- Preload Self-Hosted Variable Font for Performance -->
     <link
@@ -86,7 +91,7 @@ const absoluteOgImage = new URL(ogImage, siteBase).toString();
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AOSET Visuals" />
-    <meta property="og:url" content={canonicalURL} />
+    {!errorPage && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={absoluteOgImage} />
@@ -105,7 +110,7 @@ const absoluteOgImage = new URL(ogImage, siteBase).toString();
 
     <!-- Multi-language Alternates (i18n) -->
     {
-      locales.map((l) => (
+      !errorPage && locales.map((l) => (
         <link
           rel="alternate"
           hreflang={l}
@@ -113,11 +118,15 @@ const absoluteOgImage = new URL(ogImage, siteBase).toString();
         />
       ))
     }
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={new URL(localizePath("en", "/"), siteBase)}
-    />
+    {
+      !errorPage && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={new URL(localizePath("en", "/"), siteBase)}
+        />
+      )
+    }
 
     <!-- Synchronous Theme Switcher Script (Prevents FOUC on page load) -->
     <script is:inline>
@@ -140,7 +149,9 @@ const absoluteOgImage = new URL(ogImage, siteBase).toString();
 
   <body class="bg-surface text-text min-h-dvh flex flex-col font-sans">
     <!-- Render Header conditionally if hideNav is false -->
-    {!hideNav && <Header locale={locale} />}
+    {!hideNav && (
+      <Header locale={locale} localeSwitchPath={errorPage ? "/" : undefined} />
+    )}
 
     <!-- Main Content Area -->
     <main id="main-content" class="flex-1">

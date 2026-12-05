@@ -33,9 +33,20 @@ import { locales, localeNames, type Locale } from "../i18n/config";
 
 interface Props {
   locale: Locale;
+  /**
+   * Path (without locale) the language links point to. Defaults to the
+   * current page. The 404 page passes "/" because it is served at any
+   * missing URL and has no localized twin.
+   */
+  localeSwitchPath?: string;
 }
 
-const { locale } = Astro.props;
+const { locale, localeSwitchPath } = Astro.props;
+
+const languageHref = (l: Locale) =>
+  localeSwitchPath === undefined
+    ? switchLocalePath(Astro.url, l)
+    : localizePath(l, localeSwitchPath);
 
 const t = useTranslations(locale);
 
@@ -323,7 +334,7 @@ function navHref(item: (typeof navItems)[number]): string {
             locales.map((l) => (
               <li>
                 <a
-                  href={switchLocalePath(Astro.url, l)}
+                  href={languageHref(l)}
                   class={`block px-3 py-1.5 text-sm transition-colors duration-200 hover:text-accent motion-reduce:transition-none ${
                     l === locale ? "font-medium text-accent" : "text-text-muted"
                   }`}
@@ -512,7 +523,7 @@ function navHref(item: (typeof navItems)[number]): string {
             {
               locales.map((l) => (
                 <a
-                  href={switchLocalePath(Astro.url, l)}
+                  href={languageHref(l)}
                   class={`font-editorial-body text-sm uppercase tracking-[0.12em] transition-colors duration-200 hover:text-accent focus-visible:outline-none focus-visible:text-accent motion-reduce:transition-none ${
                     l === locale ? "font-medium text-accent" : "text-text-muted"
                   }`}

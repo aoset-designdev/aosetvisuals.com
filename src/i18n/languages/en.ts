@@ -284,6 +284,19 @@ export const en = {
   footer: {
     rights: "All rights reserved.",
   },
+
+  /**
+   * 404 page (src/pages/404.astro). The page is bilingual, so it renders
+   * this block from both dictionaries.
+   */
+  notFound: {
+    title: "Page not found",
+    description:
+      "This address doesn't match any page on the site. The page may have moved, or the link may contain a typo.",
+    home: "Go to the home page",
+    work: "View work",
+    contact: "Contact",
+  },
 } as const;
 
 /**

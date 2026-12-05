@@ -281,6 +281,18 @@ export const es: TranslationSchema = {
   footer: {
     rights: "Todos los derechos reservados.",
   },
+
+  /**
+   * Página 404 (src/pages/404.astro).
+   */
+  notFound: {
+    title: "Página no encontrada",
+    description:
+      "Esta dirección no corresponde a ninguna página del sitio. Puede que la página se haya movido o que el enlace tenga un error.",
+    home: "Ir al inicio",
+    work: "Ver proyectos",
+    contact: "Contacto",
+  },
 };
 
 export default es;

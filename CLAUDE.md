@@ -62,5 +62,6 @@ Dark mode is a custom variant keyed on `[data-theme="dark"]` on `<html>`, set by
 
 ### Standalone pages outside the locale tree
 
+- `src/pages/404.astro` → `dist/client/404.html`: Cloudflare serves it with a real 404 status for any unmatched URL (without it, Pages falls back to the root `index.html` with a 200). One page covers both locales, so it renders `t.notFound` from both dictionaries. It uses `Layout`'s `errorPage` prop, which adds `noindex`, drops canonical/`og:url`/hreflang, and points the header's language links at `/en` and `/es`. It must never be precached or used as a service worker fallback.
 - `src/pages/connect/index.astro`: digital business card / contact landing (not localized)
 - `src/pages/finance/index.astro` + `src/scripts/finance.ts`: owner-only finance dashboard (pricing, invoices, tax summary, export). Fully client-side. State is stored in `localStorage`, with no backend.
