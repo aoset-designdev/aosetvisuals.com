@@ -1,9 +1,9 @@
 # AOSET Site
 
-Portfolio site for AOSET Visuals. Built with Astro 7, Tailwind v4, TypeScript, i18n and a PWA, and deployed on Cloudflare Pages.
+Portfolio site for AOSET Visuals. Built with Astro 7, Tailwind v4, TypeScript, i18n and a PWA, and deployed on Cloudflare Workers (Static Assets, Free plan).
 
 ## Stack
-- **Astro 7**: static output on Cloudflare Pages through `@astrojs/cloudflare`. Two routes run on the server (`/api/connect` and `/connect/contact.vcf`).
+- **Astro 7**: static output on a Cloudflare Worker with Static Assets through `@astrojs/cloudflare` (config in `wrangler.jsonc`). Prerendered pages are served as static files. Two routes run in the Worker (`/api/connect` and `/connect/contact.vcf`).
 - **Tailwind v4**: uses design tokens from CSS custom properties, defined in `src/styles/global.css`.
 - **TypeScript**: strict mode. Import alias `@/*` → `src/*`.
 - **i18n**: English (`en`, the default) and Spanish (`es`). Pages live under `src/pages/[locale]/`.
@@ -23,7 +23,7 @@ pnpm dev
 
 ### Environment variables
 
-The server routes read these from the Cloudflare runtime. Locally they come from `.dev.vars`. In production, set them in the Cloudflare Pages dashboard.
+The server routes read these with `import { env } from "cloudflare:workers"`. Locally they come from `.dev.vars`. In production, set them on the Worker in the Cloudflare dashboard: Settings → Variables and Secrets. Add `GOOGLE_SHEET_WEBHOOK_URL` as a Secret and the `VCARD_*` values as Text.
 
 ```ini
 GOOGLE_SHEET_WEBHOOK_URL=   # contact form submissions
@@ -42,6 +42,7 @@ VCARD_URL=
 | `pnpm dev`     | Run the dev server (bound to all interfaces)          |
 | `pnpm build`   | Build into `dist/client` (static files) and `dist/server` |
 | `pnpm preview` | Preview the build on the Cloudflare runtime (server routes, `_redirects` and the service worker work here) |
+| `pnpm run deploy` | Build and deploy with `wrangler deploy` (manual alternative to Workers Builds) |
 | `pnpm check`   | Type-check with `astro check`                         |
 
 ## Images
@@ -59,4 +60,4 @@ The toggle sets `data-theme` on `document.documentElement` and saves the choice 
 
 ## Deploy
 
-Push to GitHub. Cloudflare builds the site with `pnpm build` and serves `dist/client`.
+Push to GitHub. Workers Builds runs `pnpm build` and then `npx wrangler deploy`. The Worker name in the dashboard must match `name` in `wrangler.jsonc` (`aoset-site`).

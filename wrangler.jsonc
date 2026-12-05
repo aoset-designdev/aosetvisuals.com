@@ -1,0 +1,30 @@
+// wrangler.jsonc
+//
+// Deploys the site as one Cloudflare Worker with Static Assets (Free plan).
+// `astro build` writes the static files to dist/client and the Worker entry to
+// dist/server; the adapter resolves the paths below and writes the final
+// config to dist/server/wrangler.json, which `wrangler deploy` picks up.
+//
+// Requests that match a file in dist/client (every prerendered page, image,
+// font, sw.js) are served as static assets and do not invoke the Worker, so
+// they don't count toward the Free plan's daily Worker requests. Only the
+// on-demand routes (/api/connect, /connect/contact.vcf) and unmatched URLs
+// (rendered as the prerendered 404 page) run Worker code.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "aoset-site",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-11-23",
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist"
+  },
+  "observability": {
+    "enabled": true
+  },
+  // Environment variables (VCARD_*) and the GOOGLE_SHEET_WEBHOOK_URL secret
+  // are set in the Cloudflare dashboard, not in this file. keep_vars stops
+  // `wrangler deploy` from deleting dashboard variables that aren't listed
+  // here. Locally they come from .dev.vars.
+  "keep_vars": true
+}

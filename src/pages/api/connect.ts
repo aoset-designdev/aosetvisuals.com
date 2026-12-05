@@ -1,8 +1,11 @@
 // src/pages/api/connect.ts
 
 import type { APIRoute } from 'astro';
+// Worker variables/secrets (dashboard in production, .dev.vars locally).
+// Astro 6+ removed locals.runtime.env; this is its replacement.
+import { env } from 'cloudflare:workers';
 
-// Required for dynamic server execution on Cloudflare Pages/Workers
+// Runs on demand in the Worker (not prerendered)
 export const prerender = false;
 
 export interface ConnectPayload {
@@ -27,36 +30,12 @@ function jsonResponse(
 }
 
 /**
- * Merge Astro/Vite environment variables with Cloudflare runtime bindings.
- *
- * Cloudflare runtime values take precedence when both exist.
- */
-function getEnvironment(
-  locals: unknown,
-): Record<string, string | undefined> {
-  const cloudflareEnv = (
-    locals as {
-      runtime?: {
-        env?: Record<string, string>;
-      };
-    }
-  ).runtime?.env;
-
-  return {
-    ...import.meta.env,
-    ...(cloudflareEnv ?? {}),
-  };
-}
-
-/**
  * GET /api/connect
  *
  * Reads vCard details directly from environment variables.
  * Generates REV dynamically on every request.
  */
-export const GET: APIRoute = async ({ locals }) => {
-  const env = getEnvironment(locals);
-
+export const GET: APIRoute = async () => {
   const fn = env.VCARD_FN;
   const n = env.VCARD_N;
   const org = env.VCARD_ORG;
@@ -130,12 +109,7 @@ export const GET: APIRoute = async ({ locals }) => {
  * Receives the contact form payload and forwards it
  * to the Google Sheets webhook.
  */
-export const POST: APIRoute = async ({
-  request,
-  locals,
-}) => {
-  const env = getEnvironment(locals);
-
+export const POST: APIRoute = async ({ request }) => {
   const webhookUrl =
     env.GOOGLE_SHEET_WEBHOOK_URL;
 

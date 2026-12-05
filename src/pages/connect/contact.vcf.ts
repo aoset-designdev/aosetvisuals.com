@@ -1,14 +1,14 @@
 // src/pages/connect/contact.vcf.ts
 
 import type { APIRoute } from 'astro';
+// Worker variables (dashboard in production, .dev.vars locally).
+// Astro 6+ removed locals.runtime.env; this is its replacement.
+import { env } from 'cloudflare:workers';
 
-// SSR required for Cloudflare environment variable evaluation
+// Runs on demand in the Worker so the vCard reads the current variables
 export const prerender = false;
 
-export const GET: APIRoute = async ({ locals }) => {
-  const cloudflareEnv = (locals as { runtime?: { env?: Record<string, string> } }).runtime?.env;
-  const env = cloudflareEnv ?? import.meta.env;
-
+export const GET: APIRoute = async () => {
   const fn = env.VCARD_FN || 'AOSET Visuals';
   const n = env.VCARD_N || 'Visuals;AOSET;;;';
   const org = env.VCARD_ORG || 'AOSET Visuals';
