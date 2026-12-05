@@ -94,6 +94,15 @@ export default defineConfig({
           "es/offline/index.html",
         ],
 
+        // Update lifecycle, explicit so it never depends on plugin defaults:
+        // a new sw.js activates at once (skipWaiting), takes over open tabs
+        // (clientsClaim) and deletes precaches left by older Workbox
+        // versions (cleanupOutdatedCaches). Returning visitors can't keep
+        // running an old worker after a deploy.
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
+
         // No app-shell fallback: navigations go to the network (below), so a
         // mistyped URL gets the real 404 instead of the offline page.
         navigateFallback: null,

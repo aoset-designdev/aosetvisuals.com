@@ -470,18 +470,66 @@ import connectBg from "@/assets/connect/connect-bg.webp";
       "https://aosetvisuals.com",
     ].join("\n");
 
+    /**
+     * Fallback for browsers where the async Clipboard API is missing or
+     * rejects: in-app browsers, older iOS Safari, or when permission/user
+     * activation is denied. Copies from a temporary read-only textarea.
+     *
+     * The textarea goes inside the open <dialog>: content outside a modal
+     * dialog is inert, so text there can't be selected or copied.
+     */
+    function copyWithTextarea(text: string, host: HTMLElement): boolean {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.readOnly = true; // no on-screen keyboard on mobile
+      textarea.setAttribute("aria-hidden", "true");
+      // Off-screen but still selectable; 16px avoids iOS focus zoom
+      textarea.style.cssText =
+        "position:fixed;top:0;left:-9999px;opacity:0;font-size:16px;";
+
+      host.appendChild(textarea);
+
+      try {
+        textarea.focus({ preventScroll: true });
+        textarea.select();
+        textarea.setSelectionRange(0, 99999); // iOS ignores select() alone
+        // Deprecated, but the only synchronous copy that works in these
+        // browsers; used only after the Clipboard API fails.
+        return document.execCommand("copy");
+      } catch {
+        return false;
+      } finally {
+        textarea.remove();
+      }
+    }
+
+    async function copyText(text: string, host: HTMLElement): Promise<void> {
+      if (navigator.clipboard?.writeText && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return;
+        } catch (error) {
+          console.warn("[Client] Clipboard API rejected, using fallback:", error);
+        }
+      }
+
+      if (!copyWithTextarea(text, host)) {
+        throw new Error("Copy failed: Clipboard API and fallback unavailable");
+      }
+    }
+
     copyContactButton?.addEventListener("click", async () => {
       if (!copyStatus) {
         return;
       }
 
       try {
-        // The Clipboard API requires a secure context (HTTPS or localhost).
-        if (!navigator.clipboard || !window.isSecureContext) {
-          throw new Error("Clipboard API unavailable (insecure context)");
-        }
+        await copyText(
+          contactDetails,
+          copyContactButton.closest("dialog") ?? document.body,
+        );
 
-        await navigator.clipboard.writeText(contactDetails);
+        copyContactButton.focus({ preventScroll: true });
 
         copyContactButton.textContent = "Copied";
 
