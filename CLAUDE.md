@@ -5,6 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Conventions
 
 - This repo uses **pnpm** only. Never use `npm` or `yarn`, and never create `package-lock.json` or `yarn.lock`.
+- pnpm is pinned with `packageManager` in `package.json` (`pnpm@9.15.3`). Upgrade it on purpose, together with the lockfile. The committed `.npmrc` sets `node-linker=isolated` (pnpm's default, which Cloudflare uses), overriding any global pnpm config such as `node-linker=hoisted`. After changing the linker, reinstall with `pnpm install --config.confirmModulesPurge=false`.
 - For UI, CSS and motion changes, load the installed `apple-design` skill (Apple HIG: interaction, spring motion, typography, reduced motion) and the `frontend-design` skill before writing code.
 
 ## Commands

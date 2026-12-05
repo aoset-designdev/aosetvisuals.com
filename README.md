@@ -13,7 +13,7 @@ Portfolio site for AOSET Visuals. Built with Astro 7, Tailwind v4, TypeScript, i
 
 ## Setup
 
-This repo uses **pnpm** only. Do not use npm or yarn.
+This repo uses **pnpm** only. Do not use npm or yarn. The version is pinned in `package.json` (`packageManager`), and `.npmrc` sets the isolated `node_modules` layout so local installs match the Cloudflare build.
 
 ```bash
 pnpm install

@@ -2,6 +2,7 @@
   "name": "aoset-site",
   "type": "module",
   "version": "0.1.0",
+  "packageManager": "pnpm@9.15.3",
   "scripts": {
     "dev": "astro dev --host",
     "build": "astro build && node scripts/check-pwa-build.mjs",
