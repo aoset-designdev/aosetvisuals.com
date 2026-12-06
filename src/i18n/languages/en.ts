@@ -27,7 +27,7 @@ export const en = {
     sectorsTitle: "Sectors | AOSET Visuals",
     sectorsDescription:
       "How one capture and web system serves marine, aviation, architecture, commercial property and fine art clients in South Florida.",
-    contactTitle: "Private briefing | AOSET Visuals",
+    contactTitle: "Commission Inquiry | AOSET Visuals",
   },
 
   /**
@@ -37,7 +37,7 @@ export const en = {
     studies: "Studies",
     sectors: "Sectors",
     about: "About",
-    briefing: "Private briefing",
+    briefing: "Inquire",
     label: "Main navigation",
     mobileLabel: "Mobile navigation",
   },
@@ -53,7 +53,7 @@ export const en = {
     subtitle:
       "Visual direction, spatial capture and custom web for complex physical assets.",
     location: "Miami, Florida",
-    primaryCta: "Request a private briefing",
+    primaryCta: "Submit an inquiry",
     secondaryCta: "View studies",
   },
 
@@ -63,7 +63,7 @@ export const en = {
   studies: {
     heading: "Studies",
     intro:
-      "Each study applies the full system, from capture to the finished page, to one subject.",
+      "Each study applies the full system—from capture to the finished web environment—to a focused subject.",
     note: "The studies shown here were initiated and produced by AOSET Visuals to show how the system works. They are not client commissions. Commissioned work is confidential and is shared only with the client's permission.",
     label: "Studio study",
     status: {
@@ -82,7 +82,7 @@ export const en = {
         title: "Stone & Millwork Material Study",
         sector: "Architecture and trades",
         summary:
-          "Marble, lacquered millwork and glass recorded with their reflections intact, at two light angles.",
+          "Marble, lacquered millwork and architectural glass documented under controlled lighting angles to preserve surface depth and grain.",
       },
       cabinHangar: {
         title: "Cabin & Hangar Dossier",
@@ -149,7 +149,7 @@ export const en = {
         context:
           "Stone importers, architectural millwork, glass and metal fabricators, and pool and landscape builders, along with residential projects that need a visual record before drywall.",
         captured: [
-          "Marble, lacquer, glass and metal with their reflections",
+          "Marble, lacquered millwork, glass and architectural metalwork",
           "Installed millwork and fabrication",
           "Framing and services before walls close",
         ],
@@ -200,7 +200,7 @@ export const en = {
   about: {
     heading: "About",
     intro:
-      "AOSET Visuals is a Miami practice for visual direction, spatial capture and custom web, led by Abel T. Oset. Every project runs through one method, from capture to the page a buyer sees.",
+      "AOSET Visuals is a Miami atelier dedicated to visual direction, spatial capture and custom web architecture. Each commission follows a single disciplined progression, from on-site capture to the environment a buyer experiences.",
     capabilitiesLabel: "Capabilities",
     capabilities: {
       direction: {
@@ -211,7 +211,7 @@ export const en = {
       capture: {
         title: "Spatial and material capture",
         description:
-          "Handheld 3D capture (Gaussian splatting) that keeps reflections on lacquer, stone and glass. Aerial and FPV capture after FAA Part 107 certification.",
+          "Three-dimensional spatial capture (Gaussian splatting) and material photography calibrated for interiors, surfaces and architectural context, alongside selective aerial and FPV perspectives.",
       },
       delivery: {
         title: "Web and interactive delivery",
@@ -224,17 +224,17 @@ export const en = {
       {
         title: "Capture",
         description:
-          "Photography and handheld 3D capture on site, under steady light, with permission in writing.",
+          "On-site photography and spatial capture under controlled lighting conditions.",
       },
       {
         title: "Curate",
         description:
-          "Cleanup, colour true to the material, and writing in English and Spanish.",
+          "Cleanup, color true to the material, and copywriting in English and Spanish.",
       },
       {
         title: "Deliver",
         description:
-          "A fast page or private viewer on your domain. 3D views load only when someone asks for them.",
+          "A fast page or private viewer on your domain, with interactive 3D scenes loaded on demand.",
       },
     ],
   },
@@ -243,28 +243,33 @@ export const en = {
    * Homepage closing section.
    */
   closing: {
-    title: "Every project starts with a private briefing.",
+    title: "Every commission begins with a written brief.",
     description:
-      "Briefings are held in person in Miami or by video, in English or Spanish.",
-    cta: "Request a private briefing",
+      "Share the scope and location of the asset. Each inquiry is reviewed directly before scheduling a call or site visit.",
+    cta: "Submit an inquiry",
   },
 
   /**
-   * Contact page (private briefing).
+   * Contact page (commission inquiry, written first).
    */
   contact: {
-    heading: "Request a private briefing",
+    heading: "Commission inquiry",
     intro:
-      "Describe the asset and what it needs. Briefings are held in person in Miami or by video, in English or Spanish.",
+      "Provide a brief overview of the asset, location and timeline. Each inquiry is reviewed directly before scheduling a call or site visit in Miami.",
     form: {
       firstName: "First name",
       lastName: "Last name",
       email: "Email",
       phone: "Phone (optional)",
+      organization: "Company, vessel or organization",
+      organizationPlaceholder: "e.g. Atelier, shipyard or studio",
+      organizationRequired: "Enter a company, vessel or organization.",
+      location: "Location or area",
+      locationPlaceholder: "e.g. Miami River, Doral",
+      locationRequired: "Enter the location or area of the asset.",
       sector: "Sector (optional)",
       sectorPlaceholder: "Select a sector",
       sectorOther: "Other",
-      subject: "Subject",
       message: "Message",
       submit: "Send request",
       sending: "Sending…",
@@ -272,7 +277,8 @@ export const en = {
       error: "The request couldn't be sent. Please try again.",
       invalidEmail: "Enter a valid email address.",
       invalidEmailSubmit: "Enter a valid email address before sending.",
-      ariaLabel: "Request a private briefing with AOSET Visuals",
+      requiredField: "Complete this field.",
+      ariaLabel: "Submit a commission inquiry to AOSET Visuals",
     },
   },
 
@@ -334,7 +340,7 @@ export const en = {
       "This address doesn't match any page on the site. The page may have moved, or the link may contain a typo.",
     home: "Go to the home page",
     work: "View studies",
-    contact: "Private briefing",
+    contact: "Inquire",
   },
 } as const;
 

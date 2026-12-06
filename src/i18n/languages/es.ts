@@ -21,14 +21,14 @@ export const es: TranslationSchema = {
     sectorsTitle: "Sectores | AOSET Visuals",
     sectorsDescription:
       "Cómo un mismo sistema de captura y web sirve a clientes del sector náutico, la aviación, la arquitectura, el inmobiliario comercial y el arte en el sur de Florida.",
-    contactTitle: "Reunión privada | AOSET Visuals",
+    contactTitle: "Consulta de encargo | AOSET Visuals",
   },
 
   nav: {
     studies: "Estudios",
     sectors: "Sectores",
     about: "Acerca de",
-    briefing: "Reunión privada",
+    briefing: "Consultar",
     label: "Navegación principal",
     mobileLabel: "Navegación móvil",
   },
@@ -41,14 +41,14 @@ export const es: TranslationSchema = {
     subtitle:
       "Dirección visual, captura espacial y web a medida para activos físicos complejos.",
     location: "Miami, Florida",
-    primaryCta: "Solicitar una reunión privada",
+    primaryCta: "Enviar consulta",
     secondaryCta: "Ver estudios",
   },
 
   studies: {
     heading: "Estudios",
     intro:
-      "Cada estudio aplica el sistema completo, de la captura a la página terminada, a un solo tema.",
+      "Cada estudio aplica el sistema completo —desde la captura hasta la pieza web final— sobre un caso específico.",
     note: "Los estudios que se muestran aquí fueron iniciados y producidos por AOSET Visuals para mostrar cómo funciona el sistema. No son encargos de clientes. Los trabajos por encargo son confidenciales y solo se muestran con el permiso del cliente.",
     label: "Estudio propio",
     status: {
@@ -67,7 +67,7 @@ export const es: TranslationSchema = {
         title: "Estudio de materiales: piedra y carpintería",
         sector: "Arquitectura y oficios",
         summary:
-          "Mármol, carpintería lacada y vidrio registrados con sus reflejos intactos, con dos ángulos de luz.",
+          "Mármol, carpintería lacada y vidrio arquitectónico documentados bajo ángulos de luz controlados para preservar la profundidad y veta del material.",
       },
       cabinHangar: {
         title: "Dossier de cabina y hangar",
@@ -131,7 +131,7 @@ export const es: TranslationSchema = {
         context:
           "Importadores de piedra, carpintería arquitectónica, fabricantes de vidrio y metal, y constructores de piscinas y paisajismo, además de obras residenciales que necesitan un registro visual antes de cerrar muros.",
         captured: [
-          "Mármol, laca, vidrio y metal con sus reflejos",
+          "Mármol, carpintería lacada, vidrio y carpintería metálica",
           "Carpintería y fabricación instaladas",
           "Estructura e instalaciones antes de cerrar muros",
         ],
@@ -142,7 +142,7 @@ export const es: TranslationSchema = {
         ],
       },
       commercial: {
-        title: "Inmobiliario comercial, industrial y espacios para eventos",
+        title: "Propiedad comercial, industrial y espacios para eventos",
         summary:
           "Alturas libres, flujo de muelles y distribución de espacios en un visor en su propia web.",
         context:
@@ -179,7 +179,7 @@ export const es: TranslationSchema = {
   about: {
     heading: "Acerca de",
     intro:
-      "AOSET Visuals es una práctica de dirección visual, captura espacial y web a medida con sede en Miami, dirigida por Abel T. Oset. Cada proyecto sigue un mismo método, de la captura a la página que ve el comprador.",
+      "AOSET Visuals es un atelier en Miami dedicado a la dirección visual, la captura espacial y la arquitectura web a medida. Cada encargo sigue un mismo recorrido, desde la captura en sitio hasta el entorno digital que experimenta el comprador.",
     capabilitiesLabel: "Capacidades",
     capabilities: {
       direction: {
@@ -190,7 +190,7 @@ export const es: TranslationSchema = {
       capture: {
         title: "Captura espacial y de materiales",
         description:
-          "Captura 3D a mano (Gaussian splatting) que conserva los reflejos en laca, piedra y vidrio. Captura aérea y FPV tras la certificación FAA Part 107.",
+          "Captura espacial tridimensional (Gaussian splatting) y fotografía de materiales calibrada para interiores, superficies y contexto arquitectónico, complementada con perspectivas aéreas y FPV selectivas.",
       },
       delivery: {
         title: "Web y entrega interactiva",
@@ -203,41 +203,46 @@ export const es: TranslationSchema = {
       {
         title: "Captura",
         description:
-          "Fotografía y captura 3D a mano en el lugar, con luz estable y permiso por escrito.",
+          "Fotografía y captura espacial en sitio bajo condiciones de luz controladas.",
       },
       {
         title: "Curaduría",
         description:
-          "Limpieza, color fiel al material y textos en inglés y español.",
+          "Limpieza de datos, color fiel al material y redacción en inglés y español.",
       },
       {
         title: "Entrega",
         description:
-          "Una página rápida o un visor privado en su dominio. Las vistas 3D solo cargan cuando se piden.",
+          "Una página rápida o un visor privado en su propio dominio, con vistas 3D interactivas cargadas bajo demanda.",
       },
     ],
   },
 
   closing: {
-    title: "Cada proyecto empieza con una reunión privada.",
+    title: "Cada encargo comienza con una consulta por escrito.",
     description:
-      "Las reuniones se realizan en persona en Miami o por videollamada, en inglés o español.",
-    cta: "Solicitar una reunión privada",
+      "Comparta el alcance y la ubicación del activo. Cada solicitud se revisa directamente antes de coordinar una llamada o visita.",
+    cta: "Enviar consulta",
   },
 
   contact: {
-    heading: "Solicitar una reunión privada",
+    heading: "Consulta de encargo",
     intro:
-      "Describa el activo y lo que necesita. Las reuniones se realizan en persona en Miami o por videollamada, en inglés o español.",
+      "Describa brevemente el activo, su ubicación y los plazos previstos. Cada solicitud se revisa directamente antes de coordinar una llamada o visita en Miami.",
     form: {
       firstName: "Nombre",
       lastName: "Apellido",
       email: "Email",
       phone: "Teléfono (opcional)",
+      organization: "Empresa, embarcación u organización",
+      organizationPlaceholder: "Ej. Taller, astillero o estudio",
+      organizationRequired: "Indique una empresa, embarcación u organización.",
+      location: "Ubicación o zona",
+      locationPlaceholder: "Ej. Miami River, Doral",
+      locationRequired: "Indique la ubicación o zona del activo.",
       sector: "Sector (opcional)",
       sectorPlaceholder: "Seleccione un sector",
       sectorOther: "Otro",
-      subject: "Asunto",
       message: "Mensaje",
       submit: "Enviar solicitud",
       sending: "Enviando…",
@@ -245,7 +250,8 @@ export const es: TranslationSchema = {
       error: "No se pudo enviar la solicitud. Inténtelo de nuevo.",
       invalidEmail: "Introduzca un email válido.",
       invalidEmailSubmit: "Introduzca un email válido antes de enviar.",
-      ariaLabel: "Solicitar una reunión privada con AOSET Visuals",
+      requiredField: "Complete este campo.",
+      ariaLabel: "Enviar una consulta de encargo a AOSET Visuals",
     },
   },
 
@@ -300,7 +306,7 @@ export const es: TranslationSchema = {
       "Esta dirección no corresponde a ninguna página del sitio. Puede que la página se haya movido o que el enlace tenga un error.",
     home: "Ir al inicio",
     work: "Ver estudios",
-    contact: "Reunión privada",
+    contact: "Consultar",
   },
 };
 

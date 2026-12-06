@@ -1,0 +1,76 @@
+---
+// src/components/StructuredData.astro
+//
+// JSON-LD for search engines and AI answer engines: the business
+// (ProfessionalService) and the site (WebSite), linked by @id so every page
+// describes the same entity. Rendered by Layout on the indexable /en and /es
+// pages only.
+//
+// Facts only: Miami without a street address, the email and phone already
+// shown on /contact, no sameAs until the social links are real. Keep it in
+// step with the visible copy (meta.homeDescription) when that changes.
+import type { Locale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/utils';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const origin = (Astro.site ?? new URL('https://aosetvisuals.com')).origin;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${origin}/#organization`,
+      name: 'AOSET Visuals',
+      url: `${origin}/${locale}/`,
+      description: t.meta.homeDescription,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${origin}/icons/pwa-512x512.png`,
+        width: 512,
+        height: 512,
+      },
+      image: `${origin}/images/ogg/aoset-ogg-website.png`,
+      email: 'hello@aosetvisuals.com',
+      telephone: '+1-305-482-1642',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Miami',
+        addressRegion: 'FL',
+        addressCountry: 'US',
+      },
+      areaServed: { '@type': 'AdministrativeArea', name: 'South Florida' },
+      availableLanguage: [
+        { '@type': 'Language', name: 'English', alternateName: 'en' },
+        { '@type': 'Language', name: 'Spanish', alternateName: 'es' },
+      ],
+      knowsAbout: [
+        'Visual direction',
+        'Spatial capture',
+        '3D Gaussian splatting',
+        'Material photography',
+        'Custom web development',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${origin}/#website`,
+      url: `${origin}/`,
+      name: 'AOSET Visuals',
+      inLanguage: ['en', 'es'],
+      publisher: { '@id': `${origin}/#organization` },
+    },
+  ],
+};
+
+// JSON.stringify escapes quotes; escaping "<" as well means no value can
+// close the <script> element early.
+const json = JSON.stringify(schema).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

@@ -2,10 +2,11 @@
 // src/layouts/Layout.astro
 import "@/styles/global.css";
 import { locales, type Locale } from "@/i18n/config";
-import { localizePath, switchLocalePath } from "@/i18n/utils";
+import { switchLocalePath } from "@/i18n/utils";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import ScrollTop from "@/components/ScrollTop.astro";
+import StructuredData from "@/components/StructuredData.astro";
 
 // TypeScript interface defining component props
 interface Props {
@@ -24,7 +25,7 @@ interface Props {
 // Destructure props with sensible defaults
 const {
   title,
-  description = "Creative thinking, visual craft and technology speaking the same language.",
+  description = "Visual direction, spatial capture and custom web for complex physical assets. Based in Miami.",
   locale = "en",
   ogImage = "/images/ogg/aoset-ogg-website.png",
   hideNav = false,
@@ -39,6 +40,15 @@ const siteBase = Astro.site ?? "https://aosetvisuals.com";
 // Construct canonical and absolute OpenGraph image URLs
 const canonicalURL = new URL(Astro.url.pathname, siteBase);
 const absoluteOgImage = new URL(ogImage, siteBase).toString();
+
+// Only pages under /en/ or /es/ have a counterpart in the other language.
+// /connect and /finance are not localized, so they get no hreflang links,
+// and noindex pages (offline, connect, finance) get no alternates or JSON-LD.
+const isLocalized = locales.some(
+  (l) => Astro.url.pathname === `/${l}` || Astro.url.pathname.startsWith(`/${l}/`),
+);
+const showAlternates = isLocalized && !errorPage && !noIndex;
+const alternateLocales = locales.filter((l) => l !== locale);
 ---
 
 <!doctype html>
@@ -100,6 +110,11 @@ const absoluteOgImage = new URL(ogImage, siteBase).toString();
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="AOSET Visuals" />
     <meta property="og:locale" content={locale === "es" ? "es_US" : "en_US"} />
+    {
+      showAlternates && alternateLocales.map((l) => (
+        <meta property="og:locale:alternate" content={l === "es" ? "es_US" : "en_US"} />
+      ))
+    }
 
     <!-- Twitter / X Card Metadata -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -108,9 +123,9 @@ const absoluteOgImage = new URL(ogImage, siteBase).toString();
     <meta name="twitter:image" content={absoluteOgImage} />
     <meta name="twitter:image:alt" content="AOSET Visuals" />
 
-    <!-- Multi-language Alternates (i18n) -->
+    <!-- Multi-language Alternates (i18n): this page in each locale; x-default is its English version -->
     {
-      !errorPage && locales.map((l) => (
+      showAlternates && locales.map((l) => (
         <link
           rel="alternate"
           hreflang={l}
@@ -119,14 +134,17 @@ const absoluteOgImage = new URL(ogImage, siteBase).toString();
       ))
     }
     {
-      !errorPage && (
+      showAlternates && (
         <link
           rel="alternate"
           hreflang="x-default"
-          href={new URL(localizePath("en", "/"), siteBase)}
+          href={new URL(switchLocalePath(Astro.url, "en"), siteBase)}
         />
       )
     }
+
+    <!-- Structured data (JSON-LD) on indexable localized pages -->
+    {showAlternates && <StructuredData locale={locale} />}
 
     <!-- Synchronous Theme Switcher Script (Prevents FOUC on page load) -->
     <script is:inline>

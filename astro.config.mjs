@@ -22,6 +22,9 @@ function AstroPWA(options) {
 }
 
 export default defineConfig({
+  // Absolute URLs for canonical, hreflang, Open Graph, JSON-LD and the sitemap
+  site: "https://aosetvisuals.com",
+
   // 'static' keeps marketing pages fast SSG files; server routes use `export const prerender = false`
   output: "static",
 

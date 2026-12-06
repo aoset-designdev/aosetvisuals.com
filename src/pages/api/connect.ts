@@ -13,8 +13,16 @@ export interface ConnectPayload {
   lastName?: string;
   email?: string;
   phone?: string;
+  /**
+   * Screening: company, vessel or organization name. Required by the
+   * /contact form, not here, because the /connect form posts without it.
+   */
+  organization?: string;
+  /** Screening: where the asset or space is. Same rule as organization. */
+  location?: string;
   /** Optional. English sector name from the contact form's select. */
   sector?: string;
+  /** Optional. /contact no longer has a Subject field; see deriveSubject. */
   subject?: string;
   message?: string;
 }
@@ -29,6 +37,24 @@ function jsonResponse(
       'Content-Type': 'application/json',
     },
   });
+}
+
+/**
+ * Subject line for the sheet. Uses the sender's subject when one is sent;
+ * otherwise builds one from the organization and sector, e.g.
+ * "Inquiry: Bayside Yard (Marine, superyachts and boatyards)".
+ */
+function deriveSubject(payload: ConnectPayload): string {
+  const given = payload.subject?.trim();
+  if (given) return given.slice(0, 200);
+
+  const organization = payload.organization?.trim().slice(0, 160);
+  const sector = payload.sector?.trim().slice(0, 120);
+
+  if (organization && sector) return `Inquiry: ${organization} (${sector})`;
+  if (organization) return `Inquiry: ${organization}`;
+  if (sector) return `Inquiry (${sector})`;
+  return 'General Inquiry';
 }
 
 /**
@@ -185,12 +211,18 @@ export const POST: APIRoute = async ({ request }) => {
             payload.phone?.trim() ||
             '',
 
+          organization:
+            payload.organization?.trim().slice(0, 160) ||
+            '',
+
+          location:
+            payload.location?.trim().slice(0, 160) ||
+            '',
+
           sector:
             payload.sector?.trim().slice(0, 120) ||
             '',
-          subject:
-            payload.subject?.trim() ||
-            'General Inquiry',
+          subject: deriveSubject(payload),
 
           message:
             payload.message?.trim() ||

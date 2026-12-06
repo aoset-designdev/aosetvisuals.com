@@ -48,13 +48,22 @@ Locales are `en` and `es` (`src/i18n/config.ts`), with `prefixDefaultLocale: tru
 
 ### Studies, sectors and copy
 
-The site positions AOSET Visuals as a Miami practice for visual direction, spatial capture (3D Gaussian splatting) and custom web. Copy rules (approved by the owner): calm and specific, no superlatives or urgency. Every study is labeled "Studio study" with the self-initiated note under the Studies heading. Aerial/FPV capture is described as available only after FAA Part 107 certification. Never imply survey-grade measurement or insurer acceptance. Never name a real business, vessel or aircraft without written permission.
+The site positions AOSET Visuals as a Miami atelier for visual direction, spatial capture (3D Gaussian splatting) and custom web architecture. Copy rules (approved by the owner): calm, selective atelier tone, no superlatives or urgency; Spanish uses usted. First contact is a written inquiry; calls, video meetings and site visits are scheduled only after the inquiry is reviewed (the old "private briefing" wording is retired; the nav key is still `nav.briefing`). Every study is labeled "Studio study" with the self-initiated note under the Studies heading. Aerial/FPV is mentioned as "selective aerial and FPV perspectives", with no certification caveat (owner's decision). Don't claim Gaussian splatting inherently preserves reflections on glass, lacquer or water. Never imply survey-grade measurement or insurer acceptance. Never name a real business, vessel or aircraft without written permission.
 
 - `src/data/studies.ts`: registry of studies (`key`, `slug`, `sector`, `status`). Copy is in `t.studies.items[key]`. `in-production` studies are listed without a link. When the first one is published, add `src/pages/[locale]/work/[slug].astro` building only `published` entries (the Studies list already links those).
 - `src/data/sectors.ts`: the five sectors in order, with the anchor `id` on `/[locale]/sectors` and the English `formValue` the contact form sends.
 - `src/data/heroStill.ts`: optional full-width hero image (`null` = type-only hero). A stock photo must never carry a study label.
-- Pages: `/[locale]/` (Hero, Studies, SectorsList, About `#about`, Closing), `/[locale]/work` (Studies index; the URL stays `/work`), `/[locale]/sectors`, `/[locale]/contact` (private briefing form). Removed project URLs 301 to `/[locale]/work/` in `public/_redirects`.
-- The contact form sends an optional `sector` field; `POST /api/connect` forwards it to the Google Sheet webhook, whose Apps Script must have a matching column.
+- Pages: `/[locale]/` (Hero, Studies, SectorsList, About `#about`, Closing), `/[locale]/work` (Studies index; the URL stays `/work`), `/[locale]/sectors`, `/[locale]/contact` (commission inquiry form). Removed project URLs 301 to `/[locale]/work/` in `public/_redirects`.
+- The contact form requires `organization` and `location` (screening) and sends an optional `sector`; there is no Subject field. `POST /api/connect` forwards them, plus a `subject` it derives from organization and sector, to the Google Sheet webhook, whose Apps Script must have matching columns. The endpoint does not require organization or location, because the /connect form posts without them.
+
+### SEO and structured data
+
+- `site` is set in `astro.config.mjs`; canonical, hreflang, Open Graph, JSON-LD and the sitemap build absolute URLs from it.
+- `localizePath()` always returns trailing-slash URLs (`/en/work/`). Pages are served there; a link without the slash costs a 307 first, and an hreflang alternate without it points at a redirect. Pass hashes separately.
+- `Layout` emits `en`, `es` and `x-default` (the page's own English URL) alternates only on indexable pages under `/en/` or `/es/`: never on the 404 page, noindex pages (`/[locale]/offline`, `/connect`, `/finance`) or pages outside the locale tree.
+- `src/components/StructuredData.astro`: `ProfessionalService` + `WebSite` JSON-LD on indexable localized pages, built with `JSON.stringify` and `<` escaped. Facts only (Miami without a street address, the contact details shown on /contact, no `sameAs` until social links are real).
+- `src/pages/sitemap.xml.ts`: prerendered sitemap of the public pages in both locales with hreflang alternates; published studies are added from `src/data/studies.ts`. Add new public pages to its `PAGES` list.
+- `public/robots.txt`: allows all crawling, links the sitemap, and sets `Content-Signal: search=yes, ai-input=yes, ai-train=no` (owner's decision). Cloudflare's managed robots.txt, if enabled, prepends its own text. Don't `Disallow` noindex pages (`/connect`, `/finance`): crawlers must fetch them to see the noindex.
 
 ### Styling and theming
 

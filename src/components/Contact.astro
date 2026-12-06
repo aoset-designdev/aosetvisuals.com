@@ -189,6 +189,7 @@ const API_ENDPOINT = "/api/connect";
 
       <form
         id="contact-form"
+        novalidate
         data-api-endpoint={API_ENDPOINT}
         data-success-msg={t.contact.form.success}
         data-error-msg={t.contact.form.error}
@@ -231,6 +232,7 @@ const API_ENDPOINT = "/api/connect";
               id="firstName"
               name="firstName"
               required
+              data-required-msg={t.contact.form.requiredField}
               autocomplete="given-name"
               class="contact-control"
             />
@@ -259,6 +261,7 @@ const API_ENDPOINT = "/api/connect";
               id="lastName"
               name="lastName"
               required
+              data-required-msg={t.contact.form.requiredField}
               autocomplete="family-name"
               class="contact-control"
             />
@@ -346,6 +349,77 @@ const API_ENDPOINT = "/api/connect";
         </div>
 
         <!-- ================================================= -->
+        <!-- ORGANIZATION + LOCATION (required screening)      -->
+        <!-- Who is writing and where the asset is, so each    -->
+        <!-- inquiry can be reviewed before a call or visit.   -->
+        <!-- ================================================= -->
+
+        <div
+          class="grid
+            grid-cols-1
+            gap-5
+            sm:grid-cols-2"
+        >
+          <div>
+            <label
+              for="organization"
+              class="block
+                text-sm
+                font-medium
+                text-text
+                transition-colors
+                duration-200
+                motion-reduce:transition-none"
+            >
+              {t.contact.form.organization}
+
+              <span aria-hidden="true" class="text-accent"> * </span>
+            </label>
+
+            <input
+              type="text"
+              id="organization"
+              name="organization"
+              required
+              data-required-msg={t.contact.form.organizationRequired}
+              autocomplete="organization"
+              maxlength="160"
+              placeholder={t.contact.form.organizationPlaceholder}
+              class="contact-control"
+            />
+          </div>
+
+          <div>
+            <label
+              for="location"
+              class="block
+                text-sm
+                font-medium
+                text-text
+                transition-colors
+                duration-200
+                motion-reduce:transition-none"
+            >
+              {t.contact.form.location}
+
+              <span aria-hidden="true" class="text-accent"> * </span>
+            </label>
+
+            <input
+              type="text"
+              id="location"
+              name="location"
+              required
+              data-required-msg={t.contact.form.locationRequired}
+              autocomplete="off"
+              maxlength="160"
+              placeholder={t.contact.form.locationPlaceholder}
+              class="contact-control"
+            />
+          </div>
+        </div>
+
+        <!-- ================================================= -->
         <!-- SECTOR (optional)                                 -->
         <!-- Values are English so the Google Sheet column     -->
         <!-- stays consistent whichever locale sent the form.  -->
@@ -377,33 +451,6 @@ const API_ENDPOINT = "/api/connect";
         </div>
 
         <!-- ================================================= -->
-        <!-- SUBJECT                                           -->
-        <!-- ================================================= -->
-
-        <div>
-          <label
-            for="subject"
-            class="block
-
-              text-sm
-              font-medium
-              text-text
-              transition-colors
-              duration-200
-              motion-reduce:transition-none"
-          >
-            {t.contact.form.subject}
-          </label>
-
-          <input
-            type="text"
-            id="subject"
-            name="subject"
-            class="contact-control"
-          />
-        </div>
-
-        <!-- ================================================= -->
         <!-- MESSAGE                                           -->
         <!-- ================================================= -->
 
@@ -429,6 +476,7 @@ const API_ENDPOINT = "/api/connect";
             name="message"
             rows="6"
             required
+            data-required-msg={t.contact.form.requiredField}
             class="contact-control
               resize-y"></textarea>
         </div>
@@ -589,6 +637,16 @@ const API_ENDPOINT = "/api/connect";
     }
 
     /* ========================================================
+       REQUIRED FIELDS
+       ======================================================== */
+
+    form
+      .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-required-msg]")
+      .forEach((field) => {
+        field.addEventListener("input", () => field.setCustomValidity(""));
+      });
+
+    /* ========================================================
        SUBMISSION
        ======================================================== */
 
@@ -616,7 +674,18 @@ const API_ENDPOINT = "/api/connect";
         return;
       }
 
-      /* Let native browser validation handle required fields. */
+      /*
+       * Required fields: a value of only spaces counts as empty, and the
+       * message comes from the page's language instead of the browser's.
+       */
+      form
+        .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-required-msg]")
+        .forEach((field) => {
+          field.setCustomValidity(
+            field.value.trim() ? "" : field.dataset.requiredMsg ?? "",
+          );
+        });
+
       if (!form.checkValidity()) {
         form.reportValidity();
         return;
@@ -646,9 +715,9 @@ const API_ENDPOINT = "/api/connect";
           email: formData.get("email")?.toString().trim().toLowerCase() || "",
 
           phone: formData.get("phone")?.toString().trim() || "",
+          organization: formData.get("organization")?.toString().trim() || "",
+          location: formData.get("location")?.toString().trim() || "",
           sector: formData.get("sector")?.toString().trim() || "",
-
-          subject: formData.get("subject")?.toString().trim() || "",
 
           message: formData.get("message")?.toString().trim() || "",
         };

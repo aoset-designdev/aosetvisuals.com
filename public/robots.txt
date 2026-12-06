@@ -1,0 +1,14 @@
+# robots.txt for aosetvisuals.com
+#
+# Search engines and AI answer engines may read and cite the site
+# (search, ai-input); the content may not be used to train AI models
+# (ai-train). Content signals: https://contentsignals.org
+#
+# /finance and /connect stay crawlable on purpose: they carry a noindex
+# meta tag, which crawlers can only see if they're allowed to fetch the page.
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://aosetvisuals.com/sitemap.xml

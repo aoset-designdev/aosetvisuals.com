@@ -40,14 +40,15 @@ export function getLocalePaths() {
 }
 
 /**
- * Prefix a path with the target locale (e.g., '/contact' -> '/en/contact')
+ * Prefix a path with the target locale, ending in a slash
+ * ('/contact' -> '/en/contact/', '/' -> '/en/'). Pages are served at their
+ * trailing-slash URL; without it the asset layer answers with a 307 first,
+ * and hreflang alternates would point at redirects. Pass hashes separately.
  */
 export function localizePath(locale: Locale, path: string): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
-  if (normalized === '/') {
-    return `/${locale}`;
-  }
-  return `/${locale}${normalized}`;
+  const withSlash = normalized.endsWith('/') ? normalized : `${normalized}/`;
+  return `/${locale}${withSlash}`;
 }
 
 /**
