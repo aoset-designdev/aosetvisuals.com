@@ -46,15 +46,15 @@ Locales are `en` and `es` (`src/i18n/config.ts`), with `prefixDefaultLocale: tru
 - UI strings: `src/i18n/languages/en.ts` is the **source of truth**. `TranslationSchema` is derived from it (`DeepStringify<typeof en>`), and `es.ts` must satisfy that shape. Add a key to `en.ts` first, then mirror it in `es.ts`.
 - Use `useTranslations(locale)`, `localizePath(locale, path)` and `switchLocalePath(url, locale)` from `src/i18n/utils.ts`. Don't hand-build locale URLs.
 
-### Projects / work portfolio
+### Studies, sectors and copy
 
-Project data is split across three layers:
+The site positions AOSET Visuals as a Miami practice for visual direction, spatial capture (3D Gaussian splatting) and custom web. Copy rules (approved by the owner): calm and specific, no superlatives or urgency. Every study is labeled "Studio study" with the self-initiated note under the Studies heading. Aerial/FPV capture is described as available only after FAA Part 107 certification. Never imply survey-grade measurement or insurer acceptance. Never name a real business, vessel or aircraft without written permission.
 
-1. `src/data/projects.ts` holds the registry: `slug`, `projectKey`, hero image, `status` (`published`/`draft`), `order`, `featured`, `homeSlot` (placement on the home hero grid), and optional label/subtitle overrides. Only `published` projects get pages.
-2. `src/data/projectPresentation.ts`: `getProjectPresentation(locale, project)` maps a `projectKey` to card copy pulled from `t.hero.projects.<key>` in the main dictionaries. It is an explicit `switch`, so a new `ProjectKey` needs a new case here and new keys in `en.ts`/`es.ts`.
-3. `src/i18n/languages/projects/` holds long-form case study content, one folder per project (`<key>/en.ts`, `<key>/es.ts`, `<key>/index.ts`), typed by `ProjectCaseStudy` in `types.ts` and registered in `projects/index.ts` (`caseStudies`). This layer is optional. `src/pages/[locale]/work/[slug].astro` falls back to the presentation copy when a project has no case study. (`seabiza` exists but is commented out of the registry.)
-
-Case study images are currently imported directly at the top of `[slug].astro` (JCO-specific).
+- `src/data/studies.ts`: registry of studies (`key`, `slug`, `sector`, `status`). Copy is in `t.studies.items[key]`. `in-production` studies are listed without a link. When the first one is published, add `src/pages/[locale]/work/[slug].astro` building only `published` entries (the Studies list already links those).
+- `src/data/sectors.ts`: the five sectors in order, with the anchor `id` on `/[locale]/sectors` and the English `formValue` the contact form sends.
+- `src/data/heroStill.ts`: optional full-width hero image (`null` = type-only hero). A stock photo must never carry a study label.
+- Pages: `/[locale]/` (Hero, Studies, SectorsList, About `#about`, Closing), `/[locale]/work` (Studies index; the URL stays `/work`), `/[locale]/sectors`, `/[locale]/contact` (private briefing form). Removed project URLs 301 to `/[locale]/work/` in `public/_redirects`.
+- The contact form sends an optional `sector` field; `POST /api/connect` forwards it to the Google Sheet webhook, whose Apps Script must have a matching column.
 
 ### Styling and theming
 

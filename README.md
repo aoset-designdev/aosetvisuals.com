@@ -47,11 +47,11 @@ VCARD_URL=
 
 ## Images
 
-The Cloudflare adapter uses the `compile` image service. Images imported from `src/assets/` and rendered with `<Image />`/`<Picture />` are optimized with sharp at build time into `dist/client/_astro/`. Nothing is resized at runtime, so there are no Cloudflare image charges. Project images go in `src/assets/projects/<slug>/`.
+The Cloudflare adapter uses the `compile` image service. Images imported from `src/assets/` and rendered with `<Image />`/`<Picture />` are optimized with sharp at build time into `dist/client/_astro/`. Nothing is resized at runtime, so there are no Cloudflare image charges. The optional hero still is set in `src/data/heroStill.ts`.
 
 ## i18n
 
-UI strings live in `src/i18n/languages/en.ts`. This file is the source of truth, and its shape defines the type for the other locales. Mirror every key in `es.ts`. Long-form case studies live in `src/i18n/languages/projects/<key>/`.
+UI strings live in `src/i18n/languages/en.ts`. This file is the source of truth, and its shape defines the type for the other locales. Mirror every key in `es.ts`. Study and sector copy also lives there (`t.studies`, `t.sectors`); the registries are `src/data/studies.ts` and `src/data/sectors.ts`.
 
 Requests to `/` redirect to `/en/`. Cloudflare does this with a 302 from `public/_redirects`.
 

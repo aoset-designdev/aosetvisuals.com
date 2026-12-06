@@ -1,0 +1,100 @@
+---
+// src/components/Studies.astro
+//
+// List of studio studies with the confidentiality note directly under the
+// heading. Used on the home page (h2 + link to all studies) and on /work
+// (h1). Rows in production have no link; a published study links to its
+// page. Every row carries the "Studio study" label.
+import { useTranslations, localizePath } from '@/i18n/utils';
+import type { Locale } from '@/i18n/config';
+import { studies } from '@/data/studies';
+
+interface Props {
+  locale: Locale;
+  /** h1 on /work, h2 on the home page. */
+  as?: 'h1' | 'h2';
+  showViewAll?: boolean;
+}
+
+const { locale, as: Heading = 'h2', showViewAll = false } = Astro.props;
+const t = useTranslations(locale);
+const s = t.studies;
+---
+
+<section class="border-t border-border" aria-labelledby="studies-heading">
+  <div class="mx-auto grid w-full max-w-7xl gap-10 px-page py-20 sm:px-6 sm:py-24 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-28">
+    <header class="lg:col-span-4">
+      <Heading
+        id="studies-heading"
+        class:list={[
+          'font-light tracking-[-0.03em] text-text',
+          Heading === 'h1' ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl',
+        ]}
+      >
+        {s.heading}
+      </Heading>
+      <p class="mt-5 max-w-[38ch] text-base leading-relaxed text-text-muted">{s.intro}</p>
+      <p class="mt-6 max-w-[60ch] text-xs leading-relaxed text-text-muted">{s.note}</p>
+    </header>
+
+    <div class="lg:col-span-8">
+      <ul class="border-b border-border">
+        {
+          studies.map((study) => {
+            const copy = s.items[study.key];
+            const published = study.status === 'published';
+            const status = published ? s.status.published : s.status.inProduction;
+            const body = (
+              <div class="grid gap-3 py-7 sm:grid-cols-[1fr_auto] sm:gap-8">
+                <div>
+                  <h3 class="study-title text-xl font-light tracking-[-0.01em] text-text transition-colors duration-200 motion-reduce:transition-none sm:text-2xl">
+                    {copy.title}
+                  </h3>
+                  <p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-text-muted">{copy.summary}</p>
+                </div>
+                <p class="text-sm leading-relaxed text-text-muted sm:text-right">
+                  <span class="block text-text">{copy.sector}</span>
+                  <span class="block">{s.label}</span>
+                  <span class="block">{status}</span>
+                </p>
+              </div>
+            );
+            return (
+              <li class="border-t border-border">
+                {published ? (
+                  <a
+                    href={localizePath(locale, `/work/${study.slug}`)}
+                    class="study-link block transition-colors duration-200 active:bg-surface-elevated motion-reduce:transition-none"
+                  >
+                    {body}
+                  </a>
+                ) : (
+                  body
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      {
+        showViewAll && (
+          <a
+            href={localizePath(locale, '/work')}
+            class="mt-8 inline-flex min-h-11 items-center text-sm text-text underline decoration-border underline-offset-[6px] transition-colors duration-200 hover:text-accent hover:decoration-accent active:text-accent motion-reduce:transition-none"
+          >
+            {s.viewAll}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (hover: hover) and (pointer: fine) {
+    .study-link:hover .study-title {
+      color: var(--color-accent);
+    }
+  }
+</style>

@@ -1,0 +1,121 @@
+---
+// src/pages/[locale]/sectors.astro
+//
+// The five sectors, each with its own anchor (#marine, #aviation, …) so the
+// home page rows can link straight to a section. Each section: who it is
+// for, what gets captured, what gets delivered, and the related study.
+import Layout from '@/layouts/Layout.astro';
+import Closing from '@/components/Closing.astro';
+import { getLocalePaths, useTranslations, localizePath } from '@/i18n/utils';
+import type { Locale } from '@/i18n/config';
+import { sectors } from '@/data/sectors';
+import { studyForSector } from '@/data/studies';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return getLocalePaths();
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const t = useTranslations(locale);
+const s = t.sectors;
+---
+
+<Layout title={t.meta.sectorsTitle} locale={locale} description={t.meta.sectorsDescription}>
+  <section aria-labelledby="sectors-title">
+    <div class="mx-auto grid w-full max-w-7xl gap-10 px-page pt-16 pb-12 sm:px-6 sm:pt-24 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pt-32 lg:pb-16">
+      <div class="lg:col-span-8">
+        <h1 id="sectors-title" class="text-5xl font-light leading-[0.98] tracking-[-0.04em] text-text sm:text-6xl lg:text-7xl">
+          {s.heading}
+        </h1>
+        <p class="mt-8 max-w-[44ch] text-lg leading-relaxed text-text-muted sm:text-xl">{s.intro}</p>
+      </div>
+
+      <nav class="lg:col-span-4 lg:self-end" aria-label={s.heading}>
+        <ul>
+          {
+            sectors.map((sector) => (
+              <li>
+                <a
+                  href={`#${sector.id}`}
+                  class="inline-flex min-h-11 items-center text-sm text-text-muted transition-colors duration-200 hover:text-accent active:text-accent motion-reduce:transition-none"
+                >
+                  {s.items[sector.key].title}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  {
+    sectors.map((sector) => {
+      const copy = s.items[sector.key];
+      const study = studyForSector(sector.key);
+      const studyCopy = study ? t.studies.items[study.key] : undefined;
+      return (
+        <section id={sector.id} class="scroll-mt-20 border-t border-border" aria-labelledby={`${sector.id}-title`}>
+          <div class="mx-auto grid w-full max-w-7xl gap-10 px-page py-16 sm:px-6 sm:py-20 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-24">
+            <header class="lg:col-span-4">
+              <h2 id={`${sector.id}-title`} class="max-w-[18ch] text-2xl font-light leading-tight tracking-[-0.02em] text-text sm:text-3xl">
+                {copy.title}
+              </h2>
+              <p class="mt-4 max-w-[38ch] text-base leading-relaxed text-text">{copy.summary}</p>
+            </header>
+
+            <div class="lg:col-span-8">
+              <p class="max-w-[60ch] text-base leading-relaxed text-text-muted">{copy.context}</p>
+
+              <div class="mt-10 grid gap-8 md:grid-cols-2 md:gap-6">
+                <div class="border-t border-border pt-5">
+                  <h3 class="text-sm text-text-muted">{s.capturedLabel}</h3>
+                  <ul class="mt-3 space-y-2 text-sm leading-relaxed text-text">
+                    {copy.captured.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+                <div class="border-t border-border pt-5">
+                  <h3 class="text-sm text-text-muted">{s.deliveredLabel}</h3>
+                  <ul class="mt-3 space-y-2 text-sm leading-relaxed text-text">
+                    {copy.delivered.map((item) => <li>{item}</li>)}
+                  </ul>
+                </div>
+              </div>
+
+              <div class="mt-10 flex flex-wrap items-end justify-between gap-6">
+                {study && studyCopy && (
+                  <p class="text-sm leading-relaxed text-text-muted">
+                    {s.studyLabel}:{' '}
+                    {study.status === 'published' ? (
+                      <a
+                        href={localizePath(locale, `/work/${study.slug}`)}
+                        class="text-text underline decoration-border underline-offset-4 hover:text-accent hover:decoration-accent"
+                      >
+                        {studyCopy.title}
+                      </a>
+                    ) : (
+                      <span class="text-text">{studyCopy.title}</span>
+                    )}
+                    <span class="block">
+                      {t.studies.label}, {(study.status === 'published' ? t.studies.status.published : t.studies.status.inProduction).toLowerCase()}
+                    </span>
+                  </p>
+                )}
+                <a
+                  href={localizePath(locale, '/contact')}
+                  class="inline-flex min-h-11 items-center text-sm text-text underline decoration-border underline-offset-[6px] transition-colors duration-200 hover:text-accent hover:decoration-accent active:text-accent motion-reduce:transition-none"
+                >
+                  {s.cta}
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <Closing locale={locale} />
+</Layout>

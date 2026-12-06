@@ -1,3 +1,13 @@
 # Root → default locale (English). Mirrors src/pages/index.astro, which handles
 # the same redirect client-side for `astro dev`, where this file is not applied.
 / /en/ 302
+
+# Removed projects (December 2026): send old project pages to the Studies list.
+/en/work/jco-estate-renovations /en/work/ 301
+/es/work/jco-estate-renovations /es/work/ 301
+/en/work/email-campaign /en/work/ 301
+/es/work/email-campaign /es/work/ 301
+/en/work/seabiza /en/work/ 301
+/es/work/seabiza /es/work/ 301
+/en/work/jd-good-corp /en/work/ 301
+/es/work/jd-good-corp /es/work/ 301

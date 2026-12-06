@@ -13,6 +13,8 @@ export interface ConnectPayload {
   lastName?: string;
   email?: string;
   phone?: string;
+  /** Optional. English sector name from the contact form's select. */
+  sector?: string;
   subject?: string;
   message?: string;
 }
@@ -183,6 +185,9 @@ export const POST: APIRoute = async ({ request }) => {
             payload.phone?.trim() ||
             '',
 
+          sector:
+            payload.sector?.trim().slice(0, 120) ||
+            '',
           subject:
             payload.subject?.trim() ||
             'General Inquiry',

@@ -3,33 +3,18 @@
 import Layout from '@/layouts/Layout.astro';
 import Contact from '@/components/Contact.astro';
 import { getLocalePaths, useTranslations } from '@/i18n/utils';
-import { locales, type Locale } from '@/i18n/config';
+import type { Locale } from '@/i18n/config';
 
-// REQUIRED: Static page in Cloudflare SSR mode using getStaticPaths()
 export const prerender = true;
 
 export function getStaticPaths() {
   return getLocalePaths();
 }
 
-// Safely extract and validate locale parameter
-const rawLocale = Astro.params.locale;
-const locale: Locale = locales.includes(rawLocale as Locale) 
-  ? (rawLocale as Locale) 
-  : 'en';
-
+const { locale } = Astro.params as { locale: Locale };
 const t = useTranslations(locale);
-
-// Strip HTML tags from translation string for clean meta description snippet
-const metaDescription = t.contact.intro.replace(/<[^>]*>/g, '');
-
 ---
 
-<Layout
-  title={`${t.contact.heading || 'Contact'} — AOSET`}
-  locale={locale}
-  description={metaDescription}
->
+<Layout title={t.meta.contactTitle} locale={locale} description={t.contact.intro}>
   <Contact locale={locale} />
-  
 </Layout>

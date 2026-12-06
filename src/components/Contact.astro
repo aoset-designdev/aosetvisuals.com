@@ -23,6 +23,7 @@
 import { useTranslations } from "../i18n/utils";
 
 import type { Locale } from "../i18n/config";
+import { sectors, SECTOR_OTHER_VALUE } from "../data/sectors";
 
 /* ============================================================
    COMPONENT PROPS
@@ -77,28 +78,12 @@ const API_ENDPOINT = "/api/connect";
       <!-- ================================================= -->
 
       <div>
-        <!-- Section eyebrow -->
-        <p
-          class="font-editorial-body
-            text-[0.64rem]
-            font-medium
-            uppercase
-            tracking-[0.22em]
-            text-text-muted
-            transition-colors
-            duration-200
-            motion-reduce:transition-none"
-        >
-          {t.contact.eyebrow}
-        </p>
-
         <!-- Accent marker -->
         <span
-          class="mt-5
-            block
+          class="block
             h-px
-            w-10
-            bg-accent
+            w-12
+            bg-signature
             transition-colors
             duration-200
             motion-reduce:transition-none"
@@ -127,7 +112,7 @@ const API_ENDPOINT = "/api/connect";
         <p
           class="mt-6
             max-w-lg
-            font-editorial-body
+
             text-base
             leading-[1.75]
             text-text-muted
@@ -143,7 +128,7 @@ const API_ENDPOINT = "/api/connect";
         <address
           class="mt-10
             space-y-2
-            font-editorial-body
+
             text-sm
             leading-relaxed
             text-text-muted
@@ -162,9 +147,9 @@ const API_ENDPOINT = "/api/connect";
                 transition-colors
                 duration-200
                 hover:text-accent
-                focus-visible:outline-2
-                focus-visible:outline-offset-4
-                focus-visible:outline-accent
+
+
+
                 motion-reduce:transition-none"
             >
               hello@aosetvisuals.com
@@ -178,9 +163,9 @@ const API_ENDPOINT = "/api/connect";
               class="transition-colors
     duration-200
     hover:text-accent
-    focus-visible:outline-2
-    focus-visible:outline-offset-4
-    focus-visible:outline-accent
+
+
+
     sm:hidden
     motion-reduce:transition-none"
               aria-label="Call AOSET Visuals at +1 305 482 1642"
@@ -228,7 +213,7 @@ const API_ENDPOINT = "/api/connect";
             <label
               for="firstName"
               class="block
-                font-editorial-body
+
                 text-sm
                 font-medium
                 text-text
@@ -256,7 +241,7 @@ const API_ENDPOINT = "/api/connect";
             <label
               for="lastName"
               class="block
-                font-editorial-body
+
                 text-sm
                 font-medium
                 text-text
@@ -295,7 +280,7 @@ const API_ENDPOINT = "/api/connect";
             <label
               for="email"
               class="block
-                font-editorial-body
+
                 text-sm
                 font-medium
                 text-text
@@ -323,7 +308,7 @@ const API_ENDPOINT = "/api/connect";
               id="email-error"
               class="mt-2
                 hidden
-                font-editorial-body
+
                 text-xs
                 text-red-600
                 dark:text-red-400"
@@ -337,7 +322,7 @@ const API_ENDPOINT = "/api/connect";
             <label
               for="phone"
               class="block
-                font-editorial-body
+
                 text-sm
                 font-medium
                 text-text
@@ -361,6 +346,37 @@ const API_ENDPOINT = "/api/connect";
         </div>
 
         <!-- ================================================= -->
+        <!-- SECTOR (optional)                                 -->
+        <!-- Values are English so the Google Sheet column     -->
+        <!-- stays consistent whichever locale sent the form.  -->
+        <!-- ================================================= -->
+
+        <div>
+          <label
+            for="sector"
+            class="block
+              text-sm
+              font-medium
+              text-text
+              transition-colors
+              duration-200
+              motion-reduce:transition-none"
+          >
+            {t.contact.form.sector}
+          </label>
+
+          <select id="sector" name="sector" class="contact-control contact-select">
+            <option value="">{t.contact.form.sectorPlaceholder}</option>
+            {
+              sectors.map((sector) => (
+                <option value={sector.formValue}>{t.sectors.items[sector.key].title}</option>
+              ))
+            }
+            <option value={SECTOR_OTHER_VALUE}>{t.contact.form.sectorOther}</option>
+          </select>
+        </div>
+
+        <!-- ================================================= -->
         <!-- SUBJECT                                           -->
         <!-- ================================================= -->
 
@@ -368,7 +384,7 @@ const API_ENDPOINT = "/api/connect";
           <label
             for="subject"
             class="block
-              font-editorial-body
+
               text-sm
               font-medium
               text-text
@@ -395,7 +411,7 @@ const API_ENDPOINT = "/api/connect";
           <label
             for="message"
             class="block
-              font-editorial-body
+
               text-sm
               font-medium
               text-text
@@ -433,16 +449,16 @@ const API_ENDPOINT = "/api/connect";
               bg-accent
               px-6
               py-3.5
-              font-editorial-body
+
               text-sm
               font-medium
               text-brand-light
               transition
               duration-300
               hover:bg-accent-hover
-              focus-visible:outline-2
-              focus-visible:outline-offset-4
-              focus-visible:outline-accent
+
+
+
               active:scale-[0.99]
               disabled:cursor-not-allowed
               disabled:opacity-60
@@ -450,7 +466,6 @@ const API_ENDPOINT = "/api/connect";
           >
             {t.contact.form.submit}
 
-            <span aria-hidden="true"> → </span>
           </button>
         </div>
 
@@ -458,7 +473,7 @@ const API_ENDPOINT = "/api/connect";
         <p
           id="form-status"
           class="min-h-[1.25rem]
-            font-editorial-body
+
             text-sm"
           role="status"
           aria-live="polite"
@@ -618,7 +633,7 @@ const API_ENDPOINT = "/api/connect";
       status.textContent = form.dataset.sendingMsg ?? "";
 
       status.className =
-        "min-h-[1.25rem] font-editorial-body text-sm font-medium text-text-muted";
+        "min-h-[1.25rem] text-sm font-medium text-text-muted";
 
       try {
         const formData = new FormData(form);
@@ -631,6 +646,7 @@ const API_ENDPOINT = "/api/connect";
           email: formData.get("email")?.toString().trim().toLowerCase() || "",
 
           phone: formData.get("phone")?.toString().trim() || "",
+          sector: formData.get("sector")?.toString().trim() || "",
 
           subject: formData.get("subject")?.toString().trim() || "",
 
@@ -655,7 +671,7 @@ const API_ENDPOINT = "/api/connect";
           status.textContent = form.dataset.successMsg ?? "";
 
           status.className =
-            "min-h-[1.25rem] font-editorial-body text-sm font-medium text-green-600 dark:text-green-400";
+            "min-h-[1.25rem] text-sm font-medium text-green-600 dark:text-green-400";
 
           form.reset();
 
@@ -673,7 +689,7 @@ const API_ENDPOINT = "/api/connect";
         status.textContent = form.dataset.errorMsg ?? "";
 
         status.className =
-          "min-h-[1.25rem] font-editorial-body text-sm font-medium text-red-600 dark:text-red-400";
+          "min-h-[1.25rem] text-sm font-medium text-red-600 dark:text-red-400";
       } finally {
         if (submitButton) {
           submitButton.disabled = false;
@@ -713,7 +729,8 @@ const API_ENDPOINT = "/api/connect";
 
     padding: 0.7rem 0.85rem;
 
-    font-size: 0.875rem;
+    /* 16px keeps iOS Safari from zooming the page when a field gains focus. */
+    font-size: 1rem;
 
     color: var(--color-text);
 
@@ -722,6 +739,16 @@ const API_ENDPOINT = "/api/connect";
       border-color 200ms ease,
       color 200ms ease,
       box-shadow 200ms ease;
+  }
+
+  .contact-select {
+    appearance: none;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234a6273' stroke-width='1.5'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+    background-size: 1rem;
+    cursor: pointer;
   }
 
   .contact-control::placeholder {
