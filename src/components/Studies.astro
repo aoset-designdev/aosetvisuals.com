@@ -21,7 +21,9 @@ const t = useTranslations(locale);
 const s = t.studies;
 ---
 
-<section class="border-t border-border" aria-labelledby="studies-heading">
+<!-- As the page's h1 (/work) the section opens the page directly under the
+     header, so it has no top divider; the header's scroll edge separates it. -->
+<section class:list={[Heading === 'h2' && 'border-t border-border']} aria-labelledby="studies-heading">
   <div class="mx-auto grid w-full max-w-7xl gap-10 px-page py-20 sm:px-6 sm:py-24 lg:grid-cols-12 lg:gap-8 lg:px-8 lg:py-28">
     <header class="lg:col-span-4">
       <Heading

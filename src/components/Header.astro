@@ -119,9 +119,8 @@ function navHref(item: NavItem): string {
   class="sticky
     top-0
     z-50
+    header-chrome
     w-full
-    border-b
-    border-border
     bg-surface/90
     backdrop-blur-sm
     transition-colors
@@ -273,14 +272,18 @@ function navHref(item: NavItem): string {
       </a>
 
       <!-- Language switcher -->
-      <details class="js-dropdown relative">
-        <summary
+      <div class="lang-menu relative">
+        <button
+          id="lang-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="lang-list"
+          aria-label={t.nav.languageSelect}
           class="flex
+            min-h-11
             cursor-pointer
-            list-none
             items-center
             gap-1
-            min-h-11
             rounded-md
             px-2
             text-sm
@@ -289,15 +292,14 @@ function navHref(item: NavItem): string {
             transition-colors
             duration-200
             hover:text-accent
-            motion-reduce:transition-none
-            [&::-webkit-details-marker]:hidden"
-          aria-label={t.nav.languageSelect}
+            aria-expanded:text-accent
+            motion-reduce:transition-none"
         >
           {locale.toUpperCase()}
 
           <svg
             viewBox="0 0 20 20"
-            class="h-3 w-3"
+            class="lang-chevron h-3 w-3"
             fill="currentColor"
             aria-hidden="true"
           >
@@ -305,10 +307,14 @@ function navHref(item: NavItem): string {
               d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414Z"
             ></path>
           </svg>
-        </summary>
+        </button>
 
+        <!-- Opens from the toggle (transform-origin: top right) and closes
+             back into it along the same path. -->
         <ul
-          class="absolute
+          id="lang-list"
+          class="lang-list
+            absolute
             right-0
             mt-2
             min-w-32
@@ -317,16 +323,16 @@ function navHref(item: NavItem): string {
             border-border
             bg-surface
             py-1
-            shadow-lg
-            transition-colors
-            duration-200
-            motion-reduce:transition-none"
+            shadow-lg"
+          inert
         >
           {
             locales.map((l) => (
               <li>
                 <a
                   href={languageHref(l)}
+                  lang={l}
+                  aria-current={l === locale ? "true" : undefined}
                   class={`block px-3 py-1.5 text-sm transition-colors duration-200 hover:text-accent motion-reduce:transition-none ${
                     l === locale ? "font-medium text-accent" : "text-text-muted"
                   }`}
@@ -337,7 +343,7 @@ function navHref(item: NavItem): string {
             ))
           }
         </ul>
-      </details>
+      </div>
 
       <!-- Desktop theme toggle -->
       <button
@@ -625,6 +631,27 @@ function navHref(item: NavItem): string {
     }
   }
 
+  /**
+   * Open or close the desktop language menu. The closed list is inert, so
+   * its links are not focusable while it fades back into the toggle.
+   */
+  function setLanguageMenu(open: boolean, options: { restoreFocus?: boolean } = {}) {
+    const toggle = document.getElementById("lang-toggle");
+    const list = document.getElementById("lang-list");
+
+    if (!toggle || !list) {
+      return;
+    }
+
+    toggle.setAttribute("aria-expanded", String(open));
+    list.classList.toggle("is-open", open);
+    list.inert = !open;
+
+    if (!open && options.restoreFocus) {
+      toggle.focus({ preventScroll: true });
+    }
+  }
+
   function initHeader() {
     /* ========================================================
        ELEMENT REFERENCES
@@ -738,17 +765,30 @@ function navHref(item: NavItem): string {
        DESKTOP LANGUAGE DROPDOWN
        ======================================================== */
 
-    const dropdowns = document.querySelectorAll<HTMLDetailsElement>(
-      "details.js-dropdown",
-    );
+    const langToggle = document.getElementById("lang-toggle");
 
-    dropdowns.forEach((details) => {
-      details.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
-        link.onclick = () => {
-          details.removeAttribute("open");
-        };
+    if (langToggle) {
+      langToggle.onclick = () => {
+        setLanguageMenu(langToggle.getAttribute("aria-expanded") !== "true");
+      };
+    }
+
+    // Tabbing out of the menu closes it.
+    const langMenu = document.querySelector<HTMLElement>(".lang-menu");
+
+    if (langMenu && !langMenu.dataset.bound) {
+      langMenu.dataset.bound = "true";
+
+      langMenu.addEventListener("focusout", (event) => {
+        const next = event.relatedTarget;
+
+        if (next instanceof Node && !langMenu.contains(next)) {
+          setLanguageMenu(false);
+        }
       });
-    });
+    }
+
+    setLanguageMenu(false);
   }
 
   /* ==========================================================
@@ -761,12 +801,18 @@ function navHref(item: NavItem): string {
   const html = document.documentElement;
 
   /* ----------------------------------------------------------
-     Escape closes the mobile menu.
+     Escape closes the language menu or the mobile menu, and returns
+     focus to the control that opened it.
      ---------------------------------------------------------- */
 
   if (!html.dataset.aosetHeaderEscapeBound) {
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") {
+        return;
+      }
+
+      if (document.getElementById("lang-toggle")?.getAttribute("aria-expanded") === "true") {
+        setLanguageMenu(false, { restoreFocus: true });
         return;
       }
 
@@ -794,13 +840,11 @@ function navHref(item: NavItem): string {
         return;
       }
 
-      document
-        .querySelectorAll<HTMLDetailsElement>("details.js-dropdown")
-        .forEach((details) => {
-          if (!details.contains(target)) {
-            details.removeAttribute("open");
-          }
-        });
+      const menu = document.querySelector(".lang-menu");
+
+      if (menu && !menu.contains(target)) {
+        setLanguageMenu(false);
+      }
     });
 
     html.dataset.aosetHeaderOutsideClickBound = "true";
@@ -1038,10 +1082,136 @@ function navHref(item: NavItem): string {
   }
 
   /* =========================================================
+     HEADER MATERIAL AND SCROLL EDGE
+     ---------------------------------------------------------
+     The translucent header has no hard divider. A soft edge
+     fades in below it only once content scrolls underneath,
+     driven by the root scroll position (no JavaScript). Where
+     scroll-driven animations are unsupported, the edge simply
+     stays visible.
+     ========================================================= */
+
+  .header-chrome::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    height: 0.75rem;
+    pointer-events: none;
+    background: linear-gradient(to bottom, var(--color-border), transparent);
+    transition: opacity 200ms ease;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .header-chrome::after {
+      animation: header-edge linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 3rem;
+    }
+  }
+
+  @keyframes header-edge {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* The open mobile panel draws its own top border. */
+  .header-chrome:has(.mobile-menu-panel.is-open)::after {
+    visibility: hidden;
+  }
+
+  /* Reduce Transparency: a solid surface, no blur. */
+  @media (prefers-reduced-transparency: reduce) {
+    .header-chrome {
+      background-color: var(--color-surface);
+      backdrop-filter: none;
+    }
+  }
+
+  /* Increase Contrast: solid surface with a defined edge. */
+  @media (prefers-contrast: more) {
+    .header-chrome {
+      background-color: var(--color-surface);
+      backdrop-filter: none;
+      border-bottom: 1px solid var(--color-text-muted);
+    }
+
+    .header-chrome::after {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .header-chrome {
+      border-bottom: 1px solid CanvasText;
+    }
+
+    .header-chrome::after {
+      display: none;
+    }
+  }
+
+  /* =========================================================
+     LANGUAGE MENU
+     ---------------------------------------------------------
+     Grows out of its toggle (top right) and returns into it.
+     CSS transitions retarget mid-flight, so a quick second
+     click reverses the motion from where it is.
+     ========================================================= */
+
+  .lang-list {
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+    transform-origin: top right;
+
+    transition:
+      opacity 160ms ease,
+      transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear 240ms,
+      background-color 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .lang-list.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+
+    transition:
+      opacity 160ms ease,
+      transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear 0s,
+      background-color 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .lang-chevron {
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  #lang-toggle[aria-expanded="true"] .lang-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* =========================================================
      REDUCED MOTION
      ========================================================= */
 
   @media (prefers-reduced-motion: reduce) {
+    .lang-list,
+    .lang-list.is-open {
+      transform: none;
+    }
+
+    .lang-chevron {
+      transition: none;
+    }
+
     .brand-visuals {
       transition: none;
       transform: none;
