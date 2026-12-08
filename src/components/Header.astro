@@ -18,8 +18,9 @@
  * - Occupies the remaining viewport height below the header.
  * - Uses larger editorial navigation links on mobile.
  * - Locks background scrolling while open.
- * - Makes the rest of the page inert while open and moves focus to the
- *   first link; Escape closes it and returns focus to the toggle.
+ * - Makes the rest of the page inert while open; opened from the keyboard,
+ *   moves focus to the first link. Escape closes it and returns focus to
+ *   the toggle.
  *
  * Theme-aware interface elements use semantic design tokens
  * and transition smoothly between light and dark modes.
@@ -134,7 +135,7 @@ function navHref(item: NavItem): string {
       items-center
       justify-between
       gap-6
-      px-4
+      px-page
       py-3
       sm:px-6
       lg:px-8"
@@ -437,6 +438,12 @@ function navHref(item: NavItem): string {
   <!-- Full remaining viewport height below the sticky header. -->
   <!-- The panel remains mounted so both open and close states -->
   <!-- can animate smoothly.                                  -->
+  <!--                                                         -->
+  <!-- The links sit in one centered column (18rem), text     -->
+  <!-- aligned left: they start the same distance from either  -->
+  <!-- edge, within reach of either thumb, and every row is a  -->
+  <!-- full-width tap target. Everything else follows the page -->
+  <!-- gutters with 44pt minimum hit areas.                    -->
   <!-- ======================================================= -->
 
   <div
@@ -459,8 +466,9 @@ function navHref(item: NavItem): string {
         h-full
         max-w-7xl
         flex-col
-        px-6
-        py-8"
+        px-page
+        py-8
+        sm:px-6"
     >
       <!-- ================================================= -->
       <!-- MOBILE PRIMARY NAVIGATION                         -->
@@ -469,7 +477,10 @@ function navHref(item: NavItem): string {
       <nav aria-label={t.nav.mobileLabel}>
         <ul
           class="mobile-nav-list
+            mx-auto
             flex
+            w-full
+            max-w-[18rem]
             flex-col
             gap-3"
         >
@@ -515,9 +526,9 @@ function navHref(item: NavItem): string {
         >
           <!-- Language choices -->
           <div
-            class="flex
-              items-center
-              gap-4"
+            class="-ml-3
+              flex
+              items-center"
             role="group"
             aria-label={t.nav.language}
           >
@@ -525,7 +536,7 @@ function navHref(item: NavItem): string {
               locales.map((l) => (
                 <a
                   href={languageHref(l)}
-                  class={`inline-flex min-h-11 items-center px-1 text-sm tracking-[0.12em] transition-colors duration-200 hover:text-accent focus-visible:text-accent motion-reduce:transition-none ${
+                  class={`inline-flex min-h-11 min-w-11 items-center justify-center text-sm tracking-[0.12em] transition-colors duration-200 hover:text-accent focus-visible:text-accent motion-reduce:transition-none ${
                     l === locale ? "font-medium text-accent" : "text-text-muted"
                   }`}
                 >
@@ -651,7 +662,10 @@ function navHref(item: NavItem): string {
    * screen readers stay inside the menu, and the closed panel is inert too,
    * so its links are never reachable while it fades out.
    */
-  function setMobileMenu(open: boolean, options: { restoreFocus?: boolean } = {}) {
+  function setMobileMenu(
+    open: boolean,
+    options: { restoreFocus?: boolean; focusFirst?: boolean } = {},
+  ) {
     const button = document.getElementById("mobile-menu-toggle");
     const panel = document.getElementById("mobile-menu-panel");
 
@@ -680,7 +694,10 @@ function navHref(item: NavItem): string {
         element.inert = open;
       });
 
-    if (open && !wasOpen) {
+    // Only a keyboard open moves focus into the menu. After a tap, focus
+    // stays on the toggle (the next Tab still lands on the first link), so
+    // touch browsers don’t draw the first link as if it were selected.
+    if (open && !wasOpen && options.focusFirst) {
       panel.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
     } else if (!open && wasOpen && options.restoreFocus) {
       button.focus({ preventScroll: true });
@@ -763,8 +780,9 @@ function navHref(item: NavItem): string {
     }
 
     if (mobileMenuButton) {
-      mobileMenuButton.onclick = () => {
-        setMobileMenu(!isMobileMenuOpen());
+      // detail is 0 when the click comes from the keyboard (Enter/Space).
+      mobileMenuButton.onclick = (event) => {
+        setMobileMenu(!isMobileMenuOpen(), { focusFirst: event.detail === 0 });
       };
     }
 
