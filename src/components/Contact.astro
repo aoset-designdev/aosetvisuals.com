@@ -689,6 +689,19 @@ const API_ENDPOINT = "/api/connect";
       return filled;
     }
 
+    /** Hide a field’s message and error state without checking it. */
+    function clearRequired(field: HTMLInputElement | HTMLTextAreaElement): void {
+      const message = document.getElementById(`${field.id}-error`);
+
+      if (message) {
+        message.textContent = "";
+        message.classList.add("hidden");
+      }
+
+      field.classList.remove("contact-control-error");
+      field.removeAttribute("aria-invalid");
+    }
+
     requiredFields.forEach((field) => {
       field.addEventListener("input", () => {
         field.dataset.touched = "true";
@@ -742,6 +755,9 @@ const API_ENDPOINT = "/api/connect";
       }
 
       if (invalid.length > 0) {
+        // A message from an earlier send no longer applies.
+        status.textContent = "";
+
         invalid.sort((a, b) =>
           a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
         );
@@ -804,9 +820,10 @@ const API_ENDPOINT = "/api/connect";
 
           sendAttempted = false;
 
+          // The form is empty again: clear the messages without validating.
           requiredFields.forEach((field) => {
             delete field.dataset.touched;
-            checkRequired(field);
+            clearRequired(field);
           });
 
           emailError?.classList.add("hidden");
