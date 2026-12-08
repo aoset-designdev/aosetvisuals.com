@@ -410,6 +410,7 @@ function navHref(item: NavItem): string {
       aria-controls="mobile-menu-panel"
       class="mobile-menu-toggle
         relative
+        -mr-3
         flex
         size-11
         items-center
@@ -439,11 +440,12 @@ function navHref(item: NavItem): string {
   <!-- The panel remains mounted so both open and close states -->
   <!-- can animate smoothly.                                  -->
   <!--                                                         -->
-  <!-- The links sit in one centered column (18rem), text     -->
-  <!-- aligned left: they start the same distance from either  -->
-  <!-- edge, within reach of either thumb, and every row is a  -->
-  <!-- full-width tap target. Everything else follows the page -->
-  <!-- gutters with 44pt minimum hit areas.                    -->
+  <!-- The links form one block, text aligned left, centered   -->
+  <!-- in the free space both ways: the same distance from     -->
+  <!-- either edge and mid-height, within reach of either      -->
+  <!-- thumb. Everything else sits on the 20px page gutter:    -->
+  <!-- icons and text are aligned optically to it, and their   -->
+  <!-- 44pt hit areas extend past it.                          -->
   <!-- ======================================================= -->
 
   <div
@@ -474,13 +476,18 @@ function navHref(item: NavItem): string {
       <!-- MOBILE PRIMARY NAVIGATION                         -->
       <!-- ================================================= -->
 
-      <nav aria-label={t.nav.mobileLabel}>
+      <nav
+        aria-label={t.nav.mobileLabel}
+        class="flex
+          flex-1
+          items-center
+          justify-center
+          pb-12"
+      >
         <ul
           class="mobile-nav-list
-            mx-auto
             flex
-            w-full
-            max-w-[18rem]
+            w-fit
             flex-col
             gap-3"
         >
@@ -551,7 +558,8 @@ function navHref(item: NavItem): string {
             id="theme-toggle-mobile"
             type="button"
             aria-label={t.nav.themeToggle}
-            class="flex
+            class="-mr-[14px]
+              flex
               size-11
               items-center
               justify-center
