@@ -587,6 +587,54 @@ function navHref(item: NavItem): string {
    * so Astro page-load reinitialization does not stack duplicate
    * handlers.
    */
+  /* ==========================================================
+     THEME
+     ========================================================== */
+
+  /** Show the sun or moon icon that matches the current theme. */
+  function syncThemeIcons() {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+
+    for (const suffix of ["", "-mobile"]) {
+      document.getElementById(`icon-sun${suffix}`)?.classList.toggle("hidden", isDark);
+      document.getElementById(`icon-moon${suffix}`)?.classList.toggle("hidden", !isDark);
+    }
+  }
+
+  let themeSwitchTimer: number | undefined;
+
+  /**
+   * Switch to a theme with one uniform crossfade: [data-theme-switching]
+   * (global.css) gives every element the same short color transition while
+   * the switch runs, then is removed so components keep their own
+   * transitions. Also updates the browser chrome color and the icons.
+   */
+  function applyTheme(theme: "light" | "dark") {
+    const root = document.documentElement;
+
+    if (root.getAttribute("data-theme") === theme) {
+      return;
+    }
+
+    root.setAttribute("data-theme-switching", "");
+    root.setAttribute("data-theme", theme);
+
+    window.clearTimeout(themeSwitchTimer);
+    themeSwitchTimer = window.setTimeout(() => {
+      root.removeAttribute("data-theme-switching");
+    }, 260);
+
+    // Keep the browser chrome color (theme-color, set in Layout) in step.
+    document
+      .querySelectorAll<HTMLMetaElement>("meta[data-theme-dark]")
+      .forEach((meta) => {
+        meta.content =
+          (theme === "dark" ? meta.dataset.themeDark : meta.dataset.themeLight) ?? meta.content;
+      });
+
+    syncThemeIcons();
+  }
+
   /**
    * Open or close the mobile menu. Queries the current DOM so every caller
    * (toggle, links, Escape, resize) shares one code path.
@@ -668,26 +716,6 @@ function navHref(item: NavItem): string {
     ) as HTMLDivElement | null;
 
     /* ========================================================
-       THEME ICON SYNCHRONIZATION
-       ======================================================== */
-
-    function syncIcons() {
-      const isDark = html.getAttribute("data-theme") === "dark";
-
-      document.getElementById("icon-sun")?.classList.toggle("hidden", isDark);
-
-      document.getElementById("icon-moon")?.classList.toggle("hidden", !isDark);
-
-      document
-        .getElementById("icon-sun-mobile")
-        ?.classList.toggle("hidden", isDark);
-
-      document
-        .getElementById("icon-moon-mobile")
-        ?.classList.toggle("hidden", !isDark);
-    }
-
-    /* ========================================================
        THEME TOGGLE
        ======================================================== */
 
@@ -695,23 +723,13 @@ function navHref(item: NavItem): string {
       const next =
         html.getAttribute("data-theme") === "dark" ? "light" : "dark";
 
-      html.setAttribute("data-theme", next);
-
-      // Keep the browser chrome color (theme-color, set in Layout) in step.
-      document
-        .querySelectorAll<HTMLMetaElement>("meta[data-theme-dark]")
-        .forEach((meta) => {
-          meta.content =
-            (next === "dark" ? meta.dataset.themeDark : meta.dataset.themeLight) ?? meta.content;
-        });
+      applyTheme(next);
 
       try {
         localStorage.setItem("aoset-theme", next);
       } catch (_) {
         // Ignore environments where localStorage is unavailable.
       }
-
-      syncIcons();
     }
 
     const desktopToggle = document.getElementById("theme-toggle");
@@ -726,7 +744,7 @@ function navHref(item: NavItem): string {
       mobileToggle.onclick = toggleTheme;
     }
 
-    syncIcons();
+    syncThemeIcons();
 
     /* ========================================================
        MOBILE MENU
@@ -799,6 +817,31 @@ function navHref(item: NavItem): string {
      ========================================================== */
 
   const html = document.documentElement;
+
+  /* ----------------------------------------------------------
+     Follow a system light/dark change while the page is open,
+     unless the visitor has chosen a theme with the toggle.
+     ---------------------------------------------------------- */
+
+  if (!html.dataset.aosetHeaderSchemeBound) {
+    window
+      .matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", (event) => {
+        let stored: string | null = null;
+
+        try {
+          stored = localStorage.getItem("aoset-theme");
+        } catch (_) {
+          // Without storage there is no saved choice; follow the system.
+        }
+
+        if (stored !== "light" && stored !== "dark") {
+          applyTheme(event.matches ? "dark" : "light");
+        }
+      });
+
+    html.dataset.aosetHeaderSchemeBound = "true";
+  }
 
   /* ----------------------------------------------------------
      Escape closes the language menu or the mobile menu, and returns

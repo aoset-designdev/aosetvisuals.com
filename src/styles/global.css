@@ -266,6 +266,24 @@ body {
     color            var(--config-theme-duration) var(--config-transition-ease);
 }
 
+/* Theme switch — one uniform crossfade.
+ * The theme toggle (and a system theme change) sets [data-theme-switching]
+ * on <html> for the length of the switch, so every color on the page eases
+ * at the same speed instead of some elements snapping and others fading.
+ * Colors only, so it also applies under reduced motion (no movement; it
+ * avoids an abrupt brightness jump). Removed right after, so components keep
+ * their own transitions the rest of the time. */
+[data-theme-switching],
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition-property: color, background-color, border-color, outline-color,
+    text-decoration-color, fill, stroke, box-shadow !important;
+  transition-duration: var(--config-theme-duration) !important;
+  transition-timing-function: var(--config-transition-ease) !important;
+  transition-delay: 0s !important;
+}
+
 /* Focus ring — accessible, uses project accent color */
 :focus-visible {
   outline: 2px solid var(--color-accent);
