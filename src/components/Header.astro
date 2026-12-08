@@ -18,6 +18,8 @@
  * - Occupies the remaining viewport height below the header.
  * - Uses larger editorial navigation links on mobile.
  * - Locks background scrolling while open.
+ * - Makes the rest of the page inert while open and moves focus to the
+ *   first link; Escape closes it and returns focus to the toggle.
  *
  * Theme-aware interface elements use semantic design tokens
  * and transition smoothly between light and dark modes.
@@ -154,7 +156,7 @@ function navHref(item: NavItem): string {
         transition-colors
         duration-200
         motion-reduce:transition-none"
-      aria-label="AOSET Visuals — Home"
+      aria-label={t.nav.home}
     >
       <!--
         Desktop brand lockup.
@@ -289,7 +291,7 @@ function navHref(item: NavItem): string {
             hover:text-accent
             motion-reduce:transition-none
             [&::-webkit-details-marker]:hidden"
-          aria-label="Select language"
+          aria-label={t.nav.languageSelect}
         >
           {locale.toUpperCase()}
 
@@ -341,7 +343,7 @@ function navHref(item: NavItem): string {
       <button
         id="theme-toggle"
         type="button"
-        aria-label="Toggle dark mode"
+        aria-label={t.nav.themeToggle}
         class="flex
           size-11
           items-center
@@ -390,7 +392,9 @@ function navHref(item: NavItem): string {
     <button
       id="mobile-menu-toggle"
       type="button"
-      aria-label="Open navigation menu"
+      aria-label={t.nav.menuOpen}
+      data-label-open={t.nav.menuOpen}
+      data-label-close={t.nav.menuClose}
       aria-expanded="false"
       aria-controls="mobile-menu-panel"
       class="mobile-menu-toggle
@@ -435,6 +439,7 @@ function navHref(item: NavItem): string {
       bg-surface
       md:hidden"
     aria-hidden="true"
+    inert
   >
     <div
       class="mx-auto
@@ -501,7 +506,8 @@ function navHref(item: NavItem): string {
             class="flex
               items-center
               gap-4"
-            aria-label="Language selector"
+            role="group"
+            aria-label={t.nav.language}
           >
             {
               locales.map((l) => (
@@ -521,7 +527,7 @@ function navHref(item: NavItem): string {
           <button
             id="theme-toggle-mobile"
             type="button"
-            aria-label="Toggle dark mode"
+            aria-label={t.nav.themeToggle}
             class="flex
               size-11
               items-center
@@ -575,6 +581,50 @@ function navHref(item: NavItem): string {
    * so Astro page-load reinitialization does not stack duplicate
    * handlers.
    */
+  /**
+   * Open or close the mobile menu. Queries the current DOM so every caller
+   * (toggle, links, Escape, resize) shares one code path.
+   *
+   * While open, everything outside the header is inert: keyboard focus and
+   * screen readers stay inside the menu, and the closed panel is inert too,
+   * so its links are never reachable while it fades out.
+   */
+  function setMobileMenu(open: boolean, options: { restoreFocus?: boolean } = {}) {
+    const button = document.getElementById("mobile-menu-toggle");
+    const panel = document.getElementById("mobile-menu-panel");
+
+    if (!button || !panel) {
+      return;
+    }
+
+    const wasOpen = button.getAttribute("aria-expanded") === "true";
+
+    button.setAttribute("aria-expanded", String(open));
+    button.setAttribute(
+      "aria-label",
+      (open ? button.dataset.labelClose : button.dataset.labelOpen) ?? "",
+    );
+    button.classList.toggle("is-open", open);
+
+    panel.setAttribute("aria-hidden", String(!open));
+    panel.classList.toggle("is-open", open);
+    panel.inert = !open;
+
+    document.body.classList.toggle("mobile-menu-lock", open);
+
+    document
+      .querySelectorAll<HTMLElement>("body > *:not(#site-header)")
+      .forEach((element) => {
+        element.inert = open;
+      });
+
+    if (open && !wasOpen) {
+      panel.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+    } else if (!open && wasOpen && options.restoreFocus) {
+      button.focus({ preventScroll: true });
+    }
+  }
+
   function initHeader() {
     /* ========================================================
        ELEMENT REFERENCES
@@ -620,6 +670,14 @@ function navHref(item: NavItem): string {
 
       html.setAttribute("data-theme", next);
 
+      // Keep the browser chrome color (theme-color, set in Layout) in step.
+      document
+        .querySelectorAll<HTMLMetaElement>("meta[data-theme-dark]")
+        .forEach((meta) => {
+          meta.content =
+            (next === "dark" ? meta.dataset.themeDark : meta.dataset.themeLight) ?? meta.content;
+        });
+
       try {
         localStorage.setItem("aoset-theme", next);
       } catch (_) {
@@ -649,27 +707,6 @@ function navHref(item: NavItem): string {
 
     function isMobileMenuOpen(): boolean {
       return mobileMenuButton?.getAttribute("aria-expanded") === "true";
-    }
-
-    function setMobileMenu(open: boolean) {
-      if (!mobileMenuButton || !mobileMenuPanel) {
-        return;
-      }
-
-      mobileMenuButton.setAttribute("aria-expanded", String(open));
-
-      mobileMenuButton.setAttribute(
-        "aria-label",
-        open ? "Close navigation menu" : "Open navigation menu",
-      );
-
-      mobileMenuPanel.setAttribute("aria-hidden", String(!open));
-
-      mobileMenuPanel.classList.toggle("is-open", open);
-
-      mobileMenuButton.classList.toggle("is-open", open);
-
-      document.body.classList.toggle("mobile-menu-lock", open);
     }
 
     if (mobileMenuButton) {
@@ -733,33 +770,13 @@ function navHref(item: NavItem): string {
         return;
       }
 
-      const button = document.getElementById(
-        "mobile-menu-toggle",
-      ) as HTMLButtonElement | null;
+      const button = document.getElementById("mobile-menu-toggle");
 
-      const panel = document.getElementById("mobile-menu-panel");
-
-      if (
-        !button ||
-        !panel ||
-        button.getAttribute("aria-expanded") !== "true"
-      ) {
+      if (button?.getAttribute("aria-expanded") !== "true") {
         return;
       }
 
-      button.setAttribute("aria-expanded", "false");
-
-      button.setAttribute("aria-label", "Open navigation menu");
-
-      panel.setAttribute("aria-hidden", "true");
-
-      panel.classList.remove("is-open");
-
-      button.classList.remove("is-open");
-
-      document.body.classList.remove("mobile-menu-lock");
-
-      button.focus();
+      setMobileMenu(false, { restoreFocus: true });
     });
 
     html.dataset.aosetHeaderEscapeBound = "true";
@@ -802,19 +819,7 @@ function navHref(item: NavItem): string {
           return;
         }
 
-        const button = document.getElementById("mobile-menu-toggle");
-
-        const panel = document.getElementById("mobile-menu-panel");
-
-        button?.setAttribute("aria-expanded", "false");
-
-        button?.classList.remove("is-open");
-
-        panel?.setAttribute("aria-hidden", "true");
-
-        panel?.classList.remove("is-open");
-
-        document.body.classList.remove("mobile-menu-lock");
+        setMobileMenu(false);
       },
       {
         passive: true,

@@ -40,6 +40,14 @@ export const en = {
     briefing: "Inquire",
     label: "Main navigation",
     mobileLabel: "Mobile navigation",
+    // Accessible names for icon-only controls (read by screen readers)
+    home: "AOSET Visuals — Home",
+    menuOpen: "Open navigation menu",
+    menuClose: "Close navigation menu",
+    themeToggle: "Toggle dark mode",
+    languageSelect: "Select language",
+    language: "Language",
+    backToTop: "Back to top",
   },
 
   /**
@@ -261,6 +269,7 @@ export const en = {
       lastName: "Last name",
       email: "Email",
       phone: "Phone (optional)",
+      callLabel: "Call AOSET Visuals at +1 305 482 1642",
       organization: "Company, vessel or organization",
       organizationPlaceholder: "e.g. Atelier, shipyard or studio",
       organizationRequired: "Enter a company, vessel or organization.",

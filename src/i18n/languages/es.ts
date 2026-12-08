@@ -31,6 +31,13 @@ export const es: TranslationSchema = {
     briefing: "Consultar",
     label: "Navegación principal",
     mobileLabel: "Navegación móvil",
+    home: "AOSET Visuals — Inicio",
+    menuOpen: "Abrir menú de navegación",
+    menuClose: "Cerrar menú de navegación",
+    themeToggle: "Alternar modo oscuro",
+    languageSelect: "Seleccionar idioma",
+    language: "Idioma",
+    backToTop: "Volver arriba",
   },
 
   hero: {
@@ -234,6 +241,7 @@ export const es: TranslationSchema = {
       lastName: "Apellido",
       email: "Email",
       phone: "Teléfono (opcional)",
+      callLabel: "Llamar a AOSET Visuals al +1 305 482 1642",
       organization: "Empresa, embarcación u organización",
       organizationPlaceholder: "Ej. Taller, astillero o estudio",
       organizationRequired: "Indique una empresa, embarcación u organización.",
