@@ -1152,6 +1152,11 @@ function navHref(item: NavItem): string {
      stays visible.
      ========================================================= */
 
+  /* Holds still across page transitions (see global.css). */
+  .header-chrome {
+    view-transition-name: site-header;
+  }
+
   .header-chrome::after {
     content: "";
     position: absolute;
