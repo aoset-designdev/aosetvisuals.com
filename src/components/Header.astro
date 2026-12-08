@@ -242,6 +242,8 @@ function navHref(item: NavItem): string {
                 <a
                   href={navHref(item)}
                   aria-current={active ? "page" : undefined}
+                  data-section={item.hash}
+                  data-idle-class="text-text-muted"
                   class={`inline-flex min-h-11 items-center rounded-xs transition-colors duration-200 hover:text-accent active:text-accent motion-reduce:transition-none ${
                     active ? "text-accent" : "text-text-muted"
                   }`}
@@ -500,6 +502,8 @@ function navHref(item: NavItem): string {
                   <a
                     href={navHref(item)}
                     aria-current={active ? "page" : undefined}
+                    data-section={item.hash}
+                    data-idle-class="text-text"
                     class={`mobile-nav-link block py-2 text-[1.55rem] font-light leading-tight tracking-[-0.02em] transition-colors duration-200 hover:text-accent focus-visible:text-accent motion-reduce:transition-none ${
                       active ? "text-accent" : "text-text"
                     }`}
@@ -733,6 +737,60 @@ function navHref(item: NavItem): string {
     }
   }
 
+  /* ==========================================================
+     IN-PAGE SECTION LINKS
+     ----------------------------------------------------------
+     About points to a section of the home page, not a page, so
+     it can't be marked at build time. On the home page it is
+     marked (aria-current="location", accent color) while the
+     section crosses the middle of the viewport, which is also
+     what sits behind the mobile menu when it opens. Elsewhere
+     the section doesn't exist and nothing is observed.
+     ========================================================== */
+
+  let sectionObserver: IntersectionObserver | undefined;
+
+  function initSectionLinks() {
+    sectionObserver?.disconnect();
+
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("a[data-section]"),
+    );
+
+    const setCurrent = (id: string, current: boolean) => {
+      links
+        .filter((link) => link.dataset.section === id)
+        .forEach((link) => {
+          if (current) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+
+          link.classList.toggle("text-accent", current);
+
+          if (link.dataset.idleClass) {
+            link.classList.toggle(link.dataset.idleClass, !current);
+          }
+        });
+    };
+
+    sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => setCurrent(entry.target.id, entry.isIntersecting));
+      },
+      { rootMargin: "-50% 0px -50% 0px" },
+    );
+
+    new Set(links.map((link) => link.dataset.section)).forEach((id) => {
+      const section = id ? document.getElementById(id) : null;
+
+      if (section) {
+        sectionObserver?.observe(section);
+      }
+    });
+  }
+
   function initHeader() {
     /* ========================================================
        ELEMENT REFERENCES
@@ -841,6 +899,8 @@ function navHref(item: NavItem): string {
     }
 
     setLanguageMenu(false);
+
+    initSectionLinks();
   }
 
   /* ==========================================================
