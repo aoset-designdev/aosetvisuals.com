@@ -638,13 +638,72 @@ const API_ENDPOINT = "/api/connect";
 
     /* ========================================================
        REQUIRED FIELDS
+       --------------------------------------------------------
+       Each required field shows its message inline, under the
+       field, in the page's language. A field is checked when the
+       visitor leaves it after typing in it (so tabbing through an
+       untouched form doesn't flag everything), and every field
+       is checked live once a send has been attempted. Typing
+       clears the message.
        ======================================================== */
 
-    form
-      .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-required-msg]")
-      .forEach((field) => {
-        field.addEventListener("input", () => field.setCustomValidity(""));
+    const requiredFields = Array.from(
+      form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-required-msg]"),
+    );
+
+    let sendAttempted = false;
+
+    /** The message element under a field, created on first use. */
+    function errorFor(field: HTMLInputElement | HTMLTextAreaElement): HTMLParagraphElement {
+      const id = `${field.id}-error`;
+      const existing = document.getElementById(id);
+
+      if (existing instanceof HTMLParagraphElement) {
+        return existing;
+      }
+
+      const message = document.createElement("p");
+      message.id = id;
+      message.className = "mt-2 hidden text-xs text-red-600 dark:text-red-400";
+      field.insertAdjacentElement("afterend", message);
+      field.setAttribute("aria-describedby", id);
+
+      return message;
+    }
+
+    /** Show or clear a field's required message. Returns true if it is filled. */
+    function checkRequired(field: HTMLInputElement | HTMLTextAreaElement): boolean {
+      const filled = field.value.trim() !== "";
+      const message = errorFor(field);
+
+      message.textContent = filled ? "" : field.dataset.requiredMsg ?? "";
+      message.classList.toggle("hidden", filled);
+      field.classList.toggle("contact-control-error", !filled);
+
+      if (filled) {
+        field.removeAttribute("aria-invalid");
+      } else {
+        field.setAttribute("aria-invalid", "true");
+      }
+
+      return filled;
+    }
+
+    requiredFields.forEach((field) => {
+      field.addEventListener("input", () => {
+        field.dataset.touched = "true";
+
+        if (field.value.trim()) {
+          checkRequired(field);
+        }
       });
+
+      field.addEventListener("blur", () => {
+        if (field.dataset.touched === "true" || sendAttempted) {
+          checkRequired(field);
+        }
+      });
+    });
 
     /* ========================================================
        SUBMISSION
@@ -657,7 +716,17 @@ const API_ENDPOINT = "/api/connect";
         return;
       }
 
-      /* Validate email before submitting. */
+      sendAttempted = true;
+
+      /*
+       * Check every field and show all messages at once, then move focus to
+       * the first field that needs attention, in form order. A value of only
+       * spaces counts as empty.
+       */
+      const invalid: HTMLElement[] = requiredFields.filter(
+        (field) => !checkRequired(field),
+      );
+
       if (emailInput && !isValidEmail(emailInput.value)) {
         if (emailError) {
           emailError.textContent = form.dataset.invalidEmailSubmitMsg ?? "";
@@ -669,25 +738,14 @@ const API_ENDPOINT = "/api/connect";
 
         emailInput.setAttribute("aria-invalid", "true");
 
-        emailInput.focus();
-
-        return;
+        invalid.push(emailInput);
       }
 
-      /*
-       * Required fields: a value of only spaces counts as empty, and the
-       * message comes from the page's language instead of the browser's.
-       */
-      form
-        .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("[data-required-msg]")
-        .forEach((field) => {
-          field.setCustomValidity(
-            field.value.trim() ? "" : field.dataset.requiredMsg ?? "",
-          );
-        });
-
-      if (!form.checkValidity()) {
-        form.reportValidity();
+      if (invalid.length > 0) {
+        invalid.sort((a, b) =>
+          a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+        );
+        invalid[0].focus();
         return;
       }
 
@@ -743,6 +801,13 @@ const API_ENDPOINT = "/api/connect";
             "min-h-[1.25rem] text-sm font-medium text-green-600 dark:text-green-400";
 
           form.reset();
+
+          sendAttempted = false;
+
+          requiredFields.forEach((field) => {
+            delete field.dataset.touched;
+            checkRequired(field);
+          });
 
           emailError?.classList.add("hidden");
 
