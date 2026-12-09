@@ -53,9 +53,23 @@
     sans-serif;
 
   /* Regular weight for this face. Elms Sans has thin strokes: at 400 its
-   * stem is about Inter Light, so text and the font-normal utility use 450
-   * (variable font, no extra file). Display headings keep 300. */
-  --config-font-weight-normal: 450;
+   * stem is about Inter Light, so text and the font-normal utility use a
+   * heavier regular (variable font, no extra file). Light mode gets 480:
+   * dark text on a light surface reads thinner than light text on dark,
+   * which keeps 450. Display headings keep 300. */
+  --config-font-weight-normal:      480;
+  --config-dark-font-weight-normal: 450;
+
+  /* Optical tracking that offsets the lighter dark-mode regular: 450 sets
+   * about 0.24% of an em narrower per glyph than 480, enough to rewrap a
+   * line when the theme changes. Adding it back keeps line breaks identical
+   * in both themes. */
+  --config-tracking-optical:      0em;
+  --config-dark-tracking-optical: 0.0024em;
+
+  /* Small text opens slightly (Apple tracks small sizes positive); body
+   * and larger sizes stay at 0, display headings set negative tracking. */
+  --config-tracking-small: 0.01em;
 
   /* Reading sizes, mapped to Apple’s text styles so each level stays a clear
    * step apart: body 17 (text-base), subheadline 15 (text-sm: labels, meta,
@@ -197,13 +211,20 @@
 @theme {
   /* Font */
   --font-sans: var(--config-font-family);
-  --font-weight-normal: var(--config-font-weight-normal);
+  --font-weight-normal: var(--theme-font-weight-normal);
   --text-base: var(--config-text-base);
   --text-base--line-height: 1.5;
+  --text-base--letter-spacing: var(--theme-tracking-optical);
   --text-sm: var(--config-text-sm);
   --text-sm--line-height: calc(1.375 / 0.9375);
+  --text-sm--letter-spacing: calc(var(--config-tracking-small) + var(--theme-tracking-optical));
+  /* Note size (14px) for asides such as the Studies note and field errors. */
+  --text-note: 0.875rem;
+  --text-note--line-height: calc(1.25 / 0.875);
+  --text-note--letter-spacing: calc(var(--config-tracking-small) + var(--theme-tracking-optical));
   --text-xs: var(--config-text-xs);
   --text-xs--line-height: calc(1.125 / 0.8125);
+  --text-xs--letter-spacing: calc(var(--config-tracking-small) + var(--theme-tracking-optical));
   /* Body leading: a touch tighter on narrow screens, where short lines
    * read as one block; widened back from sm in §7. */
   --leading-relaxed: 1.55;
@@ -251,6 +272,8 @@
   --theme-accent-hover:     var(--config-accent-hover);
   --theme-signature:        var(--config-signature);
   --theme-signature-text:   var(--config-signature-text);
+  --theme-font-weight-normal: var(--config-font-weight-normal);
+  --theme-tracking-optical: var(--config-tracking-optical);
 
   color-scheme: light;
 }
@@ -269,6 +292,8 @@
   --theme-accent-hover:     var(--config-dark-accent-hover);
   --theme-signature:        var(--config-dark-signature);
   --theme-signature-text:   var(--config-dark-signature-text);
+  --theme-font-weight-normal: var(--config-dark-font-weight-normal);
+  --theme-tracking-optical: var(--config-dark-tracking-optical);
 
   color-scheme: dark;
 }
@@ -290,7 +315,8 @@ html {
 
 body {
   min-height: 100dvh;
-  font-weight: var(--config-font-weight-normal);
+  font-weight: var(--theme-font-weight-normal);
+  letter-spacing: var(--theme-tracking-optical);
   background-color: var(--color-surface);
   color: var(--color-text);
   transition:
