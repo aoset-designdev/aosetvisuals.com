@@ -18,18 +18,20 @@ export const en = {
    * Page metadata.
    */
   meta: {
-    homeTitle: "AOSET Visuals | Visual direction, spatial capture and web",
+    homeTitle: "AOSET Visuals | Visual direction, spatial capture and web in Miami",
     homeDescription:
       "Visual direction, spatial capture and custom web for complex physical assets. Based in Miami.",
-    studiesTitle: "Work | AOSET Visuals",
+    studiesTitle: "Spatial capture and material work | AOSET Visuals",
     // When the first study is published, replace with:
     // "Spatial and material work by AOSET Visuals, including self-initiated studio studies."
     studiesDescription:
       "Spatial and material work by AOSET Visuals, beginning with self-initiated studio studies in production.",
-    sectorsTitle: "Sectors | AOSET Visuals",
+    sectorsTitle: "Sectors served in South Florida | AOSET Visuals",
     sectorsDescription:
       "How one capture and web system serves marine, architecture, commercial property, aviation and fine art clients in South Florida.",
     contactTitle: "Commission inquiry | AOSET Visuals",
+    contactDescription:
+      "Send a written inquiry to AOSET Visuals, a Miami atelier for visual direction, spatial capture and custom web. Each inquiry is reviewed carefully.",
   },
 
   /**

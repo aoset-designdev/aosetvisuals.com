@@ -15,6 +15,6 @@ const { locale } = Astro.params as { locale: Locale };
 const t = useTranslations(locale);
 ---
 
-<Layout title={t.meta.contactTitle} locale={locale} description={t.contact.intro}>
+<Layout title={t.meta.contactTitle} locale={locale} description={t.meta.contactDescription}>
   <Contact locale={locale} />
 </Layout>

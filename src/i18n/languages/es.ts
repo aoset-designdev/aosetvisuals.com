@@ -12,18 +12,20 @@ import type { TranslationSchema } from "./en";
 
 export const es: TranslationSchema = {
   meta: {
-    homeTitle: "AOSET Visuals | Dirección visual, captura espacial y web",
+    homeTitle: "AOSET Visuals | Dirección visual, captura espacial y web en Miami",
     homeDescription:
       "Dirección visual, captura espacial y web a medida para activos físicos complejos. Con sede en Miami.",
-    studiesTitle: "Proyectos | AOSET Visuals",
+    studiesTitle: "Captura espacial y materiales | AOSET Visuals",
     // Cuando se publique el primer estudio, sustituir por:
     // "Proyectos espaciales y de materiales de AOSET Visuals, incluidos estudios propios iniciados por el atelier."
     studiesDescription:
       "Proyectos espaciales y de materiales de AOSET Visuals, comenzando por estudios propios en producción.",
-    sectorsTitle: "Sectores | AOSET Visuals",
+    sectorsTitle: "Sectores en el sur de Florida | AOSET Visuals",
     sectorsDescription:
       "Cómo un mismo sistema de captura y web sirve a náutica, arquitectura, inmobiliario comercial, aviación y arte en el sur de Florida.",
     contactTitle: "Consulta de encargo | AOSET Visuals",
+    contactDescription:
+      "Envíe una consulta por escrito a AOSET Visuals, atelier en Miami de dirección visual, captura espacial y web a medida. Cada consulta se revisa al detalle.",
   },
 
   nav: {
