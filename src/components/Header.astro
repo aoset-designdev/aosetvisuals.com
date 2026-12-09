@@ -1248,9 +1248,16 @@ function navHref(item: NavItem): string {
     position: absolute;
     inset-inline: 0;
     top: 100%;
-    height: 0.75rem;
+    /* Barely there: about half the border tone, eased out over 10px, so it
+       separates the header from content without reading as a shadow. */
+    height: 0.625rem;
     pointer-events: none;
-    background: linear-gradient(to bottom, var(--color-border), transparent);
+    background: linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--color-border) 50%, transparent),
+      color-mix(in srgb, var(--color-border) 15%, transparent) 45%,
+      transparent
+    );
     transition: opacity 200ms ease;
   }
 

@@ -57,12 +57,11 @@
    * These are the values used throughout all components.
    * ───────────────────────────────────────────────────────────────────────── */
 
-  /* --config-surface:           var(--brand-light);
-  --config-surface-elevated:  #ffffff; */
-
-
-  --config-surface: color-mix( in srgb,    var(--brand-light) 88%,    var(--brand-neutral) );
-  --config-surface-elevated:  color-mix(  in srgb,  var(--brand-light) 96%,  var(--brand-neutral));
+  /* Near-white reading surface (Cloud) with white raised surfaces: text on
+   * it reads at 16:1 (primary) and 7:1 (secondary). The previous tinted
+   * surface (Cloud 88% + Slate) made text look weak. */
+  --config-surface:           var(--brand-light);
+  --config-surface-elevated:  #ffffff;
 
 
   --config-text:              var(--brand-dark);
