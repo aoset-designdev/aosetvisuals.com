@@ -172,7 +172,7 @@ import connectBg from "@/assets/connect/connect-bg.webp";
               type="button"
               class="mx-auto flex items-center justify-center px-4 py-2 text-xs font-medium tracking-wide text-brand-light/45 transition-colors hover:text-brand-light/75 active:text-brand-light"
             >
-              Save Contact
+              Save contact
             </button>
           </div>
         </div>
@@ -204,7 +204,7 @@ import connectBg from "@/assets/connect/connect-bg.webp";
           </svg>
         </button>
 
-        <h2 class="pr-10 text-xl font-medium text-brand-light">Send a Message</h2>
+        <h2 class="pr-10 text-xl font-medium text-brand-light">Send a message</h2>
 
         <form id="connect-form" class="mt-6 space-y-3">
           <input
@@ -287,7 +287,7 @@ import connectBg from "@/assets/connect/connect-bg.webp";
         </button>
 
         <!-- Minimal heading -->
-        <h2 class="pr-10 text-xl font-medium text-brand-light">Save Contact</h2>
+        <h2 class="pr-10 text-xl font-medium text-brand-light">Save contact</h2>
 
         <!-- Contact actions -->
         <div class="mt-6 space-y-3">
@@ -295,7 +295,7 @@ import connectBg from "@/assets/connect/connect-bg.webp";
             href="/api/connect"
             class="flex w-full items-center justify-center rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-brand-light transition-colors hover:bg-accent-hover active:bg-accent-hover"
           >
-            Save Contact Card
+            Save contact card
           </a>
 
           <button
@@ -303,7 +303,7 @@ import connectBg from "@/assets/connect/connect-bg.webp";
             type="button"
             class="flex w-full items-center justify-center rounded-xl border border-brand-light/15 bg-brand-light/5 px-4 py-3 text-sm font-medium text-brand-light/80 transition-colors hover:border-brand-light/25 hover:bg-brand-light/10 hover:text-brand-light active:bg-brand-light/15"
           >
-            Copy Contact Details
+            Copy contact details
           </button>
 
           <p
@@ -446,7 +446,7 @@ import connectBg from "@/assets/connect/connect-bg.webp";
       }
 
       if (copyContactButton) {
-        copyContactButton.textContent = "Copy Contact Details";
+        copyContactButton.textContent = "Copy contact details";
       }
 
       openDialog(saveContactDialog);
@@ -539,7 +539,7 @@ import connectBg from "@/assets/connect/connect-bg.webp";
           "min-h-5 text-center text-xs font-medium text-green-400";
 
         window.setTimeout(() => {
-          copyContactButton.textContent = "Copy Contact Details";
+          copyContactButton.textContent = "Copy contact details";
         }, 1800);
       } catch (error) {
         console.error("[Client Error] Unable to copy contact details:", error);
@@ -576,7 +576,7 @@ import connectBg from "@/assets/connect/connect-bg.webp";
           'button[type="submit"]',
         ) as HTMLButtonElement | null;
 
-        statusText.textContent = "Sending...";
+        statusText.textContent = "Sending…";
 
         statusText.className =
           "min-h-5 text-center text-xs font-medium text-brand-light/50";
@@ -634,7 +634,7 @@ import connectBg from "@/assets/connect/connect-bg.webp";
               data.error || `HTTP ${response.status}`,
             );
 
-            statusText.textContent = "Unable to send";
+            statusText.textContent = "Couldn't send. Try again.";
 
             statusText.className =
               "min-h-5 text-center text-xs font-medium text-red-400";
@@ -642,7 +642,7 @@ import connectBg from "@/assets/connect/connect-bg.webp";
         } catch (error) {
           console.error("[Client Error] Message submission failed:", error);
 
-          statusText.textContent = "Unable to send";
+          statusText.textContent = "Couldn't send. Try again.";
 
           statusText.className =
             "min-h-5 text-center text-xs font-medium text-red-400";

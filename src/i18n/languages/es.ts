@@ -60,7 +60,7 @@ export const es: TranslationSchema = {
     heading: "Proyectos",
     intro:
       "Cada proyecto aplica el sistema completo —desde la captura hasta la pieza web final— sobre un caso específico.",
-    note: "Las entradas marcadas como Estudio propio fueron iniciadas y producidas por AOSET Visuals para mostrar cómo funciona el sistema. No son encargos de clientes. Los trabajos por encargo son confidenciales y solo se muestran con el permiso del cliente.",
+    note: "Las entradas marcadas como Estudio propio fueron iniciadas y producidas por AOSET Visuals para mostrar cómo funciona el sistema. No son encargos de clientes. Los trabajos por encargo son confidenciales y solo se muestran con el permiso por escrito del cliente.",
     labels: {
       study: "Estudio propio",
       commission: "Encargo",
@@ -96,7 +96,6 @@ export const es: TranslationSchema = {
     heading: "Sectores",
     intro:
       "Un mismo método de captura, curaduría y entrega, aplicado a cinco tipos de activos físicos en el sur de Florida.",
-    more: "Leer sobre este sector",
     viewAll: "Todos los sectores",
     capturedLabel: "Qué se captura",
     deliveredLabel: "Qué se entrega",
@@ -141,7 +140,7 @@ export const es: TranslationSchema = {
       commercial: {
         title: "Propiedad comercial, industrial y espacios para eventos",
         summary:
-          "Alturas libres, flujo de muelles y distribución de espacios en un visor en su propia web.",
+          "Alturas libres, flujo de muelles y distribución de espacios en un visor dentro de su propia web.",
         context:
           "Corredores industriales de Doral, Medley y Airport West, instalaciones logísticas y de frío, y espacios boutique de hostelería y eventos que presentan a compradores e inquilinos de fuera del estado.",
         captured: [
@@ -235,14 +234,14 @@ export const es: TranslationSchema = {
   closing: {
     title: "Cada encargo comienza con una consulta por escrito.",
     description:
-      "Comparta el alcance y la ubicación del activo. Cada solicitud se revisa directamente antes de coordinar una llamada o visita.",
+      "Comparta el alcance y la ubicación del activo. Cada consulta se revisa directamente antes de coordinar una llamada, una videollamada o una visita.",
     cta: "Enviar consulta",
   },
 
   contact: {
     heading: "Consulta de encargo",
     intro:
-      "Describa brevemente el activo, su ubicación y los plazos previstos. Cada solicitud se revisa directamente antes de coordinar una llamada o visita en Miami.",
+      "Describa brevemente el activo, su ubicación y los plazos previstos. Cada consulta se revisa directamente antes de coordinar una llamada, una videollamada o una visita en Miami.",
     form: {
       firstName: "Nombre",
       lastName: "Apellido",
@@ -259,52 +258,17 @@ export const es: TranslationSchema = {
       sectorPlaceholder: "Seleccione un sector",
       sectorOther: "Otro",
       message: "Mensaje",
-      submit: "Enviar solicitud",
+      submit: "Enviar consulta",
       sending: "Enviando…",
-      successTitle: "Solicitud recibida",
+      successTitle: "Consulta recibida",
       successBody:
-        "Gracias. Su solicitud se revisará directamente y la respuesta llegará por correo electrónico a la dirección que indicó. A partir de ahí se coordina una llamada, una videollamada o una visita.",
-      successAgain: "Enviar otra solicitud",
-      error: "No se pudo enviar la solicitud. Inténtelo de nuevo.",
+        "Gracias. Su consulta se revisará directamente y la respuesta llegará por correo electrónico a la dirección que indicó. A partir de ahí se coordina una llamada, una videollamada o una visita.",
+      successAgain: "Enviar otra consulta",
+      error: "No se pudo enviar la consulta. Inténtelo de nuevo.",
       invalidEmail: "Introduzca un email válido.",
       invalidEmailSubmit: "Introduzca un email válido antes de enviar.",
       requiredField: "Complete este campo.",
       ariaLabel: "Enviar una consulta de encargo a AOSET Visuals",
-    },
-  },
-
-  connect: {
-    slogan: "Elevando la capa visible",
-    descriptor: {
-      line1: "Dirección visual, captura espacial",
-      line2: "y web a medida. Miami.",
-    },
-    actions: {
-      saveContact: "Guardar contacto",
-      whatsapp: "WhatsApp",
-      website: "Sitio web",
-      call: "Llamar",
-      message: "Mensaje",
-    },
-    form: {
-      heading: "Enviar un mensaje",
-      name: "Nombre",
-      email: "Email",
-      phone: "Teléfono (opcional)",
-      message: "Mensaje",
-      send: "Enviar",
-      sending: "Enviando...",
-      success: "Mensaje enviado correctamente.",
-      error: "No fue posible enviar el mensaje. Inténtelo de nuevo.",
-    },
-    accessibility: {
-      languageSelector: "Selector de idioma",
-      saveContact: "Guardar contacto de AOSET Visuals",
-      whatsapp: "Contactar a AOSET Visuals por WhatsApp",
-      website: "Visitar el sitio web de AOSET Visuals",
-      call: "Llamar a AOSET Visuals",
-      message: "Enviar un mensaje",
-      closeMessage: "Cerrar formulario de mensaje",
     },
   },
 

@@ -29,7 +29,7 @@ export const en = {
     sectorsTitle: "Sectors | AOSET Visuals",
     sectorsDescription:
       "How one capture and web system serves marine, architecture, commercial property, aviation and fine art clients in South Florida.",
-    contactTitle: "Commission Inquiry | AOSET Visuals",
+    contactTitle: "Commission inquiry | AOSET Visuals",
   },
 
   /**
@@ -76,7 +76,7 @@ export const en = {
     heading: "Work",
     intro:
       "Each project applies the full system—from capture to the finished web environment—to a focused subject.",
-    note: "Entries marked Studio study were initiated and produced by AOSET Visuals to show how the system works. They are not client commissions. Commissioned work is confidential and is shared only with the client's permission.",
+    note: "Entries marked Studio study were initiated and produced by AOSET Visuals to show how the system works. They are not client commissions. Commissioned work is confidential and is shared only with the client's written permission.",
     labels: {
       study: "Studio study",
       commission: "Commission",
@@ -115,7 +115,6 @@ export const en = {
     heading: "Sectors",
     intro:
       "One method for capture, curation and delivery, applied to five kinds of physical assets in South Florida.",
-    more: "Read about this sector",
     viewAll: "All sectors",
     capturedLabel: "What gets captured",
     deliveredLabel: "What gets delivered",
@@ -194,11 +193,11 @@ export const en = {
       restoration: {
         title: "Restoration, insurance and fine art",
         summary:
-          "Dated visual records of properties before storm season, and lasting walkthroughs of exhibitions.",
+          "Dated visual records of properties before hurricane season, and lasting walkthroughs of exhibitions.",
         context:
           "Waterfront estates and family offices that want a visual record before hurricane season, and Design District showrooms, Wynwood galleries and artists that want an exhibition to outlast its run.",
         captured: [
-          "Property interiors and exteriors, before storm season",
+          "Property interiors and exteriors, before hurricane season",
           "Installed exhibitions and individual works",
         ],
         delivered: [
@@ -258,9 +257,9 @@ export const en = {
    * Homepage closing section.
    */
   closing: {
-    title: "Every commission begins with a written brief.",
+    title: "Every commission begins with a written inquiry.",
     description:
-      "Share the scope and location of the asset. Each inquiry is reviewed directly before scheduling a call or site visit.",
+      "Share the scope and location of the asset. Each inquiry is reviewed directly before scheduling a call, video meeting or site visit.",
     cta: "Submit an inquiry",
   },
 
@@ -270,7 +269,7 @@ export const en = {
   contact: {
     heading: "Commission inquiry",
     intro:
-      "Provide a brief overview of the asset, location and timeline. Each inquiry is reviewed directly before scheduling a call or site visit in Miami.",
+      "Provide a brief overview of the asset, location and timeline. Each inquiry is reviewed directly before scheduling a call, video meeting or site visit in Miami.",
     form: {
       firstName: "First name",
       lastName: "Last name",
@@ -287,55 +286,17 @@ export const en = {
       sectorPlaceholder: "Select a sector",
       sectorOther: "Other",
       message: "Message",
-      submit: "Send request",
+      submit: "Send inquiry",
       sending: "Sending…",
-      successTitle: "Request received",
+      successTitle: "Inquiry received",
       successBody:
-        "Thank you. Your request will be reviewed directly, and the reply will arrive by email at the address you provided. A call, video meeting or site visit is scheduled from there.",
-      successAgain: "Send another request",
-      error: "The request couldn't be sent. Please try again.",
+        "Thank you. Your inquiry will be reviewed directly, and the reply will arrive by email at the address you provided. A call, video meeting or site visit is scheduled from there.",
+      successAgain: "Send another inquiry",
+      error: "The inquiry couldn't be sent. Please try again.",
       invalidEmail: "Enter a valid email address.",
       invalidEmailSubmit: "Enter a valid email address before sending.",
       requiredField: "Complete this field.",
       ariaLabel: "Submit a commission inquiry to AOSET Visuals",
-    },
-  },
-
-  /**
-   * AOSET Connect experience (/connect).
-   */
-  connect: {
-    slogan: "Elevating the Visible Layer",
-    descriptor: {
-      line1: "Visual direction, spatial capture",
-      line2: "and custom web. Miami.",
-    },
-    actions: {
-      saveContact: "Save contact",
-      whatsapp: "WhatsApp",
-      website: "Website",
-      call: "Call",
-      message: "Message",
-    },
-    form: {
-      heading: "Send a message",
-      name: "Name",
-      email: "Email",
-      phone: "Phone (optional)",
-      message: "Message",
-      send: "Send",
-      sending: "Sending...",
-      success: "Message sent successfully.",
-      error: "Unable to send message. Please try again.",
-    },
-    accessibility: {
-      languageSelector: "Language selector",
-      saveContact: "Save contact for AOSET Visuals",
-      whatsapp: "Contact AOSET Visuals on WhatsApp",
-      website: "Visit the AOSET Visuals website",
-      call: "Call AOSET Visuals",
-      message: "Send a message",
-      closeMessage: "Close message form",
     },
   },
 
