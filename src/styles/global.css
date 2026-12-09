@@ -56,16 +56,16 @@
    * stem is about Inter Light, so text and the font-normal utility use a
    * heavier regular (variable font, no extra file). Light mode gets 480:
    * dark text on a light surface reads thinner than light text on dark,
-   * which keeps 450. Display headings keep 300. */
+   * which uses 430. Display headings keep 300. */
   --config-font-weight-normal:      480;
-  --config-dark-font-weight-normal: 450;
+  --config-dark-font-weight-normal: 430;
 
-  /* Optical tracking that offsets the lighter dark-mode regular: 450 sets
-   * about 0.24% of an em narrower per glyph than 480, enough to rewrap a
+  /* Optical tracking that offsets the lighter dark-mode regular: 430 sets
+   * about 0.34% of an em narrower per glyph than 480, enough to rewrap a
    * line when the theme changes. Adding it back keeps line breaks identical
    * in both themes. */
   --config-tracking-optical:      0em;
-  --config-dark-tracking-optical: 0.0024em;
+  --config-dark-tracking-optical: 0.0034em;
 
   /* Small text opens slightly (Apple tracks small sizes positive); body
    * and larger sizes stay at 0, display headings set negative tracking. */
