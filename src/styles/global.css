@@ -104,6 +104,9 @@
   /* Brass deep enough for small text on the light surface (≈4.8:1);
    * --config-signature stays the brand brass for lines and large marks. */
   --config-signature-text:    color-mix(in srgb, var(--brand-secondary) 60%, var(--brand-dark));
+  /* Status colors for form feedback: ≥4.9:1 on the surface and on white. */
+  --config-success:           #1f7a4d;
+  --config-danger:            #b42318;
 
   /* ── Dark mode semantic tokens ─────────────────────────────────────────────
    * Override only the values that change in dark mode.
@@ -119,6 +122,9 @@
   --config-dark-accent-hover:     color-mix(in srgb, var(--brand-primary) 82%, white);
   --config-dark-signature:        var(--brand-secondary);
   --config-dark-signature-text:   var(--brand-secondary);
+  /* ≥7:1 on the dark surface and its raised fields. */
+  --config-dark-success:          #6fcf97;
+  --config-dark-danger:           #ff8f84;
 
   /* ── Miscellaneous ─────────────────────────────────────────────────────────
    * Global layout cap, focus ring radius, transition speed.
@@ -246,6 +252,8 @@
   --color-accent-hover:     var(--theme-accent-hover);
   --color-signature:        var(--theme-signature);
   --color-signature-text:   var(--theme-signature-text);
+  --color-success:          var(--theme-success);
+  --color-danger:           var(--theme-danger);
 
   /* Layout */
   /* Site-wide horizontal page gutter — exposed as the Tailwind px-page utility */
@@ -272,6 +280,8 @@
   --theme-accent-hover:     var(--config-accent-hover);
   --theme-signature:        var(--config-signature);
   --theme-signature-text:   var(--config-signature-text);
+  --theme-success:          var(--config-success);
+  --theme-danger:           var(--config-danger);
   --theme-font-weight-normal: var(--config-font-weight-normal);
   --theme-tracking-optical: var(--config-tracking-optical);
 
@@ -292,6 +302,8 @@
   --theme-accent-hover:     var(--config-dark-accent-hover);
   --theme-signature:        var(--config-dark-signature);
   --theme-signature-text:   var(--config-dark-signature-text);
+  --theme-success:          var(--config-dark-success);
+  --theme-danger:           var(--config-dark-danger);
   --theme-font-weight-normal: var(--config-dark-font-weight-normal);
   --theme-tracking-optical: var(--config-dark-tracking-optical);
 

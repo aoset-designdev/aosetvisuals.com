@@ -259,7 +259,10 @@ export const es: TranslationSchema = {
       message: "Mensaje",
       submit: "Enviar solicitud",
       sending: "Enviando…",
-      success: "Gracias. Su solicitud se ha enviado.",
+      successTitle: "Solicitud recibida",
+      successBody:
+        "Gracias. Su solicitud se revisará directamente y la respuesta llegará por correo electrónico a la dirección que indicó. A partir de ahí se coordina una llamada, una videollamada o una visita.",
+      successAgain: "Enviar otra solicitud",
       error: "No se pudo enviar la solicitud. Inténtelo de nuevo.",
       invalidEmail: "Introduzca un email válido.",
       invalidEmailSubmit: "Introduzca un email válido antes de enviar.",

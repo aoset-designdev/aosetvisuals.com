@@ -287,7 +287,10 @@ export const en = {
       message: "Message",
       submit: "Send request",
       sending: "Sending…",
-      success: "Thank you. Your request has been sent.",
+      successTitle: "Request received",
+      successBody:
+        "Thank you. Your request will be reviewed directly, and the reply will arrive by email at the address you provided. A call, video meeting or site visit is scheduled from there.",
+      successAgain: "Send another request",
       error: "The request couldn't be sent. Please try again.",
       invalidEmail: "Enter a valid email address.",
       invalidEmailSubmit: "Enter a valid email address before sending.",

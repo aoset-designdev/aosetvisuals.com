@@ -180,7 +180,6 @@ const API_ENDPOINT = "/api/connect";
         id="contact-form"
         novalidate
         data-api-endpoint={API_ENDPOINT}
-        data-success-msg={t.contact.form.success}
         data-error-msg={t.contact.form.error}
         data-sending-msg={t.contact.form.sending}
         data-invalid-email-msg={t.contact.form.invalidEmail}
@@ -305,8 +304,7 @@ const API_ENDPOINT = "/api/connect";
                 hidden
 
                 text-note
-                text-red-600
-                dark:text-red-400"
+                text-danger"
               role="alert"
             >
             </p>
@@ -497,12 +495,10 @@ const API_ENDPOINT = "/api/connect";
               font-medium
               text-brand-light
               transition
-              duration-300
+              duration-200
               hover:bg-accent-hover
-
-
-
-              active:scale-[0.99]
+              active:scale-[0.97]
+              active:duration-100
               disabled:cursor-not-allowed
               disabled:opacity-60
               motion-reduce:transition-none"
@@ -523,6 +519,46 @@ const API_ENDPOINT = "/api/connect";
         >
         </p>
       </form>
+
+      <!-- Confirmation: replaces the form once the request is sent. -->
+      <div
+        id="contact-confirmation"
+        class="contact-confirmation"
+        aria-labelledby="contact-confirmation-title"
+        role="region"
+        hidden
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="size-8 text-success"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10" />
+          <path d="m7.75 12.25 2.75 2.75 5.75-6" />
+        </svg>
+        <h2
+          id="contact-confirmation-title"
+          tabindex="-1"
+          class="mt-6 section-title text-text outline-none"
+        >
+          {t.contact.form.successTitle}
+        </h2>
+        <p class="mt-5 max-w-[48ch] section-lead text-text">
+          {t.contact.form.successBody}
+        </p>
+        <button
+          type="button"
+          id="contact-again"
+          class="mt-8 inline-flex min-h-11 cursor-pointer items-center text-sm text-text underline decoration-text/35 underline-offset-[6px] transition-colors duration-200 hover:text-accent hover:decoration-accent active:text-accent motion-reduce:transition-none"
+        >
+          {t.contact.form.successAgain}
+        </button>
+      </div>
     </div>
   </div>
 </section>
@@ -672,6 +708,35 @@ const API_ENDPOINT = "/api/connect";
 
     let sendAttempted = false;
 
+    const confirmation = document.getElementById("contact-confirmation");
+    const confirmationTitle = document.getElementById("contact-confirmation-title");
+    const againButton = document.getElementById("contact-again");
+
+    /**
+     * Swap the sent form for the confirmation and move focus to its
+     * heading, so the result is seen and announced wherever the user was.
+     */
+    function showConfirmation(): void {
+      if (!form || !confirmation) {
+        return;
+      }
+
+      form.hidden = true;
+      confirmation.hidden = false;
+      confirmationTitle?.focus();
+    }
+
+    /* Bring the empty form back for another request. */
+    againButton?.addEventListener("click", () => {
+      if (!form || !confirmation) {
+        return;
+      }
+
+      confirmation.hidden = true;
+      form.hidden = false;
+      form.querySelector<HTMLInputElement>("input")?.focus();
+    });
+
     /** The message element under a field, created on first use. */
     function errorFor(field: HTMLInputElement | HTMLTextAreaElement): HTMLParagraphElement {
       const id = `${field.id}-error`;
@@ -683,7 +748,7 @@ const API_ENDPOINT = "/api/connect";
 
       const message = document.createElement("p");
       message.id = id;
-      message.className = "mt-2 hidden text-note text-red-600 dark:text-red-400";
+      message.className = "mt-2 hidden text-note text-danger";
       field.insertAdjacentElement("afterend", message);
       field.setAttribute("aria-describedby", id);
 
@@ -830,10 +895,7 @@ const API_ENDPOINT = "/api/connect";
         const data = await response.json();
 
         if (response.ok && data.success) {
-          status.textContent = form.dataset.successMsg ?? "";
-
-          status.className =
-            "min-h-[1.25rem] text-sm font-medium text-green-600 dark:text-green-400";
+          status.textContent = "";
 
           form.reset();
 
@@ -850,6 +912,8 @@ const API_ENDPOINT = "/api/connect";
           emailInput?.classList.remove("contact-control-error");
 
           emailInput?.removeAttribute("aria-invalid");
+
+          showConfirmation();
         } else {
           throw new Error(data.error || `HTTP ${response.status}`);
         }
@@ -859,7 +923,7 @@ const API_ENDPOINT = "/api/connect";
         status.textContent = form.dataset.errorMsg ?? "";
 
         status.className =
-          "min-h-[1.25rem] text-sm font-medium text-red-600 dark:text-red-400";
+          "min-h-[1.25rem] text-sm font-medium text-danger";
       } finally {
         if (submitButton) {
           submitButton.disabled = false;
@@ -944,7 +1008,33 @@ const API_ENDPOINT = "/api/connect";
   }
 
   .contact-control-error {
-    border-color: rgb(220 38 38);
+    border-color: var(--color-danger);
+  }
+
+  /* The confirmation settles in place of the form; opacity only when
+     motion is reduced. */
+  .contact-confirmation:not([hidden]) {
+    animation: contact-confirm-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes contact-confirm-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-confirmation:not([hidden]) {
+      animation-name: contact-confirm-fade;
+      animation-duration: 200ms;
+    }
+
+    @keyframes contact-confirm-fade {
+      from {
+        opacity: 0;
+      }
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
