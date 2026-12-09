@@ -36,7 +36,7 @@ const s = t.studies;
         {s.heading}
       </Heading>
       <p class="mt-5 max-w-[38ch] text-base leading-relaxed text-text-muted">{s.intro}</p>
-      <p class="mt-6 max-w-[60ch] text-[0.8125rem] leading-relaxed text-text-muted">{s.note}</p>
+      <p class="mt-6 max-w-[60ch] text-[0.875rem] leading-relaxed text-text-muted">{s.note}</p>
     </header>
 
     <div class="lg:col-span-8">
@@ -83,7 +83,7 @@ const s = t.studies;
         showViewAll && (
           <a
             href={localizePath(locale, '/work')}
-            class="mt-8 inline-flex min-h-11 items-center text-sm text-text underline decoration-border underline-offset-[6px] transition-colors duration-200 hover:text-accent hover:decoration-accent active:text-accent motion-reduce:transition-none"
+            class="mt-8 inline-flex min-h-11 items-center text-sm text-text underline decoration-text/35 underline-offset-[6px] transition-colors duration-200 hover:text-accent hover:decoration-accent active:text-accent motion-reduce:transition-none"
           >
             {s.viewAll}
           </a>

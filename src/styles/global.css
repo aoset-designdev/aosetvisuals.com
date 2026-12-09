@@ -57,6 +57,15 @@
    * (variable font, no extra file). Display headings keep 300. */
   --config-font-weight-normal: 450;
 
+  /* Reading sizes, mapped to Apple’s text styles so each level stays a clear
+   * step apart: body 17 (text-base), subheadline 15 (text-sm: labels, meta,
+   * links, buttons), footnote 13 (text-xs). Elms Sans has a low x-height
+   * (0.48em vs 0.55em for Inter), so these sit about 1px above Tailwind’s
+   * defaults. Headings (text-lg and up) keep the default scale. */
+  --config-text-base: 1.0625rem; /* 17px */
+  --config-text-sm:   0.9375rem; /* 15px */
+  --config-text-xs:   0.8125rem; /* 13px */
+
   /* ── Light mode semantic tokens ────────────────────────────────────────────
    * Map brand primitives → semantic roles.
    * These are the values used throughout all components.
@@ -78,6 +87,9 @@
   --config-accent:            color-mix(in srgb, var(--brand-primary) 70%, var(--brand-dark));
   --config-accent-hover:      color-mix(in srgb, var(--brand-primary) 58%, var(--brand-dark));
   --config-signature:         var(--brand-secondary);
+  /* Brass deep enough for small text on the light surface (≈4.8:1);
+   * --config-signature stays the brand brass for lines and large marks. */
+  --config-signature-text:    color-mix(in srgb, var(--brand-secondary) 60%, var(--brand-dark));
 
   /* ── Dark mode semantic tokens ─────────────────────────────────────────────
    * Override only the values that change in dark mode.
@@ -92,6 +104,7 @@
   --config-dark-accent:           var(--brand-primary);
   --config-dark-accent-hover:     color-mix(in srgb, var(--brand-primary) 82%, white);
   --config-dark-signature:        var(--brand-secondary);
+  --config-dark-signature-text:   var(--brand-secondary);
 
   /* ── Miscellaneous ─────────────────────────────────────────────────────────
    * Global layout cap, focus ring radius, transition speed.
@@ -185,6 +198,15 @@
   /* Font */
   --font-sans: var(--config-font-family);
   --font-weight-normal: var(--config-font-weight-normal);
+  --text-base: var(--config-text-base);
+  --text-base--line-height: 1.5;
+  --text-sm: var(--config-text-sm);
+  --text-sm--line-height: calc(1.375 / 0.9375);
+  --text-xs: var(--config-text-xs);
+  --text-xs--line-height: calc(1.125 / 0.8125);
+  /* Body leading: a touch tighter on narrow screens, where short lines
+   * read as one block; widened back from sm in §7. */
+  --leading-relaxed: 1.55;
 
   /* Brand utilities  →  bg-brand-primary, text-brand-secondary, etc. */
   --color-brand-primary:   var(--brand-primary);
@@ -202,6 +224,7 @@
   --color-accent:           var(--theme-accent);
   --color-accent-hover:     var(--theme-accent-hover);
   --color-signature:        var(--theme-signature);
+  --color-signature-text:   var(--theme-signature-text);
 
   /* Layout */
   /* Site-wide horizontal page gutter — exposed as the Tailwind px-page utility */
@@ -227,6 +250,7 @@
   --theme-accent:           var(--config-accent);
   --theme-accent-hover:     var(--config-accent-hover);
   --theme-signature:        var(--config-signature);
+  --theme-signature-text:   var(--config-signature-text);
 
   color-scheme: light;
 }
@@ -244,6 +268,7 @@
   --theme-accent:           var(--config-dark-accent);
   --theme-accent-hover:     var(--config-dark-accent-hover);
   --theme-signature:        var(--config-dark-signature);
+  --theme-signature-text:   var(--config-dark-signature-text);
 
   color-scheme: dark;
 }
@@ -271,6 +296,28 @@ body {
   transition:
     background-color var(--config-theme-duration) var(--config-transition-ease),
     color            var(--config-theme-duration) var(--config-transition-ease);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --leading-relaxed: 1.625;
+  }
+}
+
+/* Even line lengths: no single-word last lines in paragraphs, balanced
+ * headings. Browsers without support ignore it. */
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
 }
 
 /* Grayscale smoothing only for light text on dark: it keeps light strokes
