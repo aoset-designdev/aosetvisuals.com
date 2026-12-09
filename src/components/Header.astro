@@ -353,7 +353,9 @@ function navHref(item: NavItem): string {
       <button
         id="theme-toggle"
         type="button"
-        aria-label={t.nav.themeToggle}
+        aria-label={t.nav.themeToDark}
+        data-label-dark={t.nav.themeToDark}
+        data-label-light={t.nav.themeToLight}
         class="flex
           size-11
           items-center
@@ -560,7 +562,9 @@ function navHref(item: NavItem): string {
           <button
             id="theme-toggle-mobile"
             type="button"
-            aria-label={t.nav.themeToggle}
+            aria-label={t.nav.themeToDark}
+        data-label-dark={t.nav.themeToDark}
+        data-label-light={t.nav.themeToLight}
             class="-mr-[14px]
               flex
               size-11
@@ -621,13 +625,20 @@ function navHref(item: NavItem): string {
      THEME
      ========================================================== */
 
-  /** Show the sun or moon icon that matches the current theme. */
+  /**
+   * Show the sun or moon icon that matches the current theme, and name the
+   * button by the action it performs ("Switch to light mode" in dark mode).
+   */
   function syncThemeIcons() {
     const isDark = document.documentElement.getAttribute("data-theme") === "dark";
 
     for (const suffix of ["", "-mobile"]) {
       document.getElementById(`icon-sun${suffix}`)?.classList.toggle("hidden", isDark);
       document.getElementById(`icon-moon${suffix}`)?.classList.toggle("hidden", !isDark);
+
+      const button = document.getElementById(`theme-toggle${suffix}`);
+      const label = isDark ? button?.dataset.labelLight : button?.dataset.labelDark;
+      if (button && label) button.setAttribute("aria-label", label);
     }
   }
 

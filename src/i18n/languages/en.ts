@@ -44,10 +44,12 @@ export const en = {
     home: "AOSET Visuals — Home",
     menuOpen: "Open navigation menu",
     menuClose: "Close navigation menu",
-    themeToggle: "Toggle dark mode",
+    themeToDark: "Switch to dark mode",
+    themeToLight: "Switch to light mode",
     languageSelect: "Select language",
     language: "Language",
     backToTop: "Back to top",
+    skipToContent: "Skip to content",
   },
 
   /**

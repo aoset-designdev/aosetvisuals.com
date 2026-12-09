@@ -113,12 +113,12 @@ const API_ENDPOINT = "/api/connect";
           class="mt-6
             max-w-lg
 
-            text-base
-            leading-[1.75]
+            text-lg
+            leading-relaxed
             text-text
             transition-colors
             duration-200
-            sm:text-lg
+            sm:text-xl
             motion-reduce:transition-none"
         >
           {t.contact.intro}
@@ -228,6 +228,7 @@ const API_ENDPOINT = "/api/connect";
             </label>
 
             <input
+              enterkeyhint="next"
               type="text"
               id="firstName"
               name="firstName"
@@ -257,6 +258,7 @@ const API_ENDPOINT = "/api/connect";
             </label>
 
             <input
+              enterkeyhint="next"
               type="text"
               id="lastName"
               name="lastName"
@@ -297,6 +299,7 @@ const API_ENDPOINT = "/api/connect";
             </label>
 
             <input
+              enterkeyhint="next"
               type="email"
               id="email"
               name="email"
@@ -337,6 +340,7 @@ const API_ENDPOINT = "/api/connect";
             </label>
 
             <input
+              enterkeyhint="next"
               type="tel"
               id="phone"
               name="phone"
@@ -377,6 +381,7 @@ const API_ENDPOINT = "/api/connect";
             </label>
 
             <input
+              enterkeyhint="next"
               type="text"
               id="organization"
               name="organization"
@@ -406,12 +411,13 @@ const API_ENDPOINT = "/api/connect";
             </label>
 
             <input
+              enterkeyhint="next"
               type="text"
               id="location"
               name="location"
               required
               data-required-msg={t.contact.form.locationRequired}
-              autocomplete="off"
+              autocomplete="address-level2"
               maxlength="160"
               placeholder={t.contact.form.locationPlaceholder}
               class="contact-control"
@@ -595,6 +601,30 @@ const API_ENDPOINT = "/api/connect";
     form.dataset.initialized = "true";
 
     const phoneInput = form.querySelector("#phone") as HTMLInputElement | null;
+
+    /*
+     * Enter in a single-line field moves to the next field, matching the
+     * keyboard's "Next" key (enterkeyhint), instead of submitting a
+     * half-filled form. The message field and the button keep Enter.
+     */
+    form.addEventListener("keydown", (event) => {
+      const target = event.target;
+
+      if (event.key !== "Enter" || event.isComposing || !(target instanceof HTMLInputElement)) {
+        return;
+      }
+
+      const fields = Array.from(
+        form.querySelectorAll<HTMLElement>("input, select, textarea"),
+      ).filter((field) => field.getClientRects().length > 0 && !field.hasAttribute("disabled"));
+
+      const next = fields[fields.indexOf(target) + 1];
+
+      if (next) {
+        event.preventDefault();
+        next.focus();
+      }
+    });
 
     /* ========================================================
        PHONE FORMATTING

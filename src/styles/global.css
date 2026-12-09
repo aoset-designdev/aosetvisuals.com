@@ -298,6 +298,21 @@
   color-scheme: dark;
 }
 
+/* Increased contrast (prefers-contrast: more): secondary text takes the
+ * primary text color and dividers become clearly visible. Placed after §5
+ * and §6 so it overrides both themes. */
+@media (prefers-contrast: more) {
+  :root {
+    --theme-text-muted: var(--config-text);
+    --theme-border:     color-mix(in srgb, var(--brand-dark) 40%, transparent);
+  }
+
+  [data-theme="dark"] {
+    --theme-text-muted: var(--config-dark-text);
+    --theme-border:     color-mix(in srgb, var(--brand-light) 45%, transparent);
+  }
+}
+
 /* ══════════════════════════════════════════════════════════════════════════════
    §7  BASE STYLES  — do not edit
    ══════════════════════════════════════════════════════════════════════════════ */

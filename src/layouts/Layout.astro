@@ -2,7 +2,7 @@
 // src/layouts/Layout.astro
 import "@/styles/global.css";
 import { locales, type Locale } from "@/i18n/config";
-import { switchLocalePath } from "@/i18n/utils";
+import { switchLocalePath, useTranslations } from "@/i18n/utils";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import ScrollTop from "@/components/ScrollTop.astro";
@@ -33,6 +33,8 @@ const {
   noIndex = false,
   errorPage = false,
 } = Astro.props;
+
+const t = useTranslations(locale);
 
 // Determine fallback base URL for canonical and OG meta tags
 const siteBase = Astro.site ?? "https://aosetvisuals.com";
@@ -174,13 +176,21 @@ const alternateLocales = locales.filter((l) => l !== locale);
   </head>
 
   <body class="bg-surface text-text min-h-dvh flex flex-col font-sans">
+    <!-- Skip link: first stop for keyboard and screen-reader users; shown on focus -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-[100] focus:inline-flex focus:min-h-11 focus:items-center focus:rounded-md focus:bg-surface-elevated focus:px-4 focus:text-sm focus:text-text focus:shadow-lg"
+    >
+      {t.nav.skipToContent}
+    </a>
+
     <!-- Render Header conditionally if hideNav is false -->
     {!hideNav && (
       <Header locale={locale} localeSwitchPath={errorPage ? "/" : undefined} />
     )}
 
     <!-- Main Content Area -->
-    <main id="main-content" class="flex-1">
+    <main id="main-content" tabindex="-1" class="flex-1 outline-none">
       <slot />
     </main>
 

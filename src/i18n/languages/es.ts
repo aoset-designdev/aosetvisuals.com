@@ -34,10 +34,12 @@ export const es: TranslationSchema = {
     home: "AOSET Visuals — Inicio",
     menuOpen: "Abrir menú de navegación",
     menuClose: "Cerrar menú de navegación",
-    themeToggle: "Alternar modo oscuro",
+    themeToDark: "Activar modo oscuro",
+    themeToLight: "Activar modo claro",
     languageSelect: "Seleccionar idioma",
     language: "Idioma",
     backToTop: "Volver arriba",
+    skipToContent: "Saltar al contenido",
   },
 
   hero: {
