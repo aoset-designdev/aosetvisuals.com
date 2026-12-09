@@ -22,7 +22,7 @@ export const es: TranslationSchema = {
       "Proyectos espaciales y de materiales de AOSET Visuals, comenzando por estudios propios en producción.",
     sectorsTitle: "Sectores | AOSET Visuals",
     sectorsDescription:
-      "Cómo un mismo sistema de captura y web sirve a clientes del sector náutico, la arquitectura, el inmobiliario comercial, la aviación y el arte en el sur de Florida.",
+      "Cómo un mismo sistema de captura y web sirve a náutica, arquitectura, inmobiliario comercial, aviación y arte en el sur de Florida.",
     contactTitle: "Consulta de encargo | AOSET Visuals",
   },
 
@@ -234,14 +234,14 @@ export const es: TranslationSchema = {
   closing: {
     title: "Cada encargo comienza con una consulta por escrito.",
     description:
-      "Comparta el alcance y la ubicación del activo. Cada consulta se revisa directamente antes de coordinar una llamada, una videollamada o una visita.",
+      "Comparta el alcance y la ubicación del activo. Cada consulta se revisa al detalle antes de coordinar una llamada, una videollamada o una visita.",
     cta: "Enviar consulta",
   },
 
   contact: {
     heading: "Consulta de encargo",
     intro:
-      "Describa brevemente el activo, su ubicación y los plazos previstos. Cada consulta se revisa directamente antes de coordinar una llamada, una videollamada o una visita en Miami.",
+      "Describa brevemente el activo, su ubicación y los plazos previstos. Cada consulta se revisa al detalle antes de coordinar una llamada, una videollamada o una visita en Miami.",
     form: {
       firstName: "Nombre",
       lastName: "Apellido",
@@ -262,7 +262,7 @@ export const es: TranslationSchema = {
       sending: "Enviando…",
       successTitle: "Consulta recibida",
       successBody:
-        "Gracias. Su consulta se revisará directamente y la respuesta llegará por correo electrónico a la dirección que indicó. A partir de ahí se coordina una llamada, una videollamada o una visita.",
+        "Gracias. Su consulta se revisará al detalle y la respuesta llegará por email a la dirección que indicó. A partir de ahí se coordina una llamada, una videollamada o una visita.",
       successAgain: "Enviar otra consulta",
       error: "No se pudo enviar la consulta. Inténtelo de nuevo.",
       invalidEmail: "Introduzca un email válido.",

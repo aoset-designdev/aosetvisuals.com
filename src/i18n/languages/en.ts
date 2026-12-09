@@ -65,7 +65,7 @@ export const en = {
     subtitle:
       "Visual direction, spatial capture and custom web for complex physical assets.",
     location: "Miami, Florida",
-    primaryCta: "Submit an inquiry",
+    primaryCta: "Send an inquiry",
     secondaryCta: "View work",
   },
 
@@ -259,8 +259,8 @@ export const en = {
   closing: {
     title: "Every commission begins with a written inquiry.",
     description:
-      "Share the scope and location of the asset. Each inquiry is reviewed directly before scheduling a call, video meeting or site visit.",
-    cta: "Submit an inquiry",
+      "Share the scope and location of the asset. Each inquiry is reviewed carefully before scheduling a call, video meeting or site visit.",
+    cta: "Send an inquiry",
   },
 
   /**
@@ -269,7 +269,7 @@ export const en = {
   contact: {
     heading: "Commission inquiry",
     intro:
-      "Provide a brief overview of the asset, location and timeline. Each inquiry is reviewed directly before scheduling a call, video meeting or site visit in Miami.",
+      "Provide a brief overview of the asset, location and timeline. Each inquiry is reviewed carefully before scheduling a call, video meeting or site visit in Miami.",
     form: {
       firstName: "First name",
       lastName: "Last name",
@@ -290,13 +290,13 @@ export const en = {
       sending: "Sending…",
       successTitle: "Inquiry received",
       successBody:
-        "Thank you. Your inquiry will be reviewed directly, and the reply will arrive by email at the address you provided. A call, video meeting or site visit is scheduled from there.",
+        "Thank you. Your inquiry will be reviewed carefully, and the reply will arrive by email at the address you provided. A call, video meeting or site visit is scheduled from there.",
       successAgain: "Send another inquiry",
       error: "The inquiry couldn't be sent. Please try again.",
       invalidEmail: "Enter a valid email address.",
       invalidEmailSubmit: "Enter a valid email address before sending.",
       requiredField: "Complete this field.",
-      ariaLabel: "Submit a commission inquiry to AOSET Visuals",
+      ariaLabel: "Send a commission inquiry to AOSET Visuals",
     },
   },
 
