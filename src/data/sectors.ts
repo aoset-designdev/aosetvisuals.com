@@ -7,9 +7,9 @@
 
 export type SectorKey =
   | 'marine'
-  | 'aviation'
   | 'architecture'
   | 'commercial'
+  | 'aviation'
   | 'restoration';
 
 export interface Sector {
@@ -20,9 +20,9 @@ export interface Sector {
 
 export const sectors: readonly Sector[] = [
   { key: 'marine', id: 'marine', formValue: 'Marine, superyachts and boatyards' },
-  { key: 'aviation', id: 'aviation', formValue: 'Private aviation, FBOs and hangars' },
   { key: 'architecture', id: 'architecture', formValue: 'Architecture, fabrication and trades' },
   { key: 'commercial', id: 'commercial', formValue: 'Commercial real estate, industrial and venues' },
+  { key: 'aviation', id: 'aviation', formValue: 'Private aviation, FBOs and hangars' },
   { key: 'restoration', id: 'restoration', formValue: 'Restoration, insurance and fine art' },
 ];
 

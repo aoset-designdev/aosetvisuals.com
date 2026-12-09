@@ -22,11 +22,13 @@ export const en = {
     homeDescription:
       "Visual direction, spatial capture and custom web for complex physical assets. Based in Miami.",
     studiesTitle: "Work | AOSET Visuals",
+    // When the first study is published, replace with:
+    // "Spatial and material work by AOSET Visuals, including self-initiated studio studies."
     studiesDescription:
       "Spatial and material work by AOSET Visuals, beginning with self-initiated studio studies in production.",
     sectorsTitle: "Sectors | AOSET Visuals",
     sectorsDescription:
-      "How one capture and web system serves marine, aviation, architecture, commercial property and fine art clients in South Florida.",
+      "How one capture and web system serves marine, architecture, commercial property, aviation and fine art clients in South Florida.",
     contactTitle: "Commission Inquiry | AOSET Visuals",
   },
 
@@ -138,23 +140,6 @@ export const en = {
           "A bilingual presentation page on the client's domain",
         ],
       },
-      aviation: {
-        title: "Private aviation, FBOs and hangars",
-        summary:
-          "Cabin and hangar walkthroughs shared privately, in place of static PDFs.",
-        context:
-          "Cabin refurbishment shops, fixed-base operators, new hangar developments and climate-controlled collector vaults that present to remote buyers and members.",
-        captured: [
-          "Cabin interiors, cabinetry and finishes",
-          "Hangar and facility layouts",
-          "Collector vehicles in storage",
-        ],
-        delivered: [
-          "Private, unlisted walkthrough pages",
-          "Detail views of cabinetry and finishes",
-          "Facility dossiers that replace static PDFs",
-        ],
-      },
       architecture: {
         title: "Architecture, fabrication and trades",
         summary:
@@ -187,6 +172,23 @@ export const en = {
           "Overhead plan and walkthrough views",
           "Labeled zones, with heights shown only where measured on site",
           "A viewer on the client's own domain, with no third-party embeds",
+        ],
+      },
+      aviation: {
+        title: "Private aviation, FBOs and hangars",
+        summary:
+          "Cabin and hangar walkthroughs shared privately, in place of static PDFs.",
+        context:
+          "Cabin refurbishment shops, fixed-base operators, new hangar developments and climate-controlled collector vaults that present to remote buyers and members.",
+        captured: [
+          "Cabin interiors, cabinetry and finishes",
+          "Hangar and facility layouts",
+          "Collector vehicles in storage",
+        ],
+        delivered: [
+          "Private, unlisted walkthrough pages",
+          "Detail views of cabinetry and finishes",
+          "Facility dossiers that replace static PDFs",
         ],
       },
       restoration: {
@@ -309,14 +311,14 @@ export const en = {
       line2: "and custom web. Miami.",
     },
     actions: {
-      saveContact: "Save Contact",
+      saveContact: "Save contact",
       whatsapp: "WhatsApp",
       website: "Website",
       call: "Call",
       message: "Message",
     },
     form: {
-      heading: "Send a Message",
+      heading: "Send a message",
       name: "Name",
       email: "Email",
       phone: "Phone (optional)",

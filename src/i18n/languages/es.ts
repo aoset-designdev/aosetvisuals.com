@@ -16,11 +16,13 @@ export const es: TranslationSchema = {
     homeDescription:
       "Dirección visual, captura espacial y web a medida para activos físicos complejos. Con sede en Miami.",
     studiesTitle: "Proyectos | AOSET Visuals",
+    // Cuando se publique el primer estudio, sustituir por:
+    // "Proyectos espaciales y de materiales de AOSET Visuals, incluidos estudios propios iniciados por el atelier."
     studiesDescription:
       "Proyectos espaciales y de materiales de AOSET Visuals, comenzando por estudios propios en producción.",
     sectorsTitle: "Sectores | AOSET Visuals",
     sectorsDescription:
-      "Cómo un mismo sistema de captura y web sirve a clientes del sector náutico, la aviación, la arquitectura, el inmobiliario comercial y el arte en el sur de Florida.",
+      "Cómo un mismo sistema de captura y web sirve a clientes del sector náutico, la arquitectura, el inmobiliario comercial, la aviación y el arte en el sur de Florida.",
     contactTitle: "Consulta de encargo | AOSET Visuals",
   },
 
@@ -58,7 +60,7 @@ export const es: TranslationSchema = {
     heading: "Proyectos",
     intro:
       "Cada proyecto aplica el sistema completo —desde la captura hasta la pieza web final— sobre un caso específico.",
-    note: "Las entradas marcadas como Estudio propio fueron iniciadas y producidos por AOSET Visuals para mostrar cómo funciona el sistema. No son encargos de clientes. Los trabajos por encargo son confidenciales y solo se muestran con el permiso del cliente.",
+    note: "Las entradas marcadas como Estudio propio fueron iniciadas y producidas por AOSET Visuals para mostrar cómo funciona el sistema. No son encargos de clientes. Los trabajos por encargo son confidenciales y solo se muestran con el permiso del cliente.",
     labels: {
       study: "Estudio propio",
       commission: "Encargo",
@@ -119,23 +121,6 @@ export const es: TranslationSchema = {
           "Una página bilingüe en el dominio del cliente",
         ],
       },
-      aviation: {
-        title: "Aviación privada, FBO y hangares",
-        summary:
-          "Recorridos de cabina y hangar compartidos en privado, en lugar de PDF estáticos.",
-        context:
-          "Talleres de restauración de cabinas, operadores FBO, nuevos desarrollos de hangares y depósitos climatizados para colecciones, que presentan a compradores y socios a distancia.",
-        captured: [
-          "Interiores de cabina, carpintería y acabados",
-          "Distribución de hangares e instalaciones",
-          "Vehículos de colección en depósito",
-        ],
-        delivered: [
-          "Páginas de recorrido privadas y no listadas",
-          "Vistas de detalle de carpintería y acabados",
-          "Dossiers de instalaciones que sustituyen a los PDF estáticos",
-        ],
-      },
       architecture: {
         title: "Arquitectura, fabricación y oficios",
         summary:
@@ -143,7 +128,7 @@ export const es: TranslationSchema = {
         context:
           "Importadores de piedra, carpintería arquitectónica, fabricantes de vidrio y metal, y constructores de piscinas y paisajismo, además de obras residenciales que necesitan un registro visual antes de cerrar muros.",
         captured: [
-          "Mármol, carpintería lacada, vidrio y carpintería metálica",
+          "Mármol, carpintería lacada, vidrio y metalistería arquitectónica",
           "Carpintería y fabricación instaladas",
           "Estructura e instalaciones antes de cerrar muros",
         ],
@@ -170,6 +155,23 @@ export const es: TranslationSchema = {
           "Un visor en el dominio del cliente, sin integraciones de terceros",
         ],
       },
+      aviation: {
+        title: "Aviación privada, FBO y hangares",
+        summary:
+          "Recorridos de cabina y hangar compartidos en privado, en lugar de PDF estáticos.",
+        context:
+          "Talleres de restauración de cabinas, operadores FBO, nuevos desarrollos de hangares y depósitos climatizados para colecciones, que presentan a compradores y socios a distancia.",
+        captured: [
+          "Interiores de cabina, carpintería y acabados",
+          "Distribución de hangares e instalaciones",
+          "Vehículos de colección en depósito",
+        ],
+        delivered: [
+          "Páginas de recorrido privadas y no listadas",
+          "Vistas de detalle de carpintería y acabados",
+          "Dossiers de instalaciones que sustituyen a los PDF estáticos",
+        ],
+      },
       restoration: {
         title: "Restauración, seguros y arte",
         summary:
@@ -191,7 +193,7 @@ export const es: TranslationSchema = {
   about: {
     heading: "Acerca de",
     intro:
-      "AOSET Visuals es un atelier en Miami dedicado a la dirección visual, la captura espacial y la arquitectura web a medida. Cada encargo sigue un mismo recorrido, desde la captura en sitio hasta el entorno digital que experimenta el comprador.",
+      "AOSET Visuals es un atelier en Miami dedicado a la dirección visual, la captura espacial y la arquitectura web a medida. Cada encargo sigue una misma secuencia rigurosa, desde la captura en sitio hasta el entorno digital que experimenta el comprador.",
     capabilitiesLabel: "Capacidades",
     capabilities: {
       direction: {
@@ -278,14 +280,14 @@ export const es: TranslationSchema = {
       line2: "y web a medida. Miami.",
     },
     actions: {
-      saveContact: "Guardar Contacto",
+      saveContact: "Guardar contacto",
       whatsapp: "WhatsApp",
-      website: "Sitio Web",
+      website: "Sitio web",
       call: "Llamar",
       message: "Mensaje",
     },
     form: {
-      heading: "Enviar un Mensaje",
+      heading: "Enviar un mensaje",
       name: "Nombre",
       email: "Email",
       phone: "Teléfono (opcional)",
