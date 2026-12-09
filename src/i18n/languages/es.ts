@@ -321,6 +321,16 @@ export const es: TranslationSchema = {
     work: "Ver proyectos",
     contact: "Consultar",
   },
+
+  /**
+   * Página sin conexión (src/pages/[locale]/offline.astro).
+   */
+  offline: {
+    metaTitle: "Sin conexión | AOSET Visuals",
+    title: "Sin conexión",
+    description: "Revise su conexión a internet e inténtelo de nuevo.",
+    retry: "Reintentar",
+  },
 };
 
 export default es;

@@ -1,7 +1,7 @@
 ---
 // src/pages/[locale]/offline.astro
 import Layout from '@/layouts/Layout.astro';
-import { getLocalePaths } from '@/i18n/utils';
+import { getLocalePaths, useTranslations } from '@/i18n/utils';
 import { locales, type Locale } from '@/i18n/config';
 
 // REQUIRED: Static page in Cloudflare SSR mode using getStaticPaths()
@@ -17,9 +17,11 @@ const rawLocale = Astro.params.locale;
 const locale: Locale = locales.includes(rawLocale as Locale)
   ? (rawLocale as Locale)
   : 'en';
+
+const t = useTranslations(locale);
 ---
 
-<Layout title="Offline — AOSET" locale={locale} noIndex>
+<Layout title={t.offline.metaTitle} locale={locale} noIndex>
   <section class="mx-auto max-w-xl px-4 py-32 text-center">
 
     <!-- Offline Icon -->
@@ -38,20 +40,20 @@ const locale: Locale = locales.includes(rawLocale as Locale)
       />
     </svg>
 
-    <h1 class="text-text text-3xl font-semibold">
-      You're offline
+    <h1 class="page-title text-text">
+      {t.offline.title}
     </h1>
 
-    <p class="mt-4 text-text-muted">
-      Please check your internet connection and try reloading the page.
+    <p class="mt-8 page-lead text-text">
+      {t.offline.description}
     </p>
 
     <button
       id="retry-btn"
       type="button"
-      class="mt-8 inline-flex cursor-pointer items-center justify-center rounded-md bg-accent px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2"
+      class="mt-10 inline-flex min-h-12 cursor-pointer items-center justify-center rounded-full bg-accent px-6 text-sm font-medium text-brand-light transition duration-200 hover:bg-accent-hover active:scale-[0.97] active:duration-100 motion-reduce:transition-none"
     >
-      Retry
+      {t.offline.retry}
     </button>
 
   </section>

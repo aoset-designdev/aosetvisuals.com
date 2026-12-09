@@ -356,6 +356,17 @@ export const en = {
     work: "View work",
     contact: "Inquire",
   },
+
+  /**
+   * Offline page (src/pages/[locale]/offline.astro), shown by the service
+   * worker when a navigation fails without a network connection.
+   */
+  offline: {
+    metaTitle: "Offline | AOSET Visuals",
+    title: "You're offline",
+    description: "Check your internet connection and try again.",
+    retry: "Try again",
+  },
 } as const;
 
 /**

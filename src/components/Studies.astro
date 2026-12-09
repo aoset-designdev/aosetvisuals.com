@@ -29,13 +29,13 @@ const s = t.studies;
       <Heading
         id="studies-heading"
         class:list={[
-          'font-light tracking-[-0.03em] text-text',
-          Heading === 'h1' ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl',
+          'text-text',
+          Heading === 'h1' ? 'page-title' : 'section-title',
         ]}
       >
         {s.heading}
       </Heading>
-      <p class="mt-5 max-w-[38ch] text-base leading-relaxed text-text">{s.intro}</p>
+      <p class:list={['max-w-[38ch] text-text', Heading === 'h1' ? 'mt-8 page-lead' : 'mt-5 section-lead']}>{s.intro}</p>
       <p class="mt-6 max-w-[60ch] text-note leading-relaxed text-text-muted">{s.note}</p>
     </header>
 

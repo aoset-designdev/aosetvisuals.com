@@ -451,3 +451,30 @@ h4 {
     }
   }
 }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   §8  TYPE STYLES  — one style per role, used site-wide
+   Two title levels, like Apple's Large Title and Title:
+   - page-title + page-lead: the h1 and opening paragraph of a page
+     (Work, Sectors, Contact, offline). Editorial scale: 48 / 60 / 72px.
+   - section-title + section-lead: a section heading and its intro on a
+     page that holds several sections (home sections, 404 blocks). 30 / 36px.
+   The Hero headline and the Closing call to action keep their own display
+   styles. Use these utilities instead of repeating size classes.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+@utility page-title {
+  @apply text-5xl font-light leading-[0.98] tracking-[-0.04em] sm:text-6xl lg:text-7xl;
+}
+
+@utility page-lead {
+  @apply text-lg leading-relaxed sm:text-xl;
+}
+
+@utility section-title {
+  @apply text-3xl font-light tracking-[-0.03em] sm:text-4xl;
+}
+
+@utility section-lead {
+  @apply text-base leading-relaxed;
+}
