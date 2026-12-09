@@ -326,6 +326,9 @@
 html {
   font-family: var(--font-sans);
   scrollbar-gutter: stable; /* prevent layout shift when scrollbar appears */
+  /* One response per tap: components draw their own pressed state, so iOS
+     doesn't add its grey box on top of it. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {

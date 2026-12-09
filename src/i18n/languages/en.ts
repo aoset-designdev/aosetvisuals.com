@@ -8,8 +8,8 @@
  *
  * Voice: calm, objective and specific. No superlatives ("luxury",
  * "world-class"), no urgency, no claims the site can't back up:
- * studies are labeled as self-initiated, aerial capture is offered
- * only after FAA Part 107 certification, and nothing implies
+ * self-initiated entries are labeled as studio studies, aerial and
+ * FPV are described as selective perspectives, and nothing implies
  * survey-grade measurement or insurer acceptance.
  */
 

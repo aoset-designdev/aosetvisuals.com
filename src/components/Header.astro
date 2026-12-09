@@ -121,8 +121,9 @@ function navHref(item: NavItem): string {
     z-50
     header-chrome
     w-full
-    bg-surface/90
-    backdrop-blur-sm
+    bg-surface/75
+    backdrop-blur-xl
+    backdrop-saturate-150
     transition-colors
     duration-200
     motion-reduce:transition-none"
@@ -337,7 +338,7 @@ function navHref(item: NavItem): string {
                   href={languageHref(l)}
                   lang={l}
                   aria-current={l === locale ? "true" : undefined}
-                  class={`block px-3 py-1.5 text-sm transition-colors duration-200 hover:text-accent motion-reduce:transition-none ${
+                  class={`block px-3 py-1.5 text-sm transition-colors duration-200 hover:text-accent active:text-accent motion-reduce:transition-none ${
                     l === locale ? "font-medium text-accent" : "text-text-muted"
                   }`}
                 >
@@ -505,7 +506,7 @@ function navHref(item: NavItem): string {
                     aria-current={active ? "page" : undefined}
                     data-section={item.hash}
                     data-idle-class="text-text"
-                    class={`mobile-nav-link block py-2 text-[1.55rem] font-light leading-tight tracking-[-0.02em] transition-colors duration-200 hover:text-accent focus-visible:text-accent motion-reduce:transition-none ${
+                    class={`mobile-nav-link block py-2 text-[1.55rem] font-light leading-tight tracking-[-0.02em] transition-colors duration-200 hover:text-accent focus-visible:text-accent active:text-accent motion-reduce:transition-none ${
                       active ? "text-accent" : "text-text"
                     }`}
                   >
@@ -548,7 +549,7 @@ function navHref(item: NavItem): string {
               locales.map((l) => (
                 <a
                   href={languageHref(l)}
-                  class={`inline-flex min-h-11 min-w-11 items-center justify-center text-sm tracking-[0.12em] transition-colors duration-200 hover:text-accent focus-visible:text-accent motion-reduce:transition-none ${
+                  class={`inline-flex min-h-11 min-w-11 items-center justify-center text-sm tracking-[0.12em] transition-colors duration-200 hover:text-accent focus-visible:text-accent active:text-accent motion-reduce:transition-none ${
                     l === locale ? "font-medium text-accent" : "text-text-muted"
                   }`}
                 >
