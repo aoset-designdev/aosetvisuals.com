@@ -34,7 +34,7 @@ const capabilities = [a.capabilities.direction, a.capabilities.capture, a.capabi
           capabilities.map((capability) => (
             <li class="border-t border-border pt-5">
               <h4 class="text-base font-medium text-text">{capability.title}</h4>
-              <p class="mt-3 text-base leading-relaxed text-text-muted">{capability.description}</p>
+              <p class="mt-3 text-base leading-relaxed text-text">{capability.description}</p>
             </li>
           ))
         }
@@ -47,7 +47,7 @@ const capabilities = [a.capabilities.direction, a.capabilities.capture, a.capabi
             <li class="grid grid-cols-[2rem_1fr] gap-4 border-t border-border py-5 sm:grid-cols-[3rem_10rem_1fr] sm:gap-6">
               <span class="text-sm tabular-nums text-signature-text" aria-hidden="true">{i + 1}</span>
               <h4 class="text-base font-medium text-text">{step.title}</h4>
-              <p class="col-start-2 text-base leading-relaxed text-text-muted sm:col-start-3">{step.description}</p>
+              <p class="col-start-2 text-base leading-relaxed text-text sm:col-start-3">{step.description}</p>
             </li>
           ))
         }
