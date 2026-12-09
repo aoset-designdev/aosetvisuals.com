@@ -430,6 +430,25 @@ h4 {
  *   reads as one calm change rather than two pages overlapping.
  * - Only opacity and transform on the snapshots: compositor work.
  * - Reduced motion keeps a brief crossfade with no movement. */
+/* The header snapshot is painted without its backdrop blur, so its
+ * translucent surface would let the pages show through, unblurred, while
+ * they fade. A solid backing on the group keeps it steady until the live
+ * header (with its material) takes over again. */
+::view-transition-group(site-header) {
+  background-color: var(--color-surface);
+}
+
+/* The header is the same on both pages: show the new one at once instead
+ * of crossfading two copies (the menu icon and the current link would
+ * otherwise appear in both states at the same time). */
+::view-transition-old(site-header) {
+  display: none;
+}
+
+::view-transition-new(site-header) {
+  animation: none;
+}
+
 ::view-transition-old(root) {
   animation: page-out 160ms cubic-bezier(0.4, 0, 1, 1) both;
 }
