@@ -432,6 +432,7 @@ const API_ENDPOINT = "/api/connect";
             {t.contact.form.sector}
           </label>
 
+          <div class="contact-select-wrap">
           <select id="sector" name="sector" class="contact-control contact-select">
             <option value="">{t.contact.form.sectorPlaceholder}</option>
             {
@@ -441,6 +442,7 @@ const API_ENDPOINT = "/api/connect";
             }
             <option value={SECTOR_OTHER_VALUE}>{t.contact.form.sectorOther}</option>
           </select>
+          </div>
         </div>
 
         <!-- ================================================= -->
@@ -978,11 +980,27 @@ const API_ENDPOINT = "/api/connect";
   .contact-select {
     appearance: none;
     padding-right: 2.5rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234a6273' stroke-width='1.5'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.85rem center;
-    background-size: 1rem;
     cursor: pointer;
+  }
+
+  /* The chevron is a mask filled with the theme's secondary text color,
+     so it keeps its contrast in light and dark mode. */
+  .contact-select-wrap {
+    position: relative;
+  }
+
+  .contact-select-wrap::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0.85rem;
+    width: 1rem;
+    height: 1rem;
+    translate: 0 -50%;
+    pointer-events: none;
+    background-color: var(--color-text-muted);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E")
+      center / contain no-repeat;
   }
 
   .contact-control::placeholder {
