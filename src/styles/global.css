@@ -52,6 +52,11 @@
     BlinkMacSystemFont,
     sans-serif;
 
+  /* Regular weight for this face. Elms Sans has thin strokes: at 400 its
+   * stem is about Inter Light, so text and the font-normal utility use 450
+   * (variable font, no extra file). Display headings keep 300. */
+  --config-font-weight-normal: 450;
+
   /* ── Light mode semantic tokens ────────────────────────────────────────────
    * Map brand primitives → semantic roles.
    * These are the values used throughout all components.
@@ -179,6 +184,7 @@
 @theme {
   /* Font */
   --font-sans: var(--config-font-family);
+  --font-weight-normal: var(--config-font-weight-normal);
 
   /* Brand utilities  →  bg-brand-primary, text-brand-secondary, etc. */
   --color-brand-primary:   var(--brand-primary);
@@ -259,6 +265,7 @@ html {
 
 body {
   min-height: 100dvh;
+  font-weight: var(--config-font-weight-normal);
   background-color: var(--color-surface);
   color: var(--color-text);
   transition:
