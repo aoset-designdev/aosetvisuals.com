@@ -38,10 +38,10 @@ const sectorsPath = localizePath(locale, '/sectors');
                   href={`${sectorsPath}#${sector.id}`}
                   class="sector-row relative grid gap-2 py-6 transition-colors duration-200 active:bg-surface-elevated motion-reduce:transition-none sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-8"
                 >
-                  <span class="sector-title text-lg font-light text-text transition-colors duration-200 motion-reduce:transition-none sm:text-xl">
+                  <span class="sector-title text-lg font-normal text-text transition-colors duration-200 motion-reduce:transition-none sm:text-xl">
                     {copy.title}
                   </span>
-                  <span class="text-sm leading-relaxed text-text-muted">{copy.summary}</span>
+                  <span class="text-base leading-relaxed text-text-muted">{copy.summary}</span>
                 </a>
               </li>
             );

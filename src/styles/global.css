@@ -66,10 +66,13 @@
 
 
   --config-text:              var(--brand-dark);
-  --config-text-muted:        var(--brand-neutral);
+  /* Slate deepened slightly so secondary text reads on the tinted surface
+   * (5.9:1). Accent text uses a deeper blue in light mode (4.5:1, and 5.3:1
+   * for light text on accent buttons); the logo keeps --brand-primary. */
+  --config-text-muted:        color-mix(in srgb, var(--brand-neutral) 85%, var(--brand-dark));
   --config-border:            color-mix(in srgb, var(--brand-dark)  10%, transparent);
-  --config-accent:            var(--brand-primary);
-  --config-accent-hover:      color-mix(in srgb, var(--brand-primary) 84%, var(--brand-dark));
+  --config-accent:            color-mix(in srgb, var(--brand-primary) 70%, var(--brand-dark));
+  --config-accent-hover:      color-mix(in srgb, var(--brand-primary) 58%, var(--brand-dark));
   --config-signature:         var(--brand-secondary);
 
   /* ── Dark mode semantic tokens ─────────────────────────────────────────────
@@ -259,11 +262,17 @@ body {
   min-height: 100dvh;
   background-color: var(--color-surface);
   color: var(--color-text);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
   transition:
     background-color var(--config-theme-duration) var(--config-transition-ease),
     color            var(--config-theme-duration) var(--config-transition-ease);
+}
+
+/* Grayscale smoothing only for light text on dark: it keeps light strokes
+ * from blooming there, but on macOS it thins dark text on light
+ * backgrounds, so light mode keeps the system's default rendering. */
+[data-theme="dark"] body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Theme switch — one uniform crossfade.
