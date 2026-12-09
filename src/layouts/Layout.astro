@@ -14,6 +14,7 @@ interface Props {
   description?: string;
   locale?: Locale;
   ogImage?: string;
+  ogImageAlt?: string; // Describes ogImage; defaults to the default image's alt
   hideNav?: boolean; // Controls header visibility
   hideFooter?: boolean; // Controls footer visibility
   noIndex?: boolean; // Exclude certain pages from Google spiders
@@ -28,6 +29,7 @@ const {
   description = "Visual direction, spatial capture and custom web for complex physical assets. Based in Miami.",
   locale = "en",
   ogImage = "/images/ogg/aoset-ogg-website.png",
+  ogImageAlt,
   hideNav = false,
   hideFooter = false,
   noIndex = false,
@@ -35,6 +37,7 @@ const {
 } = Astro.props;
 
 const t = useTranslations(locale);
+const imageAlt = ogImageAlt ?? t.meta.ogImageAlt;
 
 // Determine fallback base URL for canonical and OG meta tags
 const siteBase = Astro.site ?? "https://aosetvisuals.com";
@@ -114,7 +117,7 @@ const alternateLocales = locales.filter((l) => l !== locale);
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="AOSET Visuals" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:locale" content={locale === "es" ? "es_US" : "en_US"} />
     {
       showAlternates && alternateLocales.map((l) => (
@@ -127,7 +130,7 @@ const alternateLocales = locales.filter((l) => l !== locale);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteOgImage} />
-    <meta name="twitter:image:alt" content="AOSET Visuals" />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <!-- Multi-language Alternates (i18n): this page in each locale; x-default is its English version -->
     {

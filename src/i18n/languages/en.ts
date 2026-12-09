@@ -30,6 +30,8 @@ export const en = {
     sectorsDescription:
       "How one capture and web system serves marine, architecture, commercial property, aviation and fine art clients in South Florida.",
     contactTitle: "Commission inquiry | AOSET Visuals",
+    // Alt text of the default share image (public/images/ogg/aoset-ogg-website.png).
+    ogImageAlt: "AOSET Visuals logo with the line Elevating the Visible Layer",
     contactDescription:
       "Send a written inquiry to AOSET Visuals, a Miami atelier for visual direction, spatial capture and custom web. Each inquiry is reviewed carefully.",
   },

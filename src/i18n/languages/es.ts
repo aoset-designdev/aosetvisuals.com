@@ -15,7 +15,7 @@ export const es: TranslationSchema = {
     homeTitle: "AOSET Visuals | Dirección visual, captura espacial y web en Miami",
     homeDescription:
       "Dirección visual, captura espacial y web a medida para activos físicos complejos. Con sede en Miami.",
-    studiesTitle: "Captura espacial y materiales | AOSET Visuals",
+    studiesTitle: "Proyectos de captura espacial y materiales | AOSET Visuals",
     // Cuando se publique el primer estudio, sustituir por:
     // "Proyectos espaciales y de materiales de AOSET Visuals, incluidos estudios propios iniciados por el atelier."
     studiesDescription:
@@ -24,6 +24,7 @@ export const es: TranslationSchema = {
     sectorsDescription:
       "Cómo un mismo sistema de captura y web sirve a náutica, arquitectura, inmobiliario comercial, aviación y arte en el sur de Florida.",
     contactTitle: "Consulta de encargo | AOSET Visuals",
+    ogImageAlt: "Logotipo de AOSET Visuals con el lema Elevando la capa visible",
     contactDescription:
       "Envíe una consulta por escrito a AOSET Visuals, atelier en Miami de dirección visual, captura espacial y web a medida. Cada consulta se revisa al detalle.",
   },
