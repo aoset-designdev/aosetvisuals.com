@@ -21,9 +21,9 @@ export const en = {
     homeTitle: "AOSET Visuals | Visual direction, spatial capture and web",
     homeDescription:
       "Visual direction, spatial capture and custom web for complex physical assets. Based in Miami.",
-    studiesTitle: "Studies | AOSET Visuals",
+    studiesTitle: "Work | AOSET Visuals",
     studiesDescription:
-      "Self-initiated spatial and material studies by AOSET Visuals, in production.",
+      "Spatial and material work by AOSET Visuals, beginning with self-initiated studio studies in production.",
     sectorsTitle: "Sectors | AOSET Visuals",
     sectorsDescription:
       "How one capture and web system serves marine, aviation, architecture, commercial property and fine art clients in South Florida.",
@@ -34,7 +34,7 @@ export const en = {
    * Main navigation. The logo links home, so there is no Home item.
    */
   nav: {
-    studies: "Studies",
+    studies: "Work",
     sectors: "Sectors",
     about: "About",
     briefing: "Inquire",
@@ -62,23 +62,26 @@ export const en = {
       "Visual direction, spatial capture and custom web for complex physical assets.",
     location: "Miami, Florida",
     primaryCta: "Submit an inquiry",
-    secondaryCta: "View studies",
+    secondaryCta: "View work",
   },
 
   /**
-   * Studies (home section and /work).
+   * Work section (home and /work): studio studies and, later, commissions.
    */
   studies: {
-    heading: "Studies",
+    heading: "Work",
     intro:
-      "Each study applies the full system—from capture to the finished web environment—to a focused subject.",
-    note: "The studies shown here were initiated and produced by AOSET Visuals to show how the system works. They are not client commissions. Commissioned work is confidential and is shared only with the client's permission.",
-    label: "Studio study",
+      "Each project applies the full system—from capture to the finished web environment—to a focused subject.",
+    note: "Entries marked Studio study were initiated and produced by AOSET Visuals to show how the system works. They are not client commissions. Commissioned work is confidential and is shared only with the client's permission.",
+    labels: {
+      study: "Studio study",
+      commission: "Commission",
+    },
     status: {
       inProduction: "In production",
       published: "Published",
     },
-    viewAll: "All studies",
+    viewAll: "All work",
     items: {
       helmSalon: {
         title: "Helm & Salon Refit Study",
@@ -112,7 +115,7 @@ export const en = {
     viewAll: "All sectors",
     capturedLabel: "What gets captured",
     deliveredLabel: "What gets delivered",
-    studyLabel: "Related study",
+    studyLabel: "Related project",
     cta: "Discuss a commission",
     items: {
       marine: {
@@ -348,7 +351,7 @@ export const en = {
     description:
       "This address doesn't match any page on the site. The page may have moved, or the link may contain a typo.",
     home: "Go to the home page",
-    work: "View studies",
+    work: "View work",
     contact: "Inquire",
   },
 } as const;

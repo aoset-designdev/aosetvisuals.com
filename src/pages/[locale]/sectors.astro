@@ -99,7 +99,7 @@ const s = t.sectors;
                       <span class="text-text">{studyCopy.title}</span>
                     )}
                     <span class="block">
-                      {t.studies.label}, {(study.status === 'published' ? t.studies.status.published : t.studies.status.inProduction).toLowerCase()}
+                      {t.studies.labels[study.kind]}, {(study.status === 'published' ? t.studies.status.published : t.studies.status.inProduction).toLowerCase()}
                     </span>
                   </p>
                 )}

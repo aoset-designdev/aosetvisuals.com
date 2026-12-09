@@ -2,7 +2,7 @@
 # the same redirect client-side for `astro dev`, where this file is not applied.
 / /en/ 302
 
-# Removed projects (December 2026): send old project pages to the Studies list.
+# Removed projects (December 2026): send old project pages to the Work list.
 /en/work/jco-estate-renovations /en/work/ 301
 /es/work/jco-estate-renovations /es/work/ 301
 /en/work/email-campaign /en/work/ 301
@@ -11,3 +11,9 @@
 /es/work/seabiza /es/work/ 301
 /en/work/jd-good-corp /en/work/ 301
 /es/work/jd-good-corp /es/work/ 301
+
+# /studies briefly named the Work section: send it to /work.
+/en/studies /en/work/ 301
+/es/studies /es/work/ 301
+/en/studies/* /en/work/:splat 301
+/es/studies/* /es/work/:splat 301

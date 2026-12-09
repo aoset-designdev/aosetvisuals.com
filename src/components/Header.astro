@@ -68,7 +68,6 @@ type NavItem = {
   hash?: string;
 };
 
-// Studies keeps the /work URL so existing links still resolve.
 // Inquire (nav.briefing) is shown as the header's one button on desktop and as
 // the last link in the mobile menu.
 const navItems: NavItem[] = [
@@ -103,7 +102,7 @@ function isActive(path: string): boolean {
  *
  * Examples:
  *
- * Studies:  /en/work/
+ * Work:     /en/work/
  * Sectors:  /en/sectors/
  * About:    /en/#about
  * Inquire:  /en/contact/

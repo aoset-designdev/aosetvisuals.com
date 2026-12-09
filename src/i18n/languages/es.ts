@@ -15,9 +15,9 @@ export const es: TranslationSchema = {
     homeTitle: "AOSET Visuals | Dirección visual, captura espacial y web",
     homeDescription:
       "Dirección visual, captura espacial y web a medida para activos físicos complejos. Con sede en Miami.",
-    studiesTitle: "Estudios | AOSET Visuals",
+    studiesTitle: "Proyectos | AOSET Visuals",
     studiesDescription:
-      "Estudios espaciales y de materiales iniciados por AOSET Visuals, en producción.",
+      "Proyectos espaciales y de materiales de AOSET Visuals, comenzando por estudios propios en producción.",
     sectorsTitle: "Sectores | AOSET Visuals",
     sectorsDescription:
       "Cómo un mismo sistema de captura y web sirve a clientes del sector náutico, la aviación, la arquitectura, el inmobiliario comercial y el arte en el sur de Florida.",
@@ -25,7 +25,7 @@ export const es: TranslationSchema = {
   },
 
   nav: {
-    studies: "Estudios",
+    studies: "Proyectos",
     sectors: "Sectores",
     about: "Acerca de",
     briefing: "Consultar",
@@ -49,20 +49,23 @@ export const es: TranslationSchema = {
       "Dirección visual, captura espacial y web a medida para activos físicos complejos.",
     location: "Miami, Florida",
     primaryCta: "Enviar consulta",
-    secondaryCta: "Ver estudios",
+    secondaryCta: "Ver proyectos",
   },
 
   studies: {
-    heading: "Estudios",
+    heading: "Proyectos",
     intro:
-      "Cada estudio aplica el sistema completo —desde la captura hasta la pieza web final— sobre un caso específico.",
-    note: "Los estudios que se muestran aquí fueron iniciados y producidos por AOSET Visuals para mostrar cómo funciona el sistema. No son encargos de clientes. Los trabajos por encargo son confidenciales y solo se muestran con el permiso del cliente.",
-    label: "Estudio propio",
+      "Cada proyecto aplica el sistema completo —desde la captura hasta la pieza web final— sobre un caso específico.",
+    note: "Las entradas marcadas como Estudio propio fueron iniciadas y producidos por AOSET Visuals para mostrar cómo funciona el sistema. No son encargos de clientes. Los trabajos por encargo son confidenciales y solo se muestran con el permiso del cliente.",
+    labels: {
+      study: "Estudio propio",
+      commission: "Encargo",
+    },
     status: {
       inProduction: "En producción",
       published: "Publicado",
     },
-    viewAll: "Todos los estudios",
+    viewAll: "Todos los proyectos",
     items: {
       helmSalon: {
         title: "Estudio de refit: puente y salón",
@@ -93,7 +96,7 @@ export const es: TranslationSchema = {
     viewAll: "Todos los sectores",
     capturedLabel: "Qué se captura",
     deliveredLabel: "Qué se entrega",
-    studyLabel: "Estudio relacionado",
+    studyLabel: "Proyecto relacionado",
     cta: "Hablar de un encargo",
     items: {
       marine: {
@@ -313,7 +316,7 @@ export const es: TranslationSchema = {
     description:
       "Esta dirección no corresponde a ninguna página del sitio. Puede que la página se haya movido o que el enlace tenga un error.",
     home: "Ir al inicio",
-    work: "Ver estudios",
+    work: "Ver proyectos",
     contact: "Consultar",
   },
 };
